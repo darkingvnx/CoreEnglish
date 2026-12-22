@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CoreEnglish Studio</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%232f45d8'/%3E%3Ctext x='18' y='24' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='15' font-weight='800'%3ECE%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#2f45d8" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="stylesheet" href="shared/css/tokens.css" />
   <link rel="stylesheet" href="shared/css/shell.css" />
   <script src="shared/js/theme.js"></script>
@@ -64,5 +67,17 @@
 
   <div id="toast" role="status"></div>
   <script src="shared/js/shell.js"></script>
+  <script>
+    // PWA: đăng ký Service Worker (chỉ chạy trên http/https, bỏ qua khi mở file://)
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" })
+          .then((reg) => console.log("✅ [PWA] Service Worker đăng ký thành công. Scope:", reg.scope))
+          .catch((err) => console.error("❌ [PWA] Đăng ký Service Worker thất bại:", err));
+      });
+    } else {
+      console.warn("⚠️ [PWA] Service Worker không khả dụng (trình duyệt không hỗ trợ hoặc đang mở qua file://).");
+    }
+  </script>
 </body>
 </html>

@@ -50,3 +50,10 @@ CoreEnglish/
 3. **Tách cứng Tiếng Anh (`en/`) và Tiếng Trung (`zh/`):**
    - Module Gốc từ Tiếng Anh sạch hoàn toàn chữ Hán; module Tiếng Trung có kho dữ liệu, bộ phát âm `zh-CN` và kho lưu tiến độ `ce_zh_*` độc lập (có thể mở riêng `zh/index.html` trực tiếp).
 4. **Bảo toàn tiến độ học cũ:** Tự động đọc và tương thích ngược với các khóa `localStorage` cũ (`nativecore_*`, `linguamorph_*`, `tc_*`, `lexiflip_*`, `zh_*`).
+
+## PWA (GitHub Pages: https://darkingvnx.github.io/CoreEnglish/)
+
+- `manifest.json` + `icons/` — cài đặt app (standalone), màu `#2f45d8` / nền `#f3f5fb`.
+- `sw.js` — Service Worker **Network-First**: online luôn lấy bản mới & cập nhật cache; offline tự lấy từ cache (pre-cache toàn bộ hub + 5 phân hệ).
+- Khi thêm file mới: bổ sung vào `PRECACHE_URLS` trong `sw.js`; khi deploy thay đổi lớn: tăng `CACHE_NAME` (vd. `core-english-v2`) để dọn cache cũ.
+- Mở trực tiếp qua `file://` vẫn chạy như cũ (SW chỉ hoạt động trên `http(s)`).
