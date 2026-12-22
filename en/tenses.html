@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="vi" class="m-thi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TenseCraft Studio — Xưởng Ghép Câu Tiếng Anh</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23a34a0a'/%3E%3Ctext x='18' y='24' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='15' font-weight='800'%3E12%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="css/tenses.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <script src="../shared/js/theme.js"></script>
+</head>
+<body>
+  <div id="load-error-banner" class="error-banner" hidden role="alert"></div>
+
+  <!-- Thanh tiêu đề trên màn hình nhỏ -->
+  <header class="mobile-bar">
+    <button id="mobile-menu-btn" class="icon-btn" type="button" aria-label="Mở danh mục">☰</button>
+    <span id="mobile-title" class="mobile-title">TenseCraft Studio</span>
+    <button id="mobile-irreg-btn" class="btn-secondary btn-sm" type="button">V1–V3</button>
+  </header>
+
+  <div id="sidebar-overlay" class="sidebar-overlay" hidden></div>
+
+  <div class="app-shell">
+    <!-- Thanh điều hướng bên trái -->
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng học tập">
+      <div class="brand">
+        <div class="brand-name">TenseCraft Studio</div>
+        <div class="brand-sub">Xưởng ghép câu tiếng Anh trực quan</div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Tiến độ làm chủ</span>
+            <strong id="progress-text">0/12 thì</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="segmented" role="group" aria-label="Lọc số lượng thì">
+          <button id="filter-all" class="seg-btn active" type="button">Tất cả 12 thì</button>
+          <button id="filter-core" class="seg-btn" type="button">6 thì cốt lõi</button>
+        </div>
+      </div>
+
+      <div class="nav-scroll">
+        <div class="nav-section-label">Công cụ nền tảng &amp; Phản xạ</div>
+        <div class="tool-nav">
+          <button class="tool-nav-btn" type="button" data-view="verbs">
+            <span>Biến đổi động từ &amp; V1–V3</span>
+          </button>
+          <button class="tool-nav-btn" type="button" data-view="phonics">
+            <span>Nguyên âm, Phụ âm &amp; IPA</span>
+          </button>
+          <button class="tool-nav-btn" type="button" data-view="patterns">
+            <span>5 Khuôn câu &amp; 4 Từ loại</span>
+          </button>
+          <button class="tool-nav-btn" type="button" data-view="transformer">
+            <span>Bộ biến hình câu</span>
+          </button>
+          <button class="tool-nav-btn" type="button" data-view="notebook">
+            <span>Sổ tay câu hay sai</span>
+            <span id="notebook-badge" class="count-pill">0</span>
+          </button>
+        </div>
+
+        <div class="nav-divider"></div>
+        <div id="tense-nav-list" class="tense-nav-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="open-irreg-btn" class="btn-secondary btn-full" type="button">
+          Tra động từ bất quy tắc (V1–V3)
+        </button>
+      </div>
+    </aside>
+
+    <!-- Không gian học tập chính -->
+    <main id="main-content" class="main-content">
+      <!-- Bảng chú giải mã màu ngữ pháp cố định -->
+      <div class="legend-bar" aria-label="Chú giải màu ngữ pháp">
+        <span class="chip chip-subj">S · Chủ ngữ</span>
+        <span class="chip chip-aux">Aux · Trợ động từ</span>
+        <span class="chip chip-verb">V · Động từ chính</span>
+        <span class="chip chip-obj">O/C · Tân ngữ &amp; Bổ ngữ</span>
+        <span class="chip chip-time">Time · Dấu hiệu thời gian</span>
+      </div>
+
+      <!-- VIEW 1: CHI TIẾT TỪNG THÌ -->
+      <section id="view-tense" class="view-section">
+        <header class="view-header">
+          <div>
+            <div id="tense-badge-group" class="group-tag"></div>
+            <h1 id="tense-title" class="page-title"></h1>
+            <p id="tense-en-title" class="page-subtitle"></p>
+            <p id="tense-tagline" class="page-lead"></p>
+          </div>
+          <button id="master-toggle-btn" class="btn-secondary" type="button">Đánh dấu đã nắm vững</button>
+        </header>
+
+        <!-- Module 1: Trục thời gian & Bản chất -->
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Trục thời gian và bản chất</h2>
+            <span class="panel-note">Nhìn vị trí hành động trên dòng thời gian</span>
+          </div>
+          <div id="timeline-svg-wrap" class="timeline-box"></div>
+          <ul id="usage-list" class="usage-list"></ul>
+          <div id="compare-box" class="compare-box">
+            <h3 id="compare-title" class="sub-heading"></h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tiêu chí</th>
+                    <th id="compare-col-a">Thì đang học</th>
+                    <th id="compare-col-b">Thì dễ nhầm</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Module 2: Cỗ máy lắp ráp câu -->
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Cỗ máy lắp ráp câu</h2>
+            <span class="panel-note">Bấm đổi chủ ngữ và loại câu để xem động từ biến đổi</span>
+          </div>
+          <div class="builder-controls">
+            <div class="control-group">
+              <span class="control-label">Chủ ngữ</span>
+              <div class="segmented">
+                <button id="sb-subj-plural" class="seg-btn active" type="button">I / You / We / They</button>
+                <button id="sb-subj-singular" class="seg-btn" type="button">He / She / It</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Loại câu</span>
+              <div class="segmented">
+                <button id="sb-type-pos" class="seg-btn active" type="button">Khẳng định (+)</button>
+                <button id="sb-type-neg" class="seg-btn" type="button">Phủ định (−)</button>
+                <button id="sb-type-q" class="seg-btn" type="button">Nghi vấn (?)</button>
+              </div>
+            </div>
+          </div>
+          <div class="formula-box">
+            <div class="box-caption">Khung công thức trực quan</div>
+            <div id="sb-formula" class="token-row"></div>
+          </div>
+          <div class="sentence-stage">
+            <div class="sentence-stage-top">
+              <div id="sb-sentence" class="token-row token-row-lg"></div>
+              <button id="sb-speak-btn" class="btn-secondary btn-sm" type="button">Nghe phát âm</button>
+            </div>
+            <div id="sb-ipa" class="ipa-line"></div>
+            <div id="sb-vi" class="vi-line"></div>
+            <div id="sb-note" class="note-line"></div>
+          </div>
+        </article>
+
+        <!-- Module 3: Dấu hiệu nhận biết & Vị trí từ -->
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Dấu hiệu nhận biết và vị trí đứng</h2>
+            <span class="panel-note">Tránh đặt sai chỗ trạng từ tần suất và thời gian</span>
+          </div>
+          <div id="signal-grid" class="signal-grid"></div>
+        </article>
+
+        <!-- Module 4: Phòng khám lỗi sai -->
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Phòng khám lỗi sai thường gặp</h2>
+            <span class="panel-note">Đối chiếu thói quen dịch từng từ của người Việt với câu chuẩn</span>
+          </div>
+          <div id="error-clinic-list" class="clinic-list"></div>
+        </article>
+
+        <!-- Module 5: Phòng tập ghép câu -->
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Phòng tập ghép câu</h2>
+            <div class="segmented">
+              <button id="lab-tab-build" class="seg-btn active" type="button">Ghép mảnh từ</button>
+              <button id="lab-tab-fix" class="seg-btn" type="button">Tìm &amp; sửa lỗi</button>
+            </div>
+          </div>
+
+          <div id="lab-panel-build">
+            <div class="lab-meta">
+              <span id="build-counter" class="meta-pill">Câu 1/3</span>
+              <span class="panel-note">Bấm vào từng từ bên dưới theo đúng trật tự câu</span>
+            </div>
+            <div id="build-vi-prompt" class="prompt-box"></div>
+            <div id="build-answer-zone" class="answer-zone" aria-label="Vùng ghép câu"></div>
+            <div id="build-word-bank" class="word-bank" aria-label="Kho từ rời"></div>
+            <div class="action-row">
+              <button id="build-hint-btn" class="btn-secondary" type="button">Gợi ý từ tiếp theo</button>
+              <button id="build-reset-btn" class="btn-secondary" type="button">Xếp lại</button>
+              <button id="build-check-btn" class="btn-primary" type="button">Kiểm tra câu</button>
+              <button id="build-next-btn" class="btn-secondary" type="button" hidden>Câu tiếp theo</button>
+            </div>
+            <div id="build-feedback" class="feedback-box" hidden></div>
+          </div>
+
+          <div id="lab-panel-fix" hidden>
+            <div class="lab-meta">
+              <span id="fix-counter" class="meta-pill">Câu 1/2</span>
+              <span class="panel-note">Chọn phiên bản sửa đúng ngữ pháp</span>
+            </div>
+            <div id="fix-vi-prompt" class="prompt-box"></div>
+            <div id="fix-sentence-box" class="wrong-sentence-box"></div>
+            <div id="fix-options" class="option-list"></div>
+            <div id="fix-feedback" class="feedback-box" hidden></div>
+            <div class="action-row">
+              <button id="fix-next-btn" class="btn-secondary" type="button" hidden>Câu tiếp theo</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 2: QUY TẮC BIẾN ĐỔI & BẬC ĐỘNG TỪ -->
+      <section id="view-verbs" class="view-section" hidden>
+        <header class="view-header">
+          <div>
+            <div class="group-tag">Công cụ nền tảng</div>
+            <h1 class="page-title">Quy tắc biến đổi &amp; Bậc động từ (V0–V3, S/ES, ING)</h1>
+            <p class="page-lead">Gõ bất kỳ động từ tiếng Anh nào để xem 5 dạng biến đổi, phiên âm IPA và lý do áp dụng quy tắc.</p>
+          </div>
+        </header>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Máy phân tích &amp; chia động từ trực tiếp</h2>
+            <span class="panel-note">Kèm cách phát âm đuôi -s/-es và -ed</span>
+          </div>
+          <div class="input-bar">
+            <input id="verb-input" class="text-input" type="text" placeholder="Nhập động từ nguyên mẫu (vd: boil, watch, study, stop, go)...">
+            <button id="verb-analyze-btn" class="btn-primary" type="button">Phân tích</button>
+          </div>
+          <div id="verb-quick-chips" class="quick-chips"></div>
+          <div id="verb-result-box" class="result-stack"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Bản đồ 5 bậc động từ</h2>
+            <span class="panel-note">Nhìn từ đứng trước để chọn đúng bậc động từ</span>
+          </div>
+          <div id="verb-map-grid" class="card-grid"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Bảng quy tắc thêm đuôi chuẩn</h2>
+            <div class="segmented">
+              <button id="rule-tab-s" class="seg-btn active" type="button">Đuôi -s / -es</button>
+              <button id="rule-tab-ing" class="seg-btn" type="button">Đuôi -ing</button>
+              <button id="rule-tab-ed" class="seg-btn" type="button">Đuôi -ed</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Quy tắc</th>
+                  <th>Áp dụng (Đúng)</th>
+                  <th>Không áp dụng / Ngoại lệ hay nhầm</th>
+                </tr>
+              </thead>
+              <tbody id="rule-table-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Bài tập chia động từ nhanh</h2>
+            <span id="vquiz-counter" class="meta-pill">Câu 1/10</span>
+          </div>
+          <div id="vquiz-prompt" class="prompt-box"></div>
+          <div id="vquiz-options" class="option-list"></div>
+          <div id="vquiz-feedback" class="feedback-box" hidden></div>
+          <div class="action-row">
+            <button id="vquiz-next-btn" class="btn-secondary" type="button" hidden>Câu tiếp theo</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 3: NGUYÊN ÂM, PHỤ ÂM & ĐỌC ĐOÁN IPA -->
+      <section id="view-phonics" class="view-section" hidden>
+        <header class="view-header">
+          <div>
+            <div class="group-tag">Công cụ nền tảng</div>
+            <h1 class="page-title">Nguyên âm, Phụ âm &amp; Giải mã IPA</h1>
+            <p class="page-lead">Phân biệt mặt chữ và âm thanh thực tế để chọn đúng a/an, gấp đôi phụ âm và tự đoán cách đọc từ mới.</p>
+          </div>
+          <div class="segmented">
+            <button id="ph-tab-alpha" class="seg-btn active" type="button">26 Chữ cái</button>
+            <button id="ph-tab-voice" class="seg-btn" type="button">Vô thanh &amp; Hữu thanh</button>
+            <button id="ph-tab-ipa" class="seg-btn" type="button">Giải mã IPA</button>
+          </div>
+        </header>
+
+        <div id="ph-panel-alpha" class="panel">
+          <div class="panel-head">
+            <h2>Tầng 1: Bảng 26 chữ cái (Nguyên âm Uể Oải &amp; Phụ âm)</h2>
+            <span class="panel-note">Bấm vào từng chữ cái để xem quy tắc chính tả liên quan</span>
+          </div>
+          <div id="alpha-grid" class="alpha-grid"></div>
+          <div id="alpha-detail-box" class="detail-callout"></div>
+        </div>
+
+        <div id="ph-panel-voice" class="panel" hidden>
+          <div class="panel-head">
+            <h2>Tầng 2: Âm vô thanh và Âm hữu thanh</h2>
+            <span class="panel-note">Bấm vào từng âm để nghe mẫu đọc</span>
+          </div>
+          <h3 class="sub-heading">Âm vô thanh (cổ họng không rung — chỉ bật hơi)</h3>
+          <div id="voiceless-grid" class="sound-grid"></div>
+          <h3 class="sub-heading">Âm hữu thanh (cổ họng rung)</h3>
+          <div id="voiced-grid" class="sound-grid"></div>
+          <div id="sound-rules-box" class="detail-callout"></div>
+        </div>
+
+        <div id="ph-panel-ipa" class="panel" hidden>
+          <div class="panel-head">
+            <h2>Máy giải mã &amp; đoán IPA từ mặt chữ</h2>
+            <span class="panel-note">Tách cụm chữ cái (Phonics) để đoán cách đọc từ mới</span>
+          </div>
+          <div class="input-bar">
+            <input id="ipa-input" class="text-input" type="text" placeholder="Nhập từ tiếng Anh (vd: station, phone, boil, light, cake)...">
+            <button id="ipa-decode-btn" class="btn-primary" type="button">Giải mã IPA</button>
+          </div>
+          <div id="ipa-quick-chips" class="quick-chips"></div>
+          <div id="ipa-result-box" class="result-stack"></div>
+          <h3 class="sub-heading">6 quy tắc vàng đoán cách đọc từ mới</h3>
+          <div id="phonics-rules-grid" class="card-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: 5 KHUÔN CÂU & 4 TỪ LOẠI -->
+      <section id="view-patterns" class="view-section" hidden>
+        <header class="view-header">
+          <div>
+            <div class="group-tag">Khung xương câu</div>
+            <h1 class="page-title">5 Khuôn câu xương sống &amp; 4 Từ loại chính</h1>
+            <p class="page-lead">Nắm trật tự lắp từ chuẩn bản ngữ để không còn thiếu to be hoặc dịch ngược tính từ – danh từ.</p>
+          </div>
+        </header>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>5 Khuôn câu cốt lõi</h2>
+            <span class="panel-note">Chọn từng khuôn để xem cấu trúc và bẫy hay gặp</span>
+          </div>
+          <div id="pattern-tabs" class="quick-chips"></div>
+          <div id="pattern-detail-box" class="result-stack"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Phân biệt 4 từ loại chính (N – V – Adj – Adv)</h2>
+            <span class="panel-note">Nhận diện qua đuôi từ và vị trí đứng trong câu</span>
+          </div>
+          <div id="wordtypes-grid" class="card-grid"></div>
+        </article>
+      </section>
+
+      <!-- VIEW 5: BỘ BIẾN HÌNH CÂU -->
+      <section id="view-transformer" class="view-section" hidden>
+        <header class="view-header">
+          <div>
+            <div class="group-tag">Phản xạ biến đổi</div>
+            <h1 class="page-title">Bộ biến hình câu (Sentence Transformer)</h1>
+            <p class="page-lead">Chọn một câu gốc rồi chuyển sang Phủ định, Câu hỏi Yes/No, Wh- hoặc đổi thì để thấy vị trí từ dịch chuyển.</p>
+          </div>
+        </header>
+
+        <article class="panel">
+          <div class="control-group">
+            <label for="tf-select" class="control-label">Chọn câu gốc</label>
+            <select id="tf-select" class="select-input"></select>
+          </div>
+          <div id="tf-base-box" class="sentence-stage"></div>
+          <div class="control-group">
+            <span class="control-label">Chuyển đổi sang dạng</span>
+            <div id="tf-mode-btns" class="quick-chips"></div>
+          </div>
+          <div id="tf-result-box" class="sentence-stage"></div>
+        </article>
+      </section>
+
+      <!-- VIEW 6: SỔ TAY CÂU HAY SAI -->
+      <section id="view-notebook" class="view-section" hidden>
+        <header class="view-header">
+          <div>
+            <div class="group-tag">Ôn tập cá nhân hóa</div>
+            <h1 class="page-title">Sổ tay câu hay sai</h1>
+            <p class="page-lead">Mọi câu bạn làm sai ở Phòng tập ghép câu hoặc Chia động từ sẽ tự động lưu tại đây. Gõ lại câu chuẩn để xóa khỏi sổ.</p>
+          </div>
+          <button id="nb-clear-btn" class="btn-secondary" type="button">Xóa toàn bộ sổ</button>
+        </header>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Danh sách cần luyện lại</h2>
+            <span id="nb-count-text" class="meta-pill">0 câu</span>
+          </div>
+          <div id="nb-list" class="clinic-list"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Cửa sổ tra động từ bất quy tắc -->
+  <div id="irreg-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="irreg-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="irreg-modal-title">Bảng tra động từ bất quy tắc (V1 – V2 – V3)</h2>
+        <button id="irreg-close-btn" class="icon-btn" type="button" aria-label="Đóng cửa sổ">✕</button>
+      </div>
+      <div class="modal-search">
+        <input id="irreg-search" class="text-input" type="text" placeholder="Tìm theo tiếng Anh hoặc nghĩa tiếng Việt (vd: eat, ngủ, mua)...">
+      </div>
+      <div class="table-wrap modal-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>V1 (Nguyên mẫu)</th>
+              <th>V2 (Quá khứ)</th>
+              <th>V3 (Phân từ 2)</th>
+              <th>Nghĩa</th>
+              <th>Nghe</th>
+            </tr>
+          </thead>
+          <tbody id="irreg-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nạp dữ liệu trước, logic sau (chạy trực tiếp file:// không bị CORS) -->
+  <script src="data/tenses/present.js"></script>
+  <script src="data/tenses/past.js"></script>
+  <script src="data/tenses/future.js"></script>
+  <script src="data/tenses/tools.js"></script>
+  <script src="js/tenses/app.js"></script>
+  <script src="data/tenses/extras.js"></script>
+  <script src="js/tenses/extras.js"></script>
+</body>
+</html>

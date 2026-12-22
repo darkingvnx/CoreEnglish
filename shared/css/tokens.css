@@ -1,0 +1,217 @@
+/* =========================================================================
+   CoreEnglish Studio v2.0 — Unified Design Tokens
+   Progressive Google Fonts (online) + Crisp System Font Fallbacks (offline)
+   ========================================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@500;700;900&display=swap');
+
+:root {
+  /* Typography */
+  --ce-display: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ce-sans: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ce-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ce-zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Heiti SC', sans-serif;
+
+  /* Motion */
+  --ce-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ce-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ce-t-fast: 150ms;
+  --ce-t-base: 240ms;
+  --ce-t-slow: 360ms;
+
+  /* Radii */
+  --ce-r-sm: 10px;
+  --ce-r-md: 14px;
+  --ce-r-lg: 20px;
+  --ce-r-xl: 24px;
+  --ce-r-pill: 999px;
+
+  /* Default Hub Surface Palette (Light) */
+  --ce-bg: #f3f5fb;
+  --ce-surface: #ffffff;
+  --ce-surface-2: #eaedf8;
+  --ce-border: #dde1f0;
+  --ce-border-strong: #c1c8e4;
+  --ce-ink: #17183b;
+  --ce-ink-2: #3d4066;
+  --ce-muted: #535779;
+  --ce-accent: #2f45d8;
+
+  /* Semantic RGB channels (Dark defaults for tactile3d/rail apps, overridden below in Light) */
+  --slate-50: 248 250 252;
+  --slate-100: 241 245 249;
+  --slate-200: 226 232 240;
+  --slate-300: 203 213 225;
+  --slate-400: 148 163 184;
+  --slate-500: 100 116 139;
+  --slate-600: 71 85 105;
+  --slate-700: 48 52 90;
+  --slate-800: 32 35 64;
+  --slate-900: 24 26 51;
+  --slate-950: 15 16 34;
+
+  --indigo-300: 165 180 252;
+  --indigo-400: 129 140 248;
+  --indigo-500: 99 102 241;
+  --indigo-600: 79 70 229;
+  --indigo-950: 30 27 75;
+
+  --emerald-300: 110 231 183;
+  --emerald-400: 52 211 153;
+  --emerald-500: 16 185 129;
+  --emerald-600: 5 150 105;
+  --emerald-950: 6 78 59;
+
+  --amber-300: 252 211 77;
+  --amber-400: 251 191 36;
+  --amber-500: 245 158 11;
+  --amber-600: 217 119 6;
+  --amber-950: 69 26 3;
+
+  --rose-300: 253 164 175;
+  --rose-400: 251 113 133;
+  --rose-500: 244 63 94;
+  --rose-600: 225 29 72;
+  --rose-950: 76 5 25;
+
+  --yellow-300: 253 224 71;
+  --yellow-400: 250 204 21;
+  --yellow-500: 234 179 8;
+  --yellow-950: 66 32 6;
+
+  --cyan-300: 103 232 249;
+  --cyan-400: 34 211 238;
+  --cyan-500: 6 182 212;
+  --cyan-600: 8 145 178;
+  --cyan-950: 8 51 68;
+
+  --sky-300: 125 211 252;
+  --sky-400: 56 189 248;
+  --sky-500: 14 165 233;
+  --sky-600: 2 132 199;
+  --sky-950: 8 47 73;
+
+  --primary: 79 70 229;
+  --primary-soft: 129 140 248;
+}
+
+/* Dark Theme Root Surface */
+html[data-theme="dark"],
+html.dark {
+  --ce-bg: #0f1022;
+  --ce-surface: #181a33;
+  --ce-surface-2: #20233f;
+  --ce-border: #2c3052;
+  --ce-border-strong: #41467a;
+  --ce-ink: #eceefd;
+  --ce-ink-2: #c3c7e6;
+  --ce-muted: #a3a8cc;
+}
+
+/* =========================================================================
+   Per-Module Brand Identities (Unified across all 5 Modules)
+   ========================================================================= */
+html.m-tuloi {
+  --ce-accent: #2f45d8;
+  --bg-canvas: #f3f5fb; --bg-sheet: #ffffff; --bg-tint: #eaedf8; --bg-hover: #e0e5f6;
+  --border-hairline: #dde1f0; --border-strong: #c1c8e4;
+  --ink-primary: #17183b; --ink-secondary: #3d4066; --ink-muted: #535779;
+  --accent: #2f45d8; --accent-hover: #2234b3; --accent-soft: #e8ebfd;
+  --var-text: #2f45d8; --var-soft: #e8ebfd; --var-border: #c3caf7;
+}
+html.m-tuloi[data-theme="dark"] {
+  --bg-canvas: #0f1022; --bg-sheet: #181a33; --bg-tint: #20233f; --bg-hover: #292d4f;
+  --border-hairline: #2c3052; --border-strong: #41467a;
+  --ink-primary: #eceefd; --ink-secondary: #c3c7e6; --ink-muted: #a3a8cc;
+  --accent: #99a6ff; --accent-hover: #b4beff; --accent-soft: #232859;
+  --var-text: #99a6ff; --var-soft: #232859; --var-border: #3c448c;
+}
+
+html.m-goctu {
+  --ce-accent: #07705c;
+  --primary: 7 112 92;
+  --primary-soft: 20 150 124;
+  --indigo-300: 110 220 196;
+  --indigo-400: 45 185 155;
+  --indigo-500: 13 140 114;
+  --indigo-600: 7 112 92;
+  --indigo-950: 12 38 34;
+}
+
+html.m-thi {
+  --ce-accent: #a34a0a;
+  --bg-canvas: #f3f5fb; --bg-surface: #ffffff; --bg-subtle: #f7f8fd;
+  --border: #dde1f0; --border-strong: #c1c8e4;
+  --ink: #17183b; --ink-muted: #535779;
+  --accent: #a34a0a; --accent-hover: #843b06;
+  --radius: 16px; --radius-sm: 10px;
+}
+html.m-thi[data-theme="dark"] {
+  --bg-canvas: #0f1022; --bg-surface: #181a33; --bg-subtle: #20233f;
+  --border: #2c3052; --border-strong: #41467a;
+  --ink: #eceefd; --ink-muted: #a3a8cc;
+  --accent: #d9742c; --accent-hover: #eb8942;
+}
+
+html.m-vocab {
+  --ce-accent: #6d28d9;
+}
+
+html.m-zh {
+  --ce-accent: #b3203a;
+  --primary: 179 32 58;
+  --primary-soft: 225 80 105;
+  --indigo-300: 253 170 182;
+  --indigo-400: 240 105 128;
+  --indigo-500: 205 50 80;
+  --indigo-600: 179 32 58;
+  --indigo-950: 45 18 25;
+}
+
+/* Light-mode RGB overrides for Tactile3D modules (Gốc từ & Tiếng Trung) */
+html:is(.m-goctu, .m-zh)[data-theme="light"] {
+  --slate-50: 15 23 42;
+  --slate-100: 23 24 59;
+  --slate-200: 45 50 85;
+  --slate-300: 65 72 108;
+  --slate-400: 88 96 130;
+  --slate-500: 112 120 152;
+  --slate-600: 193 199 224;
+  --slate-700: 218 222 240;
+  --slate-800: 234 237 248;
+  --slate-900: 255 255 255;
+  --slate-950: 243 245 251;
+
+  --emerald-300: 4 120 87;
+  --emerald-400: 5 150 105;
+  --emerald-950: 236 253 245;
+
+  --amber-300: 180 83 9;
+  --amber-400: 217 119 6;
+  --amber-950: 255 251 235;
+
+  --rose-300: 190 18 60;
+  --rose-400: 225 29 72;
+  --rose-950: 255 241 242;
+
+  --sky-300: 3 105 161;
+  --sky-400: 2 132 199;
+  --sky-950: 240 249 255;
+
+  --cyan-300: 14 116 144;
+  --cyan-400: 8 145 178;
+  --cyan-950: 236 254 255;
+
+  --yellow-300: 161 98 7;
+  --yellow-400: 202 138 4;
+  --yellow-950: 254 252 232;
+}
+html.m-goctu[data-theme="light"] {
+  --indigo-300: 7 112 92;
+  --indigo-400: 13 140 114;
+  --indigo-950: 236 253 245;
+}
+html.m-zh[data-theme="light"] {
+  --indigo-300: 179 32 58;
+  --indigo-400: 205 50 80;
+  --indigo-950: 255 241 242;
+}

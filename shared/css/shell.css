@@ -1,0 +1,332 @@
+/* =========================================================================
+   CoreEnglish Studio v2.0 — Dual-Space Hub Shell Styles
+   Phân tách trực quan 2 không gian: Tiếng Anh (EN) | Tiếng Trung (ZH)
+   ========================================================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: var(--ce-sans);
+  background: var(--ce-bg);
+  background-image:
+    radial-gradient(960px 440px at 88% -8%, rgba(47, 69, 216, 0.13), transparent 65%),
+    radial-gradient(760px 400px at 8% 105%, rgba(179, 32, 58, 0.10), transparent 65%);
+  color: var(--ce-ink);
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--ce-t-base) ease, color var(--ce-t-base) ease;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  transition: transform var(--ce-t-fast) var(--ce-ease-out), background-color 180ms ease, box-shadow 220ms ease, opacity 200ms ease;
+}
+button:active { transform: translate3d(0, 1px, 0) scale(0.98); }
+:focus-visible { outline: 2.5px solid #8c9bff; outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* Top Floating Glass Header */
+.hub-header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 14px 0;
+  padding: 8px 12px;
+  border-radius: 18px;
+  border: 1px solid var(--ce-border);
+  background: color-mix(in srgb, var(--ce-surface) 84%, transparent);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 28px -20px rgba(15, 16, 34, 0.45);
+  overflow-x: auto;
+  flex: none;
+}
+
+.hub-header .brand {
+  font: 800 18px var(--ce-display);
+  letter-spacing: -0.02em;
+  padding: 6px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.hub-header .brand:hover { background: color-mix(in srgb, var(--ce-border) 55%, transparent); }
+
+/* Language Space Switcher (EN vs ZH) */
+.space-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--ce-surface-2);
+  border: 1px solid var(--ce-border);
+  flex: none;
+}
+.space-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ce-muted);
+}
+.space-btn[aria-pressed="true"] {
+  background: var(--ce-surface);
+  color: var(--ce-ink);
+  box-shadow: 0 2px 8px -2px rgba(15, 16, 34, 0.25);
+}
+.space-btn.space-zh[aria-pressed="true"] {
+  background: #b3203a;
+  color: #ffffff;
+}
+.space-btn.space-en[aria-pressed="true"] {
+  background: #2f45d8;
+  color: #ffffff;
+}
+
+.hub-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--ce-border);
+  flex: none;
+}
+
+.hub-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.hub-tabs button,
+.hub-action {
+  padding: 7px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hub-tabs button:hover,
+.hub-action:hover {
+  background: color-mix(in srgb, var(--ce-border) 65%, transparent);
+}
+.hub-tabs [aria-current="page"] {
+  background: var(--c);
+  color: #ffffff;
+  box-shadow: 0 6px 16px -6px var(--c);
+}
+
+.sp { flex: 1; }
+
+/* Main Stage & Iframes */
+.hub-main {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+.hub-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 240ms var(--ce-ease-out), transform 240ms var(--ce-ease-out);
+  background: var(--ce-bg);
+}
+.hub-frame.on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Home Launcher */
+#home {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px clamp(14px, 3vw, 40px) 28px;
+  animation: ce-stage-enter 360ms var(--ce-ease-out) both;
+}
+
+.home-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.home-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ce-muted);
+  margin-bottom: 6px;
+}
+.home-top h1 {
+  font: 800 clamp(28px, 4.4vw, 52px)/1.12 var(--ce-display);
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+}
+
+#resume {
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--ce-ink);
+  color: var(--ce-bg);
+  font-weight: 600;
+  font-size: 13.5px;
+  box-shadow: 0 12px 24px -14px var(--ce-ink);
+}
+#resume:hover { transform: translate3d(0, -2px, 0); }
+
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ce-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-grid {
+  display: flex;
+  gap: 12px;
+  min-height: 290px;
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  text-align: left;
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--c) 88%, #fff), var(--c) 45%, color-mix(in srgb, var(--c) 72%, #090a16));
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 20px 38px -22px var(--c);
+  transition: flex-grow 360ms var(--ce-ease-out), transform 240ms var(--ce-ease-out), box-shadow 280ms var(--ce-ease-out);
+}
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px 220px at 85% 12%, rgba(255, 255, 255, 0.22), transparent 70%);
+  opacity: 0.75;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+.panel:hover, .panel:focus-visible {
+  flex-grow: 1.55;
+  transform: translate3d(0, -3px, 0);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 26px 46px -20px var(--c);
+}
+.panel:hover::after { opacity: 1; }
+.panel b { font-size: 17px; letter-spacing: -0.01em; opacity: 0.96; }
+.panel strong {
+  font: 800 clamp(26px, 3.2vw, 44px)/1.18 var(--ce-display);
+  letter-spacing: -0.025em;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+}
+.panel span { line-height: 1.55; font-size: 13.5px; opacity: 0.92; }
+
+/* Independent Chinese Banner Card on Home */
+.zh-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, #b3203a 35%, var(--ce-border));
+  background: linear-gradient(135deg, color-mix(in srgb, #b3203a 14%, var(--ce-surface)), var(--ce-surface));
+}
+.zh-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.zh-emblem {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #b3203a;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font: 900 26px var(--ce-zh);
+  box-shadow: 0 10px 22px -10px #b3203a;
+  flex: none;
+}
+.zh-banner h2 {
+  font: 800 18px var(--ce-display);
+  margin-bottom: 3px;
+}
+.zh-banner p {
+  font-size: 13.5px;
+  color: var(--ce-muted);
+}
+.zh-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.zh-open-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #b3203a;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px -8px #b3203a;
+}
+.zh-open-btn:hover { transform: translate3d(0, -2px, 0); }
+.zh-standalone-link {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ce-border-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ce-ink-2);
+  text-decoration: none;
+}
+.zh-standalone-link:hover { background: var(--ce-surface-2); }
+
+#toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  translate: -50% 0;
+  background: var(--ce-ink);
+  color: var(--ce-bg);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+  z-index: 60;
+}
+#toast:empty { display: none; }
+
+@media (max-width: 860px) {
+  .hub-header { margin: 8px 10px 0; }
+  .panel-grid { flex-direction: column; min-height: auto; }
+  .panel strong { font-size: 28px; }
+}

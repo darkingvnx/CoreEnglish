@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi" class="m-goctu" data-theme="light" data-layout="tactile3d">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WordRoots Studio — Gốc từ &amp; Gia đình từ Tiếng Anh (Offline)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2307705c'/%3E%3Ctext x='18' y='24' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='15' font-weight='800'%3EGR%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../shared/css/tokens.css" />
+  <link rel="stylesheet" href="../shared/css/tactile-utils.css" />
+  <link rel="stylesheet" href="../shared/css/tactile-shell.css" />
+  <link rel="stylesheet" href="../shared/css/base.css" />
+  <script src="../shared/js/theme.js"></script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 1. ICON RAIL -->
+    <aside class="rail-nav no-print" aria-label="Điều hướng Gốc từ Tiếng Anh">
+      <button class="rail-brand" data-tab="explorer" title="WordRoots Studio">
+        <span class="font-black text-emerald-400">EN</span>
+      </button>
+      <button id="rail-btn-explorer" class="rail-group-btn is-active" data-tab="explorer">
+        <i class="ph ph-compass" aria-hidden="true"></i><span>Gốc từ</span>
+      </button>
+      <button id="rail-btn-poster" class="rail-group-btn" data-tab="poster">
+        <i class="ph ph-tree-structure" aria-hidden="true"></i><span>Sơ đồ</span>
+      </button>
+      <button id="rail-btn-immersion" class="rail-group-btn" data-tab="immersion">
+        <i class="ph ph-scan" aria-hidden="true"></i><span>X-Ray</span>
+      </button>
+      <button id="rail-btn-workbench" class="rail-group-btn" data-tab="workbench">
+        <i class="ph ph-flask" aria-hidden="true"></i><span>Xưởng từ</span>
+      </button>
+      <button id="rail-btn-blitz" class="rail-group-btn" data-tab="blitz">
+        <i class="ph ph-lightning" aria-hidden="true"></i><span>Phản xạ</span>
+      </button>
+      <button id="rail-btn-syntax" class="rail-group-btn" data-tab="syntax">
+        <i class="ph ph-cube" aria-hidden="true"></i><span>Xếp câu</span>
+      </button>
+      <button id="rail-btn-database" class="rail-group-btn" data-tab="database">
+        <i class="ph ph-database" aria-hidden="true"></i><span>Dữ liệu</span>
+      </button>
+      <div class="rail-spacer"></div>
+      <button id="rail-btn-radio" class="rail-group-btn" title="Radio nghe lặp Tiếng Anh">
+        <i class="ph ph-radio" aria-hidden="true"></i><span>Radio</span>
+      </button>
+    </aside>
+
+    <!-- 2. FOCUS SIDEBAR -->
+    <aside class="focus-sidebar no-print" aria-label="Danh mục Gốc từ Tiếng Anh">
+      <div class="p-4 flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-emerald-950 border border-emerald-500/40 grid place-items-center text-emerald-300 font-bold text-xs">EN</span>
+          <span class="body-4 text-slate-50">WordRoots Studio</span>
+        </div>
+        <button id="btn-sidebar-collapse" class="icon-btn" style="width:32px;height:32px" title="Thu gọn thanh bên"><i class="ph ph-sidebar-simple"></i></button>
+      </div>
+      <div class="flex-1 overflow-y-auto px-3 py-3 space-y-1">
+        <button id="focus-btn-explorer" class="acc-link is-active" data-tab="explorer"><i class="ph ph-compass"></i><span>1. Khám phá Gốc từ</span></button>
+        <button id="focus-btn-poster" class="acc-link" data-tab="poster"><i class="ph ph-tree-structure"></i><span>2. Sơ đồ Họ từ &amp; In A4</span></button>
+        <button id="focus-btn-immersion" class="acc-link" data-tab="immersion"><i class="ph ph-scan"></i><span>3. Đọc X-Ray &amp; Nghe chép</span></button>
+        <button id="focus-btn-workbench" class="acc-link" data-tab="workbench"><i class="ph ph-flask"></i><span>4. Xưởng lắp ghép Tiền–Gốc–Hậu</span></button>
+        <button id="focus-btn-blitz" class="acc-link" data-tab="blitz"><i class="ph ph-lightning"></i><span>5. Đấu trường &amp; SRS</span></button>
+        <button id="focus-btn-syntax" class="acc-link" data-tab="syntax"><i class="ph ph-cube"></i><span>6. Xếp câu &amp; Phát âm IPA</span></button>
+        <button id="focus-btn-database" class="acc-link" data-tab="database"><i class="ph ph-database"></i><span>7. Kho dữ liệu JSON</span></button>
+      </div>
+      <div class="p-3 border-t border-slate-800 space-y-2">
+        <p id="podcast-now-playing" class="caption-5 text-slate-400 truncate">Radio Tiếng Anh sẵn sàng...</p>
+        <button id="btn-podcast-toggle" class="w-full py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white button-xsm flex items-center justify-center gap-1.5">
+          <i class="ph ph-play"></i> Phát Radio Gốc Từ
+        </button>
+      </div>
+    </aside>
+
+    <!-- 3. MAIN WORKSPACE -->
+    <div class="app-main">
+      <div class="topbar-wrap no-print">
+        <header class="topbar">
+          <button id="btn-focus-toggle" class="icon-btn hidden" title="Ẩn/hiện thanh bên">
+            <i class="ph ph-sidebar-simple"></i>
+          </button>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-bold">EN · Gốc từ</span>
+          <span id="topbar-module-title" class="body-4 text-slate-200 truncate">Khám phá Gốc từ &amp; Gia đình từ Tiếng Anh</span>
+          <div class="top-spacer"></div>
+
+          <div class="layout-switcher" role="group" aria-label="Chọn kiểu giao diện">
+            <button data-layout-btn="tactile3d">3D Rail</button>
+            <button data-layout-btn="dock">Dock 3D</button>
+            <button data-layout-btn="focus">Tập trung</button>
+          </div>
+
+          <div class="stat-chip hide-mobile" title="Số từ đã thuộc qua SRS">
+            <i class="ph ph-check-circle"></i>
+            <b id="en-mastery-counter">0 từ</b>
+          </div>
+
+          <button id="btn-theme-quick" class="icon-btn" title="Đổi Sáng / Tối" aria-label="Đổi Sáng / Tối">
+            <i class="ph ph-circle-half"></i>
+          </button>
+        </header>
+      </div>
+
+      <main id="main" class="app-content p-4 md:p-6 space-y-6">
+        <!-- TAB 1: KHÁM PHÁ GỐC TỪ -->
+        <section id="sec-explorer" class="space-y-5 max-w-6xl mx-auto">
+          <div class="stage-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="caption-3 uppercase tracking-wider text-emerald-400">Hình thái học Tiếng Anh (Morphology)</span>
+                <h1 class="heading-5 text-slate-50">Chọn Gốc Từ Latin / Hy Lạp</h1>
+              </div>
+              <input id="root-search-input" type="search" placeholder="Tìm gốc từ, từ tiếng Anh, nghĩa Việt..." class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-100 w-full sm:w-72" />
+            </div>
+            <div id="root-pills-bar" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div id="root-hero-card" class="stage-card space-y-4"></div>
+
+          <div class="stage-card space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+              <h2 class="title-3 text-slate-50">Bảng tra Tiền tố &amp; Hậu tố thông dụng</h2>
+              <div class="flex gap-1.5">
+                <button id="btn-morph-prefix" class="py-1 px-3 rounded-lg bg-emerald-600 text-white button-xsm">Tiền tố (Prefix)</button>
+                <button id="btn-morph-suffix" class="py-1 px-3 rounded-lg bg-slate-800 text-slate-300 button-xsm">Hậu tố (Suffix)</button>
+              </div>
+            </div>
+            <div id="morpheme-ref-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: SƠ ĐỒ HỌ TỪ & IN A4 -->
+        <section id="sec-poster" class="hidden space-y-5 max-w-6xl mx-auto">
+          <div class="stage-card flex flex-wrap items-center justify-between gap-3 no-print">
+            <div>
+              <span class="caption-3 uppercase tracking-wider text-emerald-400">Bản đồ tư duy họ từ</span>
+              <h2 class="heading-5 text-slate-50">Sơ đồ Cây Gốc Từ &amp; Phiếu In A4</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="poster-root-select" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100"></select>
+              <button id="btn-print-poster" class="py-2 px-3.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg button-xsm flex items-center gap-1.5">
+                <i class="ph ph-printer"></i> In A4
+              </button>
+            </div>
+          </div>
+          <div id="poster-canvas" class="stage-card space-y-5"></div>
+        </section>
+
+        <!-- TAB 3: ĐỌC X-RAY & NGHE CHÉP -->
+        <section id="sec-immersion" class="hidden space-y-5 max-w-6xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 stage-card space-y-4">
+              <div>
+                <span class="caption-3 uppercase tracking-wider text-amber-400">Máy quét gốc từ X-Ray</span>
+                <h2 class="title-2 text-slate-50">Dán đoạn văn Tiếng Anh để bóc tách gốc từ</h2>
+              </div>
+              <textarea id="xray-input" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-slate-100" placeholder="Dán câu hoặc đoạn văn tiếng Anh (vd: I will attend the meeting and inspect the new portable device tomorrow)..."></textarea>
+              <div class="flex gap-2">
+                <button id="btn-run-xray" class="py-2 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg button-xsm flex items-center gap-1.5">
+                  <i class="ph ph-scan"></i> Quét gốc từ
+                </button>
+                <button id="btn-sample-xray" class="py-2 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg button-xsm">Đoạn mẫu</button>
+              </div>
+              <div id="xray-output" class="bg-slate-950 border border-slate-800 rounded-xl p-4 leading-relaxed text-sm text-slate-200"></div>
+            </div>
+
+            <div class="lg:col-span-5 stage-card space-y-4">
+              <div>
+                <span class="caption-3 uppercase tracking-wider text-sky-400">Luyện nghe phản xạ EN</span>
+                <h2 class="title-2 text-slate-50">Nghe câu ví dụ &amp; chép từ khóa</h2>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
+                <p id="dict-prompt-vn" class="body-4 text-amber-300"></p>
+                <div class="flex gap-2">
+                  <button id="btn-dict-play" class="py-2 px-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg button-xsm flex items-center gap-1.5">
+                    <i class="ph ph-speaker-high"></i> Nghe câu mẫu
+                  </button>
+                  <button id="btn-dict-next" class="py-2 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg button-xsm">Câu khác</button>
+                </div>
+                <input id="dict-answer" type="text" placeholder="Gõ từ gốc tiếng Anh bạn nghe được..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100" />
+                <button id="btn-dict-check" class="w-full py-2 px-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg button-xsm">Kiểm tra</button>
+                <p id="dict-feedback" class="caption-2 text-slate-300"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: XƯỞNG LẮP GHÉP TỪ (TIỀN TỐ + GỐC TỪ + HẬU TỐ) -->
+        <section id="sec-workbench" class="hidden space-y-5 max-w-5xl mx-auto">
+          <div class="stage-card space-y-5">
+            <div>
+              <span class="caption-3 uppercase tracking-wider text-emerald-400">Phòng thí nghiệm hình thái từ</span>
+              <h2 class="heading-5 text-slate-50">Xưởng Lắp Ghép Tiền Tố + Gốc Từ + Hậu Tố</h2>
+              <p class="body-6 text-slate-400">Chọn các mảnh ghép bên dưới để thấy cách người bản ngữ kiến tạo hàng loạt từ mới từ 1 gốc từ duy nhất.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+                <label for="wb-prefix-sel" class="caption-3 text-sky-300 block">1. Tiền tố (Prefix — Hướng / Phủ định)</label>
+                <select id="wb-prefix-sel" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100"></select>
+              </div>
+              <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+                <label for="wb-root-sel" class="caption-3 text-amber-300 block">2. Gốc từ trung tâm (Root)</label>
+                <select id="wb-root-sel" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100"></select>
+              </div>
+              <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+                <label for="wb-suffix-sel" class="caption-3 text-emerald-300 block">3. Hậu tố (Suffix — Từ loại)</label>
+                <select id="wb-suffix-sel" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100"></select>
+              </div>
+            </div>
+            <div id="wb-result-card" class="bg-slate-950 border border-emerald-500/40 rounded-2xl p-5 space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: ĐẤU TRƯỜNG PHẢN XẠ & THẺ SRS -->
+        <section id="sec-blitz" class="hidden space-y-6 max-w-6xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 stage-card space-y-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-3 border-b border-slate-700 pb-3">
+                <div>
+                  <span class="caption-3 uppercase tracking-wider text-yellow-400">Phản xạ gốc từ Tiếng Anh</span>
+                  <h3 class="title-2 text-slate-50">Đấu trường 3.5 giây</h3>
+                </div>
+                <div class="text-right">
+                  <span class="caption-5 text-slate-400 block">Chuỗi thắng</span>
+                  <span id="blitz-combo" class="title-2 text-yellow-400 font-mono">0</span>
+                </div>
+              </div>
+              <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden border border-slate-700">
+                <div id="blitz-timer-bar" class="bg-yellow-400 h-full w-full origin-left transition-transform duration-200"></div>
+              </div>
+              <div id="blitz-arena" class="space-y-4 py-4 text-center">
+                <p class="body-6 text-slate-400">Nhìn nghĩa tiếng Việt và chọn đúng từ Tiếng Anh có gốc tương ứng trong 3.5 giây.</p>
+                <button id="btn-blitz-start" class="py-2 px-4 bg-yellow-500 hover:bg-yellow-400 text-slate-950 button-sm rounded-lg">Bắt đầu phản xạ</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 stage-card space-y-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-3 border-b border-slate-700 pb-3">
+                <div>
+                  <span class="caption-3 uppercase tracking-wider text-emerald-400">Ghi nhớ ngắt quãng</span>
+                  <h3 class="title-2 text-slate-50">Flashcard Gốc Từ (SRS)</h3>
+                </div>
+                <span id="srs-card-index" class="caption-3 font-mono text-slate-300">1 / 30</span>
+              </div>
+              <div id="srs-card-display" class="min-h-[210px] bg-slate-950 border border-emerald-500/40 rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:border-emerald-400 space-y-2"></div>
+              <div class="grid grid-cols-3 gap-2">
+                <button data-srs="hard" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-rose-950 border border-rose-500/40 text-rose-300 button-xsm">Quên (Ôn lại)</button>
+                <button data-srs="good" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-amber-950 border border-amber-500/40 text-amber-300 button-xsm">Hơi nhớ</button>
+                <button data-srs="easy" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-emerald-950 border border-emerald-500/40 text-emerald-300 button-xsm">Thuộc lòng</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: XẾP KHỐI CÂU TIẾNG ANH & PHÁT ÂM MICRO -->
+        <section id="sec-syntax" class="hidden space-y-6 max-w-6xl mx-auto">
+          <div class="stage-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-3">
+              <h2 class="title-2 text-slate-50">Xếp khối trật tự câu Tiếng Anh (S + V + O + Place + Time)</h2>
+              <button id="btn-syntax-next" class="py-2 px-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg button-xsm">Câu tiếp theo</button>
+            </div>
+            <div id="syntax-puzzle-box" class="space-y-4"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="stage-card space-y-3">
+              <h3 class="caption-3 uppercase tracking-wider text-amber-400">Quy tắc trật tự câu Tiếng Anh</h3>
+              <div id="en-grammar-rules-box" class="space-y-3"></div>
+            </div>
+            <div class="stage-card space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="caption-3 uppercase tracking-wider text-emerald-400">Chấm phát âm Tiếng Anh qua Micro (EN)</h3>
+                <button id="btn-voice-next" class="py-1.5 px-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 button-xsm rounded-lg text-slate-200">Đổi từ</button>
+              </div>
+              <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <h4 id="voice-target-text" class="text-3xl font-black text-emerald-300">attend</h4>
+                    <span id="voice-target-ipa" class="font-mono text-sm text-amber-300">/əˈtend/</span>
+                  </div>
+                  <div class="flex gap-2">
+                    <button id="btn-voice-listen" class="py-2 px-3 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 rounded-lg button-xsm flex items-center gap-1">
+                      <i class="ph ph-speaker-high"></i> Nghe
+                    </button>
+                    <button id="btn-voice-record" class="py-2 px-3 bg-rose-600 hover:bg-rose-500 text-white rounded-lg button-xsm flex items-center gap-1">
+                      <i class="ph ph-microphone"></i> Đọc thử
+                    </button>
+                  </div>
+                </div>
+                <p id="voice-target-mean" class="caption-2 text-slate-300"></p>
+                <div class="bg-slate-900 p-3 rounded-lg border border-slate-700">
+                  <p id="voice-heard-text" class="caption-3 text-slate-300">Chưa thu âm...</p>
+                  <p id="voice-score-badge" class="caption-3 text-emerald-400 mt-1"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 7: KHO DỮ LIỆU JSON -->
+        <section id="sec-database" class="hidden space-y-5 max-w-5xl mx-auto">
+          <div class="stage-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="caption-3 uppercase tracking-wider text-emerald-400">Quản lý kho Gốc từ Tiếng Anh</span>
+                <h2 class="heading-5 text-slate-50">Nhập / Xuất bộ Gốc từ JSON</h2>
+                <p class="body-6 text-slate-400">Tương thích các bộ JSON gốc từ (kể cả kho tham khảo trong <code>archive/datasets/</code>). Dữ liệu Tiếng Trung sẽ được tự động lọc sạch để không trộn lẫn.</p>
+              </div>
+              <span id="db-stats-badge" class="px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-bold"></span>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <label class="py-2 px-3.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg button-xsm cursor-pointer inline-flex items-center gap-1.5">
+                <i class="ph ph-download-simple"></i> Chọn file JSON để gộp
+                <input id="db-file-input" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+              <button id="btn-db-export" class="py-2 px-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg button-xsm">Xuất JSON hiện tại</button>
+              <button id="btn-db-reset" class="py-2 px-3.5 bg-slate-800 hover:bg-rose-950 text-rose-300 border border-rose-500/40 rounded-lg button-xsm">Khôi phục mặc định</button>
+            </div>
+            <p id="db-status-msg" class="caption-2 text-emerald-300"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- FLOATING DOCK (Mobile & Dock Mode) -->
+  <nav class="floating-dock no-print" aria-label="Thanh Dock điều hướng">
+    <button class="dock-btn" data-tab="explorer"><i class="ph ph-compass"></i><span>Gốc từ</span></button>
+    <button class="dock-btn" data-tab="poster"><i class="ph ph-tree-structure"></i><span>Sơ đồ</span></button>
+    <button class="dock-btn" data-tab="immersion"><i class="ph ph-scan"></i><span>X-Ray</span></button>
+    <button class="dock-btn" data-tab="workbench"><i class="ph ph-flask"></i><span>Xưởng từ</span></button>
+    <button class="dock-btn" data-tab="blitz"><i class="ph ph-lightning"></i><span>Phản xạ</span></button>
+    <button class="dock-btn" data-tab="syntax"><i class="ph ph-cube"></i><span>Xếp câu</span></button>
+  </nav>
+
+  <!-- Shared Runtime + Sharded Pure-English Data -->
+  <script src="../shared/js/icons.js"></script>
+  <script src="../shared/js/speech.js"></script>
+  <script src="data/word-roots/morphemes.js"></script>
+  <script src="data/word-roots/roots.js"></script>
+  <script src="data/word-roots/syntax.js"></script>
+  <script src="js/word-roots/app.js"></script>
+</body>
+</html>

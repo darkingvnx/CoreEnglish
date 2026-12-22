@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="vi" class="antialiased m-vocab">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiFlip A1–B2 — Flashcard &amp; Mô Phỏng Chuẩn Cambridge (Offline)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%234f46e5'/%3E%3Ctext x='18' y='24' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='16' font-weight='700'%3ELF%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../shared/css/tokens.css" />
+  <link rel="stylesheet" href="css/flashcards-utils.css" />
+  <link rel="stylesheet" href="css/flashcards.css" />
+  <link rel="stylesheet" href="../shared/css/base.css" />
+  <script src="../shared/js/theme.js"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 selection:bg-indigo-500/20">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="shrink-0 w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm font-bold text-base tracking-tight">
+            LF
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+              LexiFlip <span class="brand-badge text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 align-middle ml-1">Cambridge A1–B2</span>
+            </h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">255+ từ vựng · Mô phỏng trực quan · Luyện gõ · 100% Offline</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Open Import/Export & Prompt Studio Modal -->
+          <button id="btn-open-studio" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/30 text-xs font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-500/20 active:scale-95 transition-all cursor-pointer" title="Tạo từ mới, Nhập/Xuất file JSON &amp; Prompt AI">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+            </svg>
+            <span class="hidden sm:inline">Tạo từ &amp; JSON</span>
+            <span class="sm:hidden">JSON</span>
+          </button>
+
+          <!-- Accent Selector -->
+          <div class="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-medium" role="group" aria-label="Chọn giọng phát âm">
+            <button id="btn-accent-uk" type="button" class="px-2.5 py-1 rounded-lg transition-colors cursor-pointer" title="Giọng Anh - Anh (UK)">
+              UK
+            </button>
+            <button id="btn-accent-us" type="button" class="px-2.5 py-1 rounded-lg transition-colors cursor-pointer" title="Giọng Anh - Mỹ (US)">
+              US
+            </button>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button id="btn-theme" type="button" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition-colors cursor-pointer" aria-label="Chuyển chế độ Sáng/Tối" title="Chuyển chế độ Sáng/Tối">
+            <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <svg id="icon-moon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Focused Workspace -->
+    <main class="flex-1 mx-auto w-full max-w-4xl px-4 sm:px-6 py-4 sm:py-6 flex flex-col gap-4">
+      <!-- Progress & Quick Stats Card -->
+      <section class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">Tiến độ học tập</span>
+            <span id="progress-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+              Đã thuộc 0/255 từ
+            </span>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <span id="review-count-label" class="font-medium text-amber-600 dark:text-amber-400">Cần ôn lại: 0</span>
+            <span id="progress-percent" class="font-semibold text-slate-700 dark:text-slate-200">0%</span>
+            <button id="btn-reset" type="button" class="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors underline underline-offset-2 cursor-pointer" title="Đặt lại toàn bộ tiến độ">
+              Đặt lại
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+          <div id="progress-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </section>
+
+      <!-- Search, Grouped Topic Selector, Level & Status Filters -->
+      <section class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 sm:p-4 shadow-sm flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <!-- Search Box -->
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+            </svg>
+            <input id="input-search" type="text" placeholder="Tìm từ tiếng Anh, nghĩa tiếng Việt, IPA..." autocomplete="off" class="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors" />
+            <button id="btn-clear-search" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center justify-center cursor-pointer" aria-label="Xóa tìm kiếm" title="Xóa tìm kiếm">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Grouped Topic Select -->
+          <div class="flex items-center gap-2">
+            <select id="select-topic" aria-label="Chọn chủ đề từ vựng" class="flex-1 sm:w-56 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:border-indigo-500 cursor-pointer"></select>
+
+            <button id="btn-toggle-topics" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-95 transition-all cursor-pointer shrink-0" title="Mở bảng 24 chủ đề theo nhóm">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h16"></path>
+              </svg>
+              <span class="hidden sm:inline">Chủ đề</span>
+            </button>
+
+            <button id="btn-shuffle" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-95 transition-all cursor-pointer shrink-0" title="Trộn ngẫu nhiên thứ tự thẻ">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path>
+              </svg>
+              <span class="hidden sm:inline">Trộn thẻ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Secondary Row: CEFR Level + Status Pills + Filter Result Count -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5" id="level-filters" role="group" aria-label="Lọc theo trình độ CEFR"></div>
+          <div class="flex flex-wrap items-center gap-1.5" id="status-filters" role="group" aria-label="Lọc theo trạng thái học"></div>
+        </div>
+
+        <!-- Collapsible Grouped Topic Chips Drawer -->
+        <div id="topic-drawer" class="hidden border-t border-slate-200 dark:border-slate-800 pt-3 flex flex-col gap-3">
+          <div id="topic-filters" class="flex flex-col gap-3" role="tablist" aria-label="Lọc nhanh theo nhóm chủ đề"></div>
+        </div>
+      </section>
+
+      <!-- Study Mode Switcher (Flashcard 3D / Typing Practice / Word List) -->
+      <section class="flex justify-center">
+        <div class="inline-flex flex-wrap items-center justify-center rounded-2xl bg-slate-200/70 dark:bg-slate-800 p-1 gap-1" role="tablist" aria-label="Chọn chế độ học">
+          <button id="btn-mode-flashcard" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            Thẻ Flashcard 3D
+          </button>
+          <button id="btn-mode-typing" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            Nhập từ kiểm tra
+          </button>
+          <button id="btn-mode-list" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            Danh sách từ
+          </button>
+        </div>
+      </section>
+
+      <!-- Study Stage -->
+      <section class="flex-1 flex flex-col items-center justify-center py-1">
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden w-full max-w-xl rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 sm:p-10 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <h2 id="empty-state-title" class="text-lg font-bold text-slate-900 dark:text-white mb-1">Không có thẻ nào khớp bộ lọc</h2>
+          <p id="empty-state-desc" class="text-sm text-slate-500 dark:text-slate-400 mb-5">Hãy xóa từ khóa tìm kiếm hoặc chuyển về xem toàn bộ kho từ vựng.</p>
+          <button id="btn-back-all" type="button" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-500 transition-colors cursor-pointer">
+            Xem tất cả từ vựng
+          </button>
+        </div>
+
+        <!-- Active Stage Container (Modes 1 & 2) -->
+        <div id="card-stage" class="w-full max-w-xl flex flex-col items-center gap-4">
+          <!-- Counter & Status Pill -->
+          <div class="w-full flex items-center justify-between text-xs sm:text-sm text-slate-500 dark:text-slate-400 px-1">
+            <span id="card-counter" class="font-semibold text-slate-700 dark:text-slate-200">Thẻ 1 / 255</span>
+            <div class="flex items-center gap-2">
+              <span id="typing-streak-pill" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                Đúng: 0 · Chuỗi: 0
+              </span>
+              <span id="card-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                Chưa học
+              </span>
+            </div>
+          </div>
+
+          <!-- ==================== MODE 1: FLASHCARD 3D + VISUAL MODEL ==================== -->
+          <div id="panel-mode-flashcard" class="w-full flex flex-col items-center gap-4">
+            <div id="flashcard-scene" class="w-full h-[27rem] sm:h-[29rem] perspective-1000 cursor-pointer select-none focus:outline-none" tabindex="0" role="button" aria-label="Nhấp hoặc nhấn phím Space để lật thẻ">
+              <div id="flashcard-inner" class="relative w-full h-full preserve-3d transition-transform duration-500 ease-out">
+                <!-- FRONT FACE -->
+                <div class="card-face backface-hidden absolute inset-0 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-lg p-5 sm:p-7 flex flex-col justify-between">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="front-topic" class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                      Chào hỏi &amp; giới thiệu
+                    </span>
+                    <span id="front-level" class="text-xs font-bold tracking-wide px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                      A1
+                    </span>
+                  </div>
+
+                  <!-- Interactive SVG Model / Simulation Box -->
+                  <div id="front-visual-box" class="w-full flex flex-col items-center mt-2" title="Nhấp vào mô phỏng để nghe phát âm">
+                    <div id="front-visual-svg" class="w-full max-w-sm h-28 sm:h-32 flex items-center justify-center"></div>
+                    <p id="front-visual-caption" class="text-[11px] text-slate-400 dark:text-slate-500 text-center mt-1"></p>
+                  </div>
+
+                  <div class="flex flex-col items-center text-center my-auto gap-2">
+                    <h2 id="front-word" class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                      hello
+                    </h2>
+
+                    <div class="flex items-center justify-center gap-2 text-xs sm:text-sm">
+                      <span id="front-pos" class="font-semibold italic text-indigo-600 dark:text-indigo-400">exclamation</span>
+                      <span id="front-grammar" class="font-mono text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hidden"></span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 mt-1">
+                      <button id="btn-speak-uk" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 text-xs sm:text-sm hover:border-indigo-300 dark:hover:border-indigo-500/50 active:scale-95 transition-all cursor-pointer" title="Nghe giọng Anh - Anh (UK)">
+                        <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-indigo-600 text-white">UK</span>
+                        <span id="front-ipa-uk" class="font-mono">/həˈləʊ/</span>
+                      </button>
+                      <button id="btn-speak-us" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 text-xs sm:text-sm hover:border-rose-300 dark:hover:border-rose-500/50 active:scale-95 transition-all cursor-pointer" title="Nghe giọng Anh - Mỹ (US)">
+                        <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-rose-600 text-white">US</span>
+                        <span id="front-ipa-us" class="font-mono">/həˈloʊ/</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="text-center text-xs text-slate-400 dark:text-slate-500">
+                    Nhấp thẻ, vuốt trái/phải hoặc nhấn <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px]">Space</kbd> để lật
+                  </div>
+                </div>
+
+                <!-- BACK FACE -->
+                <div class="card-face backface-hidden rotate-y-180 absolute inset-0 rounded-3xl border border-indigo-200/90 dark:border-indigo-500/30 bg-gradient-to-br from-white to-indigo-50/40 dark:from-slate-900 dark:to-slate-800/80 shadow-lg p-5 sm:p-7 flex flex-col justify-between overflow-y-auto">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="back-word-mini" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+                      hello · exclamation
+                    </span>
+                    <span id="back-level-badge" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Cambridge A1</span>
+                  </div>
+
+                  <div class="my-auto flex flex-col gap-3 py-2">
+                    <div class="text-center">
+                      <p id="back-meaning" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-snug">
+                        Xin chào
+                      </p>
+                      <p id="back-definition-en" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed"></p>
+                    </div>
+
+                    <div class="rounded-2xl bg-white/90 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-700/70 p-3.5 text-left">
+                      <div class="flex items-start justify-between gap-2 mb-1">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Ví dụ thực tế</span>
+                        <button id="btn-speak-example" type="button" class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors cursor-pointer" title="Nghe câu ví dụ">
+                          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"></path>
+                          </svg>
+                          Nghe
+                        </button>
+                      </div>
+                      <p id="back-example-en" class="text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed mb-1"></p>
+                      <p id="back-example-vi" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed"></p>
+                    </div>
+
+                    <div id="back-collocations-wrap" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+                  </div>
+
+                  <div class="text-center text-xs text-slate-400 dark:text-slate-500">
+                    Đánh giá bên dưới hoặc nhấn <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px]">1</kbd> Chưa nhớ · <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px]">2</kbd> Đã thuộc
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Memory Assessment Buttons -->
+            <div id="rating-actions" class="w-full grid grid-cols-2 gap-3 transition-all duration-200 opacity-0 pointer-events-none translate-y-2">
+              <button id="btn-mark-review" type="button" class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 font-semibold text-sm hover:bg-amber-100 dark:hover:bg-amber-500/20 active:scale-95 transition-all cursor-pointer">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                <span>Chưa nhớ</span>
+              </button>
+              <button id="btn-mark-mastered" type="button" class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-500 active:scale-95 transition-all shadow-sm cursor-pointer">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>Đã thuộc</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ==================== MODE 2: TYPING & SPELLING CHECK ==================== -->
+          <div id="panel-mode-typing" class="hidden w-full rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-lg p-5 sm:p-7 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="typing-topic" class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">Chào hỏi &amp; giới thiệu</span>
+              <div class="flex items-center gap-2">
+                <span id="typing-pos" class="text-xs font-semibold italic text-indigo-600 dark:text-indigo-400">noun [C]</span>
+                <span id="typing-level" class="text-xs font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">A1</span>
+              </div>
+            </div>
+
+            <!-- Visual Cue Simulation -->
+            <div class="w-full flex flex-col items-center">
+              <div id="typing-visual-svg" class="w-full max-w-sm h-28 flex items-center justify-center"></div>
+            </div>
+
+            <!-- Prompt: Vietnamese Meaning + Cambridge English Definition + Audio Dictation -->
+            <div class="text-center flex flex-col gap-1.5">
+              <h2 id="typing-meaning" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-snug">Xin chào</h2>
+              <p id="typing-def-en" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed"></p>
+              <div class="mt-1 flex flex-wrap items-center justify-center gap-2">
+                <button id="btn-typing-listen" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-500/20 active:scale-95 transition-all cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"></path>
+                  </svg>
+                  Nghe đọc (Chép chính tả)
+                </button>
+                <button id="btn-typing-hint" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-95 transition-all cursor-pointer">
+                  Gợi ý chữ cái
+                </button>
+              </div>
+              <p id="typing-hint-display" class="hidden font-mono text-sm tracking-widest text-indigo-600 dark:text-indigo-400 font-bold mt-1"></p>
+            </div>
+
+            <!-- Input Form -->
+            <form id="typing-form" class="flex flex-col sm:flex-row gap-2.5 mt-1" autocomplete="off">
+              <input id="input-typing-answer" type="text" placeholder="Nhập từ tiếng Anh rồi nhấn Enter..." spellcheck="false" class="flex-1 px-4 py-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-base font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors" />
+              <button id="btn-typing-check" type="submit" class="px-5 py-3 rounded-2xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 active:scale-95 transition-all shadow-sm cursor-pointer shrink-0">
+                Kiểm tra
+              </button>
+            </form>
+
+            <!-- Detailed Feedback Area -->
+            <div id="typing-feedback" class="hidden rounded-2xl border p-3.5 text-sm flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span id="typing-feedback-title" class="font-bold"></span>
+                <button id="btn-typing-reveal" type="button" class="text-xs font-semibold underline cursor-pointer">Xem đáp án</button>
+              </div>
+              <div id="typing-diff-row" class="font-mono text-base tracking-wide flex flex-wrap items-center gap-1"></div>
+              <p id="typing-answer-info" class="hidden text-xs text-slate-600 dark:text-slate-300"></p>
+            </div>
+          </div>
+
+          <!-- Navigation Controls -->
+          <div id="card-nav-controls" class="w-full flex items-center justify-between gap-3 pt-1">
+            <button id="btn-prev" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+              </svg>
+              <span>Thẻ trước</span>
+            </button>
+
+            <button id="btn-flip" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-sm font-medium hover:bg-slate-800 dark:hover:bg-indigo-500 active:scale-95 transition-all cursor-pointer">
+              Lật thẻ
+            </button>
+
+            <button id="btn-next" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all cursor-pointer">
+              <span>Thẻ tiếp</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== MODE 3: PAGINATED WORD LIST DIRECTORY ==================== -->
+        <div id="panel-mode-list" class="hidden w-full flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <span id="list-summary" class="font-semibold text-slate-700 dark:text-slate-200">Hiển thị 1–20 / 255 từ</span>
+            <span>Nhấp vào một từ để mở ngay thẻ Flashcard tương ứng</span>
+          </div>
+
+          <div id="word-list-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+          <!-- Pagination Controls -->
+          <div id="list-pagination" class="flex items-center justify-between gap-3 pt-2">
+            <button id="btn-list-prev" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all cursor-pointer">
+              Trang trước
+            </button>
+            <span id="list-page-info" class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">Trang 1 / 13</span>
+            <button id="btn-list-next" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all cursor-pointer">
+              Trang sau
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Keyboard Shortcuts Bar -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-900/60 py-3">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
+        <span class="inline-flex items-center gap-1.5">
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-700 dark:text-slate-300">←</kbd>
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-700 dark:text-slate-300">→</kbd>
+          Chuyển thẻ
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-700 dark:text-slate-300">Space</kbd>
+          Lật thẻ
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-700 dark:text-slate-300">S</kbd>
+          Phát âm
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-700 dark:text-slate-300">1</kbd>
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-700 dark:text-slate-300">2</kbd>
+          Chưa nhớ / Đã thuộc
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-700 dark:text-slate-300">Enter</kbd>
+          Kiểm tra từ (chế độ gõ)
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL: Create Word / Import & Export JSON / Prompt Studio -->
+  <div id="studio-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[90vh] rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Quản lý từ vựng, JSON &amp; Prompt AI</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Tạo từ kèm mô phỏng SVG tức thì, Nhập/Xuất file .json hoặc tạo Prompt chuẩn Cambridge</p>
+        </div>
+        <button id="btn-close-studio" type="button" class="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer" aria-label="Đóng">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-5 pt-3 flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800">
+        <button id="tab-btn-create" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 cursor-pointer">
+          1. Tạo từ mới
+        </button>
+        <button id="tab-btn-import" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer">
+          2. Import / Export JSON
+        </button>
+        <button id="tab-btn-prompt" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer">
+          3. Prompt AI
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 flex flex-col gap-4">
+        <!-- TAB 1: Create New Word with Live Auto-Simulation -->
+        <form id="tab-panel-create" class="flex flex-col gap-3" autocomplete="off">
+          <!-- Live Auto-Generated Simulation Preview -->
+          <div class="rounded-2xl border border-indigo-200/80 dark:border-indigo-500/30 bg-indigo-50/40 dark:bg-slate-950/60 p-3 flex flex-col items-center">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">Xem trước mô phỏng trực quan tự động</span>
+            <div id="create-visual-preview" class="w-full max-w-sm h-28 flex items-center justify-center"></div>
+            <p id="create-visual-caption" class="text-[11px] text-slate-500 dark:text-slate-400 text-center mt-1"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="new-word" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Từ tiếng Anh *</label>
+              <input id="new-word" type="text" required placeholder="VD: laptop, get up, pick up..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="new-meaning" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Nghĩa tiếng Việt *</label>
+              <input id="new-meaning" type="text" required placeholder="VD: Máy tính xách tay, thức dậy..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="new-pos" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Từ loại</label>
+              <select id="new-pos" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500">
+                <option value="noun">noun (Danh từ)</option>
+                <option value="verb">verb (Động từ)</option>
+                <option value="phrasal verb">phrasal verb (Cụm động từ)</option>
+                <option value="adjective">adjective (Tính từ)</option>
+                <option value="adverb">adverb (Trạng từ)</option>
+                <option value="preposition">preposition (Giới từ)</option>
+                <option value="conjunction">conjunction (Liên từ)</option>
+                <option value="exclamation">exclamation (Thán từ)</option>
+                <option value="phrase">phrase (Cụm từ)</option>
+              </select>
+            </div>
+            <div>
+              <label for="new-level" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Trình độ CEFR</label>
+              <select id="new-level" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500">
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+                <option value="B1">B1</option>
+                <option value="B2">B2</option>
+              </select>
+            </div>
+            <div>
+              <label for="new-ipa" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Phiên âm IPA (tùy chọn)</label>
+              <input id="new-ipa" type="text" placeholder="VD: /ˈlæp.tɒp/" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="new-topic" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Chủ đề</label>
+              <input id="new-topic" type="text" list="topic-suggestions" value="Tự thêm" placeholder="VD: Công nghệ, Sức khỏe..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" />
+              <datalist id="topic-suggestions"></datalist>
+            </div>
+            <div>
+              <label for="new-example-en" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Câu ví dụ tiếng Anh (tùy chọn)</label>
+              <input id="new-example-en" type="text" placeholder="I use my laptop every day." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="new-example-vi" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Dịch ví dụ tiếng Việt (tùy chọn)</label>
+              <input id="new-example-vi" type="text" placeholder="Tôi dùng máy tính xách tay mỗi ngày." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-500 active:scale-95 transition-all shadow-sm cursor-pointer">
+              Lưu từ &amp; Mô phỏng
+            </button>
+          </div>
+        </form>
+
+        <!-- TAB 2: Import / Export JSON -->
+        <div id="tab-panel-import" class="hidden flex flex-col gap-4">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Nhập từ file (.json) — Gộp an toàn không mất dữ liệu cũ</span>
+              <span id="custom-count-info" class="text-xs text-slate-500 dark:text-slate-400">Từ đã thêm: 0</span>
+            </div>
+
+            <div id="json-dropzone" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/60 p-6 text-center transition-colors cursor-pointer">
+              <input id="input-file-json" type="file" accept=".json,application/json" class="hidden" />
+              <div class="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                </svg>
+              </div>
+              <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">Kéo thả file .json vào đây hoặc bấm để chọn file</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Hỗ trợ cả file mảng từ vựng mới lẫn file sao lưu tiến độ LexiFlip</p>
+              <button id="btn-pick-file" type="button" class="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-500 active:scale-95 transition-all cursor-pointer">
+                Chọn file .json từ máy
+              </button>
+            </div>
+            <p id="import-error" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400"></p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/40 p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Xuất file (.json)</span>
+              <button id="btn-clear-custom" type="button" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">
+                Xóa từ tự thêm
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button id="btn-export-all" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all cursor-pointer">
+                Xuất toàn bộ từ
+              </button>
+              <button id="btn-export-custom" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all cursor-pointer">
+                Xuất từ đã thêm
+              </button>
+              <button id="btn-export-backup" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500 active:scale-95 transition-all cursor-pointer">
+                Sao lưu tiến độ
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-200 dark:border-slate-800 pt-3 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Hoặc dán nhanh văn bản JSON (tùy chọn)</span>
+              <button id="btn-import-json" type="button" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
+                Nạp từ ô dán
+              </button>
+            </div>
+            <textarea id="textarea-json-import" rows="3" placeholder='Dán mảng JSON vào đây nếu muốn nạp nhanh không qua file...' class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs text-slate-800 dark:text-slate-200 leading-relaxed focus:outline-none focus:border-indigo-500"></textarea>
+          </div>
+        </div>
+
+        <!-- TAB 3: Prompt AI -->
+        <div id="tab-panel-prompt" class="hidden flex flex-col gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="input-prompt-topic" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Chủ đề muốn học</label>
+              <input id="input-prompt-topic" type="text" value="Mua sắm (Shopping)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="input-prompt-level" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Trình độ CEFR</label>
+              <select id="input-prompt-level" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500">
+                <option value="A1–B2" selected>A1–B2 (Giao tiếp toàn diện)</option>
+                <option value="A1">A1 (Mới bắt đầu)</option>
+                <option value="A2">A2 (Sơ cấp)</option>
+                <option value="B1">B1 (Trung cấp)</option>
+                <option value="B2">B2 (Trung cao cấp)</option>
+              </select>
+            </div>
+            <div>
+              <label for="input-prompt-count" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Số lượng từ</label>
+              <input id="input-prompt-count" type="number" min="1" max="30" value="10" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <textarea id="textarea-prompt" rows="10" readonly class="w-full p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs text-slate-700 dark:text-slate-300 leading-relaxed focus:outline-none"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Dán prompt này cho AI, lưu kết quả thành file .json rồi Import ở Tab 2.</span>
+            <button id="btn-copy-prompt" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-500 active:scale-95 transition-all cursor-pointer">
+              Sao chép Prompt
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-200 translate-y-2">
+    Thông báo
+  </div>
+
+  <!-- Modular Vanilla JS (100% Offline, zero CDN) -->
+  <script src="../shared/js/speech.js"></script>
+  <script src="data/flashcards/meta.js"></script>
+  <script src="data/flashcards/group-life.js"></script>
+  <script src="data/flashcards/group-lifestyle.js"></script>
+  <script src="data/flashcards/group-world.js"></script>
+  <script src="data/flashcards/group-core.js"></script>
+  <script src="js/flashcards/storage.js"></script>
+  <script src="js/flashcards/visualizer.js"></script>
+  <script src="js/flashcards/app.js"></script>
+</body>
+</html>
