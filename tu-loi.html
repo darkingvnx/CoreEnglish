@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" class="m-tuloi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NativeCore Studio — Học tiếng Anh theo tư duy bản địa</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <script src="js/svg-guard.js" defer></script>
+  <script src="js/data-validator.js" defer></script>
+  <script src="data/lessons.js" defer></script>
+  <script src="js/tu-loi-app.js" defer></script>
+<link rel="stylesheet" href="css/ce-theme.css">
+</head>
+<body>
+  <header class="studio-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">N</div>
+        <span class="brand-name">NativeCore</span>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Chế độ học tập">
+        <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="core">Nghĩa lõi</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="chunks">Lắp ráp câu</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="roleplay">Giao tiếp</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-speed-toggle" class="btn btn-sm" type="button" title="Đổi tốc độ đọc">1.0x</button>
+        <button id="btn-open-import" class="btn btn-sm" type="button">Nạp JSON</button>
+        <button id="btn-theme-toggle" class="btn btn-sm" type="button" aria-label="Đổi giao diện Sáng/Tối">Tối</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="pill-rail-wrap">
+    <div class="pill-rail-bar">
+      <div class="rail-top">
+        <div id="rail-tabs" class="rail-tabs" role="tablist" aria-label="Nhóm từ lõi"></div>
+        <div class="rail-tools">
+          <input id="rail-search" class="rail-search" type="search" placeholder="Tìm nhanh... ( / )" aria-label="Tìm nhanh bài học" />
+          <button id="btn-rail-expand" class="btn btn-sm btn-ghost" type="button" aria-expanded="false" title="Mở bảng toàn bộ danh sách">Mở rộng</button>
+        </div>
+      </div>
+      <div id="rail-scroller" class="rail-scroller">
+        <button id="rail-prev" class="rail-arrow left" type="button" aria-label="Cuộn trái">‹</button>
+        <div id="pill-rail" class="pill-rail" aria-label="Chọn từ lõi hoặc tình huống"></div>
+        <button id="rail-next" class="rail-arrow right" type="button" aria-label="Cuộn phải">›</button>
+      </div>
+    </div>
+    <div id="rail-grid" class="rail-grid" hidden></div>
+  </div>
+
+  <main class="studio-stage">
+    <!-- CHẾ ĐỘ 1: BẢN ĐỒ NGHĨA LÕI -->
+    <section id="panel-core" class="view-panel active" role="tabpanel" aria-label="Bản đồ Nghĩa lõi">
+      <div class="word-hero">
+        <div>
+          <h1 id="word-display" class="word-display">Đang tải...</h1>
+          <div class="word-meta">
+            <span id="word-phonetic"></span>
+            <span aria-hidden="true">•</span>
+            <span id="word-category"></span>
+          </div>
+          <p id="word-concept" class="word-concept"></p>
+        </div>
+        <div class="word-actions">
+          <button id="btn-fav-word" class="btn btn-sm" type="button" aria-pressed="false">☆ Yêu thích</button>
+          <button id="btn-learned-word" class="btn btn-sm" type="button" aria-pressed="false">✓ Đã học</button>
+          <button id="btn-speak-word" class="btn btn-primary" type="button">🔊 Nghe phát âm</button>
+        </div>
+      </div>
+
+      <div class="schema-canvas">
+        <div id="svg-stage-container" aria-label="Biểu đồ lược đồ hình ảnh"></div>
+      </div>
+
+      <div id="extensions-list" class="ext-editorial-list"></div>
+    </section>
+
+    <!-- CHẾ ĐỘ 2: XƯỞNG LẮP RÁP CÂU -->
+    <section id="panel-chunks" class="view-panel" role="tabpanel" aria-label="Xưởng lắp ráp câu">
+      <div class="lab-header">
+        <h2 id="chunks-heading" class="section-heading">Lắp ráp cấu trúc câu</h2>
+        <div id="frame-tabs" class="frame-tabs" role="tablist"></div>
+      </div>
+
+      <div class="sentence-stage">
+        <div id="live-sentence-text" class="live-sentence">...</div>
+        <div class="sentence-actions">
+          <button id="btn-random-chunks" class="btn btn-sm btn-ghost" type="button">Đổi tổ hợp ngẫu nhiên</button>
+          <button id="btn-speak-sentence" class="btn btn-primary btn-sm" type="button">🔊 Nghe cả câu</button>
+        </div>
+      </div>
+
+      <div id="chunk-builder" class="chunk-builder"></div>
+
+      <div class="logic-columns">
+        <div class="logic-note native">
+          <strong>Tư duy bản địa</strong>
+          <p id="native-logic-text"></p>
+        </div>
+        <div class="logic-note trap">
+          <strong>Bẫy dịch từng chữ</strong>
+          <p id="vietnamese-trap-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHẾ ĐỘ 3: PHÒNG LUYỆN GIAO TIẾP -->
+    <section id="panel-roleplay" class="view-panel" role="tabpanel" aria-label="Phòng luyện giao tiếp">
+      <div class="rp-header">
+        <div>
+          <h2 id="rp-title" class="section-heading">Phòng luyện giao tiếp</h2>
+          <p id="rp-npc-meta" class="rp-meta"></p>
+        </div>
+        <button id="btn-rp-restart" class="btn btn-sm" type="button">Luyện lại</button>
+      </div>
+
+      <div id="rp-context" class="roleplay-context"></div>
+      <div id="rp-chat-stream" class="chat-stream" aria-live="polite"></div>
+
+      <div class="smart-cues">
+        <div class="cue-buttons">
+          <button id="btn-cue-1" class="btn btn-sm" type="button">Gợi ý 1: Tư duy lõi</button>
+          <button id="btn-cue-2" class="btn btn-sm" type="button">Gợi ý 2: Khung khuyết</button>
+          <button id="btn-cue-3" class="btn btn-sm" type="button">Gợi ý 3: Câu mẫu</button>
+        </div>
+        <div id="rp-cue-panel" class="cue-panel" hidden></div>
+      </div>
+
+      <form id="rp-form" class="roleplay-controls" autocomplete="off">
+        <button id="btn-rp-mic" class="btn mic-btn" type="button" title="Bấm để nói bằng giọng nói">🎤 Nói</button>
+        <input id="rp-input" class="chat-input" type="text" placeholder="Bấm Micro để nói hoặc gõ câu trả lời tiếng Anh..." />
+        <button id="btn-rp-send" class="btn btn-primary" type="submit">Gửi</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- MODAL IMPORT / QUẢN LÝ JSON -->
+  <div id="import-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3 id="import-modal-title" class="section-heading" style="font-size: 1.2rem;">Quản lý dữ liệu JSON</h3>
+        <button id="btn-close-import" class="btn btn-ghost btn-sm" type="button" aria-label="Đóng">✕</button>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--ink-secondary);">
+        Chọn file <code>.json</code> hoặc dán mã JSON mới. Hệ thống tự động <strong>gộp thêm</strong> vào dữ liệu hiện có (trùng ID sẽ tự cập nhật).
+      </p>
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+        <input id="json-file-input" type="file" accept=".json,application/json" style="font-size: 0.82rem;" />
+        <button id="btn-reset-data" class="btn btn-sm" type="button">Khôi phục mặc định</button>
+      </div>
+
+      <div class="backup-box">
+        <div class="backup-title">Sao lưu / chuyển máy</div>
+        <div class="backup-actions">
+          <button id="btn-export-json" class="btn btn-sm btn-primary" type="button" title="Toàn bộ dữ liệu đang dùng, nạp lại được ở máy khác">⬇ Xuất toàn bộ</button>
+          <button id="btn-export-added" class="btn btn-sm" type="button" title="Chỉ những mục bạn đã thêm hoặc sửa so với data/lessons.json">⬇ Chỉ phần đã thêm</button>
+          <label class="svg-use"><input id="export-progress" type="checkbox" checked> Kèm tiến độ (đã học, yêu thích)</label>
+        </div>
+        <div class="backup-hint">Ở máy mới: mở app, bấm "Nạp JSON", chọn file đã xuất, rồi "Gộp &amp; Lưu". Muốn thành dữ liệu mặc định: chép file "Xuất toàn bộ" đè lên <code>data/lessons.json</code>.</div>
+      </div>
+
+      <textarea id="json-textarea" class="json-textarea" placeholder='Dán nội dung JSON { "core_words": [...], "sentence_frames": [...], "roleplay_scenarios": [...] } tại đây...'></textarea>
+      <div id="import-status" class="status-msg" aria-live="polite"></div>
+      <div id="import-report" class="import-report"></div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button id="btn-cancel-import" class="btn" type="button">Hủy</button>
+        <button id="btn-check-json" class="btn" type="button">Kiểm tra</button>
+        <button id="btn-apply-json" class="btn btn-primary" type="button">Gộp & Lưu</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1885 @@
+{
+  "roots": [
+    {
+      "id": "form",
+      "rootCode": "-FORM-",
+      "origin": "Latin: formare",
+      "coreMeaningVN": "Hình dạng, định hình, khuôn mẫu",
+      "coreHanzi": "形 (Hình: hình dạng) / 式 (Thức: kiểu dáng) / 造 (Tạo)",
+      "tip": "Hình dung một chiếc khuôn bánh (form) — mọi thứ đổ vào đó đều mang cùng một hình dạng. Tiền tố chỉ hướng: trans- (băng qua → biến đổi), in- (vào trong → thông tin), re- (lại → cải tạo), de- (xuống/khỏi → biến dạng).",
+      "words": [
+        {
+          "en": "transform",
+          "ipa": "/trænsˈfɔːm/",
+          "readTip": "tràn - PHÓM",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "trans- (băng qua, chuyển đổi)",
+            "root": "form (hình dạng)",
+            "suffix": ""
+          },
+          "vn": "Biến đổi, chuyển đổi hoàn toàn",
+          "zh": "转变 / 改造",
+          "pinyin": "zhuǎnbiàn / gǎizào",
+          "hanziDeconstruct": "转 (Chuyển = trans-) + 变 (Biến đổi hình dạng = form)",
+          "derivatives": [
+            {
+              "word": "transformation (n)",
+              "ipa": "/ˌtræns.fəˈmeɪ.ʃən/",
+              "mean": "Sự biến đổi lớn (转型 zhuǎnxíng)"
+            },
+            {
+              "word": "transformer (n)",
+              "ipa": "/trænsˈfɔː.mər/",
+              "mean": "Máy biến áp / Người cải cách (变压器 biànyāqì)"
+            },
+            {
+              "word": "transformative (adj)",
+              "ipa": "/trænsˈfɔː.mə.tɪv/",
+              "mean": "Có tính bước ngoặt, thay đổi (变革性的 biàngéxìng de)"
+            }
+          ],
+          "recognitionSign": "transform A into B = biến đổi A thành B. Đuôi -ation luôn đẩy trọng âm rơi vào âm -ma- (/meɪ/) ngay trước nó.",
+          "example": {
+            "en": "AI is transforming the way we learn languages today.",
+            "zh": "如今人工智能正在改变我们学习语言的方式。",
+            "pinyin": "Rújīn réngōng zhìnéng zhèngzài gǎibiàn wǒmen xuéxí yǔyán de fāngshì.",
+            "vn": "Ngày nay AI đang làm thay đổi cách chúng ta học ngôn ngữ.",
+            "grammarNote": "Trong tiếng Trung, cụm bổ nghĩa 'mà chúng ta học ngôn ngữ (我们学习语言的)' phải đặt TRƯỚC danh từ chính 'cách thức (方式)'. Tiếng Anh đặt mệnh đề quan hệ SAU danh từ."
+          }
+        },
+        {
+          "en": "information",
+          "ipa": "/ˌɪn.fəˈmeɪ.ʃən/",
+          "readTip": "ìn - phờ - MÂY - sần",
+          "pos": "Noun",
+          "morphemes": {
+            "prefix": "in- (vào trong)",
+            "root": "form (hình dạng, khuôn)",
+            "suffix": "-ation (danh từ hóa)"
+          },
+          "vn": "Thông tin (cái được 'đổ khuôn' vào đầu)",
+          "zh": "信息 / 情报",
+          "pinyin": "xìnxī / qíngbào",
+          "hanziDeconstruct": "信 (Tín = in-, đưa vào lòng tin) + 息 (Tức = form, hơi thở/hình dạng truyền đi) → 信息 = thông tin",
+          "derivatives": [
+            {
+              "word": "inform (v)",
+              "ipa": "/ɪnˈfɔːm/",
+              "mean": "Thông báo, cung cấp thông tin (通知 tōngzhī)"
+            },
+            {
+              "word": "informative (adj)",
+              "ipa": "/ɪnˈfɔː.mə.tɪv/",
+              "mean": "Giàu thông tin, bổ ích (信息量大的 xìnxīliàng dà de)"
+            },
+            {
+              "word": "informant (n)",
+              "ipa": "/ɪnˈfɔː.mənt/",
+              "mean": "Người cung cấp tin, chỉ điểm viên (线人 xiànrén)"
+            }
+          ],
+          "recognitionSign": "in- + form + -ation: trọng âm rơi vào âm tiết ngay TRƯỚC đuôi -ation (/ˈmeɪ/). information KHÔNG đếm được — không dùng 'an information'.",
+          "example": {
+            "en": "She gave me useful information about the course yesterday.",
+            "zh": "她昨天给了我关于这个课程的有用信息。",
+            "pinyin": "Tā zuótiān gěi le wǒ guānyú zhège kèchéng de yǒuyòng xìnxī.",
+            "vn": "Cô ấy đã cho tôi thông tin hữu ích về khóa học vào hôm qua.",
+            "grammarNote": "Tiếng Trung đặt cụm thời gian '昨天 (hôm qua)' NGAY SAU chủ ngữ và TRƯỚC động từ; tiếng Anh thường đặt cuối câu. Cụm 'về khóa học (关于这个课程的)' đứng trước 'thông tin (信息)'."
+          }
+        },
+        {
+          "en": "reform",
+          "ipa": "/rɪˈfɔːm/",
+          "readTip": "rì - PHÓM",
+          "pos": "Verb / Noun",
+          "morphemes": {
+            "prefix": "re- (lại, làm lại)",
+            "root": "form (hình dạng)",
+            "suffix": ""
+          },
+          "vn": "Cải cách, sửa đổi lại cho tốt hơn",
+          "zh": "改革 / 改良",
+          "pinyin": "gǎigé / gǎiliáng",
+          "hanziDeconstruct": "改 (Cải = re-, làm lại) + 革 (Cách = form, thay da/đổi hình) → 改革 = cải cách",
+          "derivatives": [
+            {
+              "word": "reformation (n)",
+              "ipa": "/ˌref.əˈmeɪ.ʃən/",
+              "mean": "Sự cải cách, phong trào cải cách (改革 gǎigé)"
+            },
+            {
+              "word": "reformer (n)",
+              "ipa": "/rɪˈfɔː.mər/",
+              "mean": "Nhà cải cách (改革者 gǎigézhě)"
+            },
+            {
+              "word": "reformatory (adj)",
+              "ipa": "/rɪˈfɔː.mə.tri/",
+              "mean": "Có tính cải tạo, giáo dưỡng (改造的 gǎizào de)"
+            }
+          ],
+          "recognitionSign": "Danh từ reform trọng âm âm đầu (/ˈriː.fɔːm/), động từ trọng âm âm sau (/rɪˈfɔːm/) — quy luật danh-động của từ 2 âm tiết.",
+          "example": {
+            "en": "The government reformed the education system last year.",
+            "zh": "政府去年改革了教育制度。",
+            "pinyin": "Zhèngfǔ qùnián gǎigé le jiàoyù zhìdù.",
+            "vn": "Chính phủ đã cải cách hệ thống giáo dục vào năm ngoái.",
+            "grammarNote": "Tiếng Trung: thời gian '去年 (năm ngoái)' đứng giữa chủ ngữ và động từ, và trợ từ hoàn thành 了 đặt NGAY SAU động từ 改革. Tiếng Anh đặt trạng ngữ thời gian cuối câu."
+          }
+        },
+        {
+          "en": "uniform",
+          "ipa": "/ˈjuː.nɪ.fɔːm/",
+          "readTip": "IU - nì - phom",
+          "pos": "Noun / Adjective",
+          "morphemes": {
+            "prefix": "uni- (một, duy nhất)",
+            "root": "form (hình dạng)",
+            "suffix": ""
+          },
+          "vn": "Đồng phục / Đồng nhất, giống nhau",
+          "zh": "制服 / 统一的",
+          "pinyin": "zhìfú / tǒngyī de",
+          "hanziDeconstruct": "制 (Chế = uni-, cùng một khuôn) + 服 (Phục = form, y phục) → 制服 = đồng phục",
+          "derivatives": [
+            {
+              "word": "uniformity (n)",
+              "ipa": "/ˌjuː.nɪˈfɔː.mə.ti/",
+              "mean": "Tính đồng nhất, sự thuần nhất (一致性 yīzhìxìng)"
+            },
+            {
+              "word": "uniformly (adv)",
+              "ipa": "/ˈjuː.nɪ.fɔːm.li/",
+              "mean": "Một cách đồng đều (一致地 yīzhì de)"
+            },
+            {
+              "word": "uniformed (adj)",
+              "ipa": "/ˈjuː.nɪ.fɔːmd/",
+              "mean": "Mặc đồng phục (穿制服的 chuān zhìfú de)"
+            }
+          ],
+          "recognitionSign": "uni- = một (như united, universe). Trọng âm âm đầu /ˈjuː/ — khác với động từ ghép cùng gốc.",
+          "example": {
+            "en": "All students must wear a uniform at this school.",
+            "zh": "在这所学校，所有学生都必须穿制服。",
+            "pinyin": "Zài zhè suǒ xuéxiào, suǒyǒu xuéshēng dōu bìxū chuān zhìfú.",
+            "vn": "Ở trường này, mọi học sinh đều phải mặc đồng phục.",
+            "grammarNote": "Tiếng Trung đặt cụm địa điểm '在这所学校 (ở trường này)' ĐẦU câu làm bối cảnh; tiếng Anh đặt cuối câu. Chữ 都 (đều) bắt buộc đứng trước động từ khi có '所有/tất cả'."
+          }
+        },
+        {
+          "en": "perform",
+          "ipa": "/pəˈfɔːm/",
+          "readTip": "pờ - PHÓM",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "per- (xuyên qua, hoàn toàn)",
+            "root": "form (hình dạng, hoàn thiện khuôn)",
+            "suffix": ""
+          },
+          "vn": "Thực hiện, biểu diễn (làm cho trọn hình dạng)",
+          "zh": "表演 / 执行",
+          "pinyin": "biǎoyǎn / zhíxíng",
+          "hanziDeconstruct": "表 (Biểu = per-, đưa ra ngoài) + 演 (Diễn = form, diễn hình) → 表演 = biểu diễn",
+          "derivatives": [
+            {
+              "word": "performance (n)",
+              "ipa": "/pəˈfɔː.məns/",
+              "mean": "Buổi biểu diễn / Hiệu suất (表演 biǎoyǎn / 表现 biǎoxiàn)"
+            },
+            {
+              "word": "performer (n)",
+              "ipa": "/pəˈfɔː.mər/",
+              "mean": "Người biểu diễn, nghệ sĩ (表演者 biǎoyǎnzhě)"
+            },
+            {
+              "word": "performing (adj)",
+              "ipa": "/pəˈfɔː.mɪŋ/",
+              "mean": "Thuộc về biểu diễn (表演的 biǎoyǎn de)"
+            }
+          ],
+          "recognitionSign": "per- mang nghĩa 'xuyên suốt, trọn vẹn' (như perfect, permit). Trọng âm rơi âm 2 /ˈfɔːm/.",
+          "example": {
+            "en": "The band will perform in Hanoi next month.",
+            "zh": "乐队下个月将在河内演出。",
+            "pinyin": "Yuèduì xià gè yuè jiāng zài Hénèi yǎNchū.",
+            "vn": "Ban nhạc sẽ biểu diễn ở Hà Nội vào tháng sau.",
+            "grammarNote": "Trật tự tiếng Trung: Thời gian (下个月) → 将 (sẽ) → 地点 (在河内) → Động từ. Tiếng Anh: Động từ → địa điểm → thời gian. Địa điểm luôn đứng TRƯỚC động từ trong tiếng Trung."
+          }
+        },
+        {
+          "en": "deform",
+          "ipa": "/dɪˈfɔːm/",
+          "readTip": "đì - PHÓM",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "de- (xuống, mất đi, làm hỏng)",
+            "root": "form (hình dạng)",
+            "suffix": ""
+          },
+          "vn": "Làm biến dạng, méo mó",
+          "zh": "使变形 / 扭曲",
+          "pinyin": "shǐ biànxíng / niǔqū",
+          "hanziDeconstruct": "使 (Sứ = de-, làm cho) + 变 (Biến) + 形 (Hình = form) → 使变形 = làm biến dạng",
+          "derivatives": [
+            {
+              "word": "deformation (n)",
+              "ipa": "/ˌdiː.fɔːˈmeɪ.ʃən/",
+              "mean": "Sự biến dạng (变形 biànxíng)"
+            },
+            {
+              "word": "deformed (adj)",
+              "ipa": "/dɪˈfɔːmd/",
+              "mean": "Bị biến dạng, dị dạng (畸形的 jīxíng de)"
+            },
+            {
+              "word": "deformity (n)",
+              "ipa": "/dɪˈfɔː.mə.ti/",
+              "mean": "Dị tật, sự dị dạng (畸形 jīxíng)"
+            }
+          ],
+          "recognitionSign": "de- = 'xuống/hỏng đi' (như destroy, decline). So sánh cặp đối lập: reform (sửa lại tốt) ↔ deform (làm hỏng hình).",
+          "example": {
+            "en": "Extreme heat can deform plastic bottles.",
+            "zh": "高温会使塑料瓶变形。",
+            "pinyin": "Gāowēn huì shǐ sùliào píng biànxíng.",
+            "vn": "Nhiệt độ cao có thể làm biến dạng chai nhựa.",
+            "grammarNote": "Tiếng Trung dùng cấu trúc '使 + tân ngữ + động từ' (làm cho ai/cái gì làm gì) — tương đương 'make sth do' của tiếng Anh nhưng động từ kết quả (变形) đứng CUỐI, không có 'to'."
+          }
+        },
+        {
+          "en": "formula",
+          "ipa": "/ˈfɔː.mjə.lə/",
+          "readTip": "PHO - miu - lờ",
+          "pos": "Noun",
+          "morphemes": {
+            "prefix": "",
+            "root": "form (khuôn mẫu)",
+            "suffix": "-ula (danh từ chỉ công thức nhỏ)"
+          },
+          "vn": "Công thức (khuôn mẫu chuẩn)",
+          "zh": "公式 / 配方",
+          "pinyin": "gōngshì / pèifāng",
+          "hanziDeconstruct": "公 (Công = công thức chung) + 式 (Thức = form, kiểu mẫu) → 公式 = công thức",
+          "derivatives": [
+            {
+              "word": "formulate (v)",
+              "ipa": "/ˈfɔː.mjə.leɪt/",
+              "mean": "Đưa ra công thức, hoạch định (制定 zhìdìng)"
+            },
+            {
+              "word": "formulation (n)",
+              "ipa": "/ˌfɔː.mjəˈleɪ.ʃən/",
+              "mean": "Sự xây dựng công thức, cách diễn đạt (表述 biǎoshù)"
+            },
+            {
+              "word": "formulaic (adj)",
+              "ipa": "/ˌfɔː.mjəˈleɪ.ɪk/",
+              "mean": "Rập khuôn, theo công thức (公式化的 gōngshìhuà de)"
+            }
+          ],
+          "recognitionSign": "Số nhiều đặc biệt: formulas / formulae. Gốc form ở đây mang nghĩa 'khuôn mẫu chuẩn' → công thức toán học.",
+          "example": {
+            "en": "The scientist wrote the formula on the board carefully.",
+            "zh": "科学家仔细地把公式写在黑板上。",
+            "pinyin": "Kēxuéjiā zǐxì de bǎ gōngshì xiě zài hēibǎn shàng.",
+            "vn": "Nhà khoa học đã cẩn thận viết công thức lên bảng.",
+            "grammarNote": "Tiếng Trung dùng cấu trúc '把 + tân ngữ + động từ + 在 + nơi chốn' (đem công thức viết lên bảng). Trạng từ '仔细地 (một cách cẩn thận)' đứng TRƯỚC 把, khác tiếng Anh đặt trạng từ cuối câu."
+          }
+        },
+        {
+          "en": "conform",
+          "ipa": "/kənˈfɔːm/",
+          "readTip": "cờn - PHÓM",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "con- (cùng nhau)",
+            "root": "form (hình dạng)",
+            "suffix": ""
+          },
+          "vn": "Tuân theo, làm cho cùng khuôn",
+          "zh": "遵守 / 符合",
+          "pinyin": "zūnshǒu / fúhé",
+          "hanziDeconstruct": "遵 (Tuân = con-, cùng theo) + 守 (Thủ = form, giữ khuôn) → 遵守 = tuân thủ",
+          "derivatives": [
+            {
+              "word": "conformity (n)",
+              "ipa": "/kənˈfɔː.mə.ti/",
+              "mean": "Sự tuân thủ, tính phù hợp (一致性 yīzhìxìng)"
+            },
+            {
+              "word": "conformist (n/adj)",
+              "ipa": "/kənˈfɔː.mɪst/",
+              "mean": "Người theo chủ nghĩa tuân thủ (墨守成规者 mòshǒuchéngguīzhě)"
+            },
+            {
+              "word": "conformance (n)",
+              "ipa": "/kənˈfɔː.məns/",
+              "mean": "Sự phù hợp tiêu chuẩn (符合性 fúhéxìng)"
+            }
+          ],
+          "recognitionSign": "Cụm cố định: conform TO sth (tuân theo cái gì) — giới từ luôn là TO, không phải with.",
+          "example": {
+            "en": "All products must conform to safety standards.",
+            "zh": "所有产品都必须符合安全标准。",
+            "pinyin": "Suǒyǒu chǎnpǐn dōu bìxū fúhé ānquán biāozhǔn.",
+            "vn": "Tất cả sản phẩm đều phải tuân theo tiêu chuẩn an toàn.",
+            "grammarNote": "Tiếng Trung không có giới từ 'to' sau động từ 符合 — động từ ngoại động trực tiếp nhận tân ngữ '安全标准'. Có '所有' thì bắt buộc có 都 trước động từ."
+          }
+        },
+        {
+          "en": "format",
+          "ipa": "/ˈfɔː.mæt/",
+          "readTip": "PHO - mạt",
+          "pos": "Noun / Verb",
+          "morphemes": {
+            "prefix": "",
+            "root": "form (khuôn, dạng)",
+            "suffix": "-at (dạng rút gọn)"
+          },
+          "vn": "Định dạng, hình thức trình bày; định dạng (máy tính)",
+          "zh": "格式 / 格式化",
+          "pinyin": "géshì / géshìhuà",
+          "hanziDeconstruct": "格 (Cách = khuôn ô) + 式 (Thức = form, kiểu) → 格式 = định dạng",
+          "derivatives": [
+            {
+              "word": "formation (n)",
+              "ipa": "/fɔːˈmeɪ.ʃən/",
+              "mean": "Sự hình thành, đội hình (形成 xíngchéng / 编队 biānduì)"
+            },
+            {
+              "word": "formative (adj)",
+              "ipa": "/ˈfɔː.mə.tɪv/",
+              "mean": "Có tính hình thành, đặt nền móng (形成的 xíngchéng de)"
+            },
+            {
+              "word": "formatted (adj)",
+              "ipa": "/ˈfɔː.mæt.ɪd/",
+              "mean": "Đã được định dạng (已格式化的 yǐ géshìhuà de)"
+            }
+          ],
+          "recognitionSign": "Danh từ trọng âm âm đầu /ˈfɔː/; động từ (Mỹ) cũng giữ âm đầu. Gốc form + -at như 'format' trong máy tính.",
+          "example": {
+            "en": "Please format the document before you send it.",
+            "zh": "发送之前请把文件格式化。",
+            "pinyin": "Fāsòng zhīqián qǐng bǎ wénjiàn géshìhuà.",
+            "vn": "Trước khi gửi, hãy định dạng tài liệu.",
+            "grammarNote": "Tiếng Trung dùng '之前 (trước khi)' đặt SAU động từ '发送' để tạo cụm thời gian mở đầu câu; tiếng Anh dùng 'before + mệnh đề' sau mệnh đề chính. Cấu trúc 把 đưa tân ngữ lên trước động từ."
+          }
+        },
+        {
+          "en": "formulate",
+          "ipa": "/ˈfɔː.mjə.leɪt/",
+          "readTip": "PHO - miu - lây-t",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "",
+            "root": "form (khuôn mẫu)",
+            "suffix": "-ulate (động từ hóa)"
+          },
+          "vn": "Hoạch định, xây dựng (công thức, kế hoạch)",
+          "zh": "制定 / 构想",
+          "pinyin": "zhìdìng / gòuxiǎng",
+          "hanziDeconstruct": "制 (Chế = tạo khuôn) + 定 (Định = form, cố định lại) → 制定 = hoạch định",
+          "derivatives": [
+            {
+              "word": "formulation (n)",
+              "ipa": "/ˌfɔː.mjəˈleɪ.ʃən/",
+              "mean": "Sự hoạch định, cách diễn đạt (制定 zhìdìng)"
+            },
+            {
+              "word": "formulator (n)",
+              "ipa": "/ˈfɔː.mjə.leɪ.tər/",
+              "mean": "Người xây dựng, người đề ra (制定者 zhìdìngzhě)"
+            },
+            {
+              "word": "formulated (adj)",
+              "ipa": "/ˈfɔː.mjə.leɪ.tɪd/",
+              "mean": "Được hoạch định rõ ràng (制定好的 zhìdìnghǎo de)"
+            }
+          ],
+          "recognitionSign": "Đuôi -ulate giữ trọng âm ở âm tiết TRƯỚC nó: for-MU-late → /ˈfɔː.mjə.leɪt/. Cùng họ với formula.",
+          "example": {
+            "en": "The team formulated a new strategy for the market.",
+            "zh": "团队为市场制定了新策略。",
+            "pinyin": "Tuánduì wèi shìchǎng zhìdìng le xīn cèlüè.",
+            "vn": "Đội ngũ đã hoạch định một chiến lược mới cho thị trường.",
+            "grammarNote": "Tiếng Trung: '为 + đối tượng (vì thị trường)' đứng TRƯỚC động từ; tiếng Anh đặt 'for the market' sau tân ngữ. Trợ từ 了 đặt ngay sau động từ 制定."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mit",
+      "rootCode": "-MIT-/-MISS-",
+      "origin": "Latin: mittere / missus",
+      "coreMeaningVN": "Gửi đi, thả ra, cho đi",
+      "coreHanzi": "送 (Tống: gửi) / 放 (Phóng: thả) / 派 (Phái: cử đi)",
+      "tip": "Hình dung bạn thả một con chim bồ câu đưa thư (miss = gửi đi). Tiền tố: ad- (đến → thừa nhận), e-/ex- (ra → phát ra), per- (xuyên qua → cho phép), sub- (xuống → nhượng bộ), trans- (băng qua → truyền đi), dis- (ra xa → sa thải).",
+      "words": [
+        {
+          "en": "admit",
+          "ipa": "/ədˈmɪt/",
+          "readTip": "ợt - MÍT",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "ad- (đến, về phía)",
+            "root": "mit (gửi đi)",
+            "suffix": ""
+          },
+          "vn": "Thừa nhận, nhận vào",
+          "zh": "承认 / 录取",
+          "pinyin": "chéngrèn / lùqǔ",
+          "hanziDeconstruct": "承 (Thừa = ad-, nhận về mình) + 认 (Nhận = mit, gửi tới và nhận) → 承认 = thừa nhận",
+          "derivatives": [
+            {
+              "word": "admission (n)",
+              "ipa": "/ədˈmɪʃ.ən/",
+              "mean": "Sự thừa nhận / Vé vào cửa (承认 chéngrèn / 入场 rùchǎng)"
+            },
+            {
+              "word": "admittance (n)",
+              "ipa": "/ədˈmɪt.əns/",
+              "mean": "Quyền được vào (进入权 jìnrùquán)"
+            },
+            {
+              "word": "admittedly (adv)",
+              "ipa": "/ədˈmɪt.ɪd.li/",
+              "mean": "Phải thừa nhận rằng (诚然 chéngrán)"
+            }
+          ],
+          "recognitionSign": "Gấp đôi phụ âm cuối: admit → admitted, admitting (quy tắc CVC). Cụm: admit to doing sth (thừa nhận đã làm gì).",
+          "example": {
+            "en": "He admitted that he had made a mistake.",
+            "zh": "他承认自己犯了一个错误。",
+            "pinyin": "Tā chéngrèn zìjǐ fàn le yī gè cuòwù.",
+            "vn": "Anh ấy thừa nhận rằng mình đã mắc lỗi.",
+            "grammarNote": "Tiếng Trung KHÔNG dùng liên từ 'that' — động từ 承认 đi thẳng với mệnh đề sau. Trợ từ 了 đặt sau động từ 犯 (mắc) để chỉ việc đã xảy ra."
+          }
+        },
+        {
+          "en": "submit",
+          "ipa": "/səbˈmɪt/",
+          "readTip": "sợp - MÍT",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "sub- (xuống dưới)",
+            "root": "mit (gửi đi)",
+            "suffix": ""
+          },
+          "vn": "Nộp, đệ trình; phục tùng",
+          "zh": "提交 / 屈服",
+          "pinyin": "tíjiāo / qūfú",
+          "hanziDeconstruct": "提 (Đề = sub-, đưa lên từ dưới) + 交 (Giao = mit, gửi trao) → 提交 = nộp lên",
+          "derivatives": [
+            {
+              "word": "submission (n)",
+              "ipa": "/səbˈmɪʃ.ən/",
+              "mean": "Sự nộp, bài nộp (提交 tíjiāo)"
+            },
+            {
+              "word": "submissive (adj)",
+              "ipa": "/səbˈmɪs.ɪv/",
+              "mean": "Dễ phục tùng, nhu mì (顺从的 shùncóng de)"
+            },
+            {
+              "word": "submissively (adv)",
+              "ipa": "/səbˈmɪs.ɪv.li/",
+              "mean": "Một cách phục tùng (顺从地 shùncóng de)"
+            }
+          ],
+          "recognitionSign": "sub- (xuống) + mit (gửi) = gửi xuống dưới → nộp. Gấp đôi t: submitted. Cụm: submit sth TO sb.",
+          "example": {
+            "en": "You must submit your report by Friday.",
+            "zh": "你必须在周五之前提交报告。",
+            "pinyin": "Nǐ bìxū zài zhōuwǔ zhīqián tíjiāo bàogào.",
+            "vn": "Bạn phải nộp báo cáo trước thứ Sáu.",
+            "grammarNote": "Tiếng Trung: '在 + thời điểm + 之前 (trước)' đặt TRƯỚC động từ; tiếng Anh dùng 'by + thời điểm' ở cuối. Động từ 提交 đứng sau cụm thời gian."
+          }
+        },
+        {
+          "en": "permit",
+          "ipa": "/pəˈmɪt/",
+          "readTip": "pờ - MÍT",
+          "pos": "Verb / Noun",
+          "morphemes": {
+            "prefix": "per- (xuyên qua, trọn vẹn)",
+            "root": "mit (gửi đi, cho đi)",
+            "suffix": ""
+          },
+          "vn": "Cho phép; giấy phép",
+          "zh": "允许 / 许可证",
+          "pinyin": "yǔnxǔ / xǔkězhèng",
+          "hanziDeconstruct": "允 (Doãn = per-, mở ra cho qua) + 许 (Hứa = mit, cho phép gửi đi) → 允许 = cho phép",
+          "derivatives": [
+            {
+              "word": "permission (n)",
+              "ipa": "/pəˈmɪʃ.ən/",
+              "mean": "Sự cho phép (允许 yǔnxǔ)"
+            },
+            {
+              "word": "permissible (adj)",
+              "ipa": "/pəˈmɪs.ə.bəl/",
+              "mean": "Được phép, chấp nhận được (可允许的 kě yǔnxǔ de)"
+            },
+            {
+              "word": "permissive (adj)",
+              "ipa": "/pəˈmɪs.ɪv/",
+              "mean": "Dễ dãi, nuông chiều (宽容的 kuānróng de)"
+            }
+          ],
+          "recognitionSign": "Danh từ permit (giấy phép) trọng âm âm ĐẦU /ˈpɜː.mɪt/; động từ trọng âm âm SAU /pəˈmɪt/. Cụm: permit sb to do sth.",
+          "example": {
+            "en": "The school does not permit students to use phones in class.",
+            "zh": "学校不允许学生在课堂上使用手机。",
+            "pinyin": "Xuéxiào bù yǔnxǔ xuéshēng zài kètáng shàng shǐyòng shǒujī.",
+            "vn": "Nhà trường không cho phép học sinh dùng điện thoại trong lớp.",
+            "grammarNote": "Tiếng Trung dùng cấu trúc '允许 + ai + 在 + nơi + động từ' — không có 'to' trước động từ như tiếng Anh. Cụm địa điểm '在课堂上' đứng TRƯỚC động từ chính."
+          }
+        },
+        {
+          "en": "transmit",
+          "ipa": "/trænzˈmɪt/",
+          "readTip": "tràn-zờ - MÍT",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "trans- (băng qua, chuyển)",
+            "root": "mit (gửi đi)",
+            "suffix": ""
+          },
+          "vn": "Truyền đi, phát (sóng), lây truyền",
+          "zh": "传输 / 传播",
+          "pinyin": "chuánshū / chuánbō",
+          "hanziDeconstruct": "传 (Truyền = trans-, chuyển qua) + 输 (Thâu = mit, gửi đi) → 传输 = truyền đi",
+          "derivatives": [
+            {
+              "word": "transmission (n)",
+              "ipa": "/trænzˈmɪʃ.ən/",
+              "mean": "Sự truyền, hộp số (传输 chuánshū / 变速器 biànsùqì)"
+            },
+            {
+              "word": "transmitter (n)",
+              "ipa": "/trænzˈmɪt.ər/",
+              "mean": "Máy phát (发射机 fāshèjī)"
+            },
+            {
+              "word": "transmittable (adj)",
+              "ipa": "/trænzˈmɪt.ə.bəl/",
+              "mean": "Có thể truyền nhiễm (可传染的 kě chuánrǎn de)"
+            }
+          ],
+          "recognitionSign": "trans- + mit, gấp đôi t: transmitted. Lưu ý 'trans' trước 'm' đọc là /trænz/ (hữu thanh).",
+          "example": {
+            "en": "The disease is transmitted through the air.",
+            "zh": "这种疾病通过空气传播。",
+            "pinyin": "Zhè zhǒng jíbìng tōngguò kōngqì chuánbō.",
+            "vn": "Căn bệnh này lây truyền qua không khí.",
+            "grammarNote": "Tiếng Trung dùng '通过 + phương tiện (qua không khí)' đặt TRƯỚC động từ chính 传播; tiếng Anh đặt cụm 'through the air' SAU động từ. Trật tự này ngược nhau."
+          }
+        },
+        {
+          "en": "dismiss",
+          "ipa": "/dɪsˈmɪs/",
+          "readTip": "đì-xờ - MÍT",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "dis- (ra xa, tách ra)",
+            "root": "miss (gửi đi)",
+            "suffix": ""
+          },
+          "vn": "Sa thải, bác bỏ, giải tán",
+          "zh": "解雇 / 驳回",
+          "pinyin": "jiěgù / bóhuí",
+          "hanziDeconstruct": "解 (Giải = dis-, cởi ra) + 雇 (Cố = miss, người làm thuê bị gửi đi) → 解雇 = sa thải",
+          "derivatives": [
+            {
+              "word": "dismissal (n)",
+              "ipa": "/dɪsˈmɪs.əl/",
+              "mean": "Sự sa thải, sự bác bỏ (解雇 jiěgù)"
+            },
+            {
+              "word": "dismissive (adj)",
+              "ipa": "/dɪsˈmɪs.ɪv/",
+              "mean": "Có thái độ xem nhẹ, bác bỏ (轻视的 qīngshì de)"
+            },
+            {
+              "word": "dismissible (adj)",
+              "ipa": "/dɪsˈmɪs.ə.bəl/",
+              "mean": "Có thể bị sa thải (可解雇的 kě jiěgù de)"
+            }
+          ],
+          "recognitionSign": "dis- + miss (gửi ra xa) = đuổi đi. Gấp đôi s: dismissed. Lưu ý: 'dismiss' không phải 'dis + miss' với nghĩa 'bỏ lỡ'.",
+          "example": {
+            "en": "The company dismissed him for breaking the rules.",
+            "zh": "公司因他违反规定而解雇了他。",
+            "pinyin": "Gōngsī yīn tā wéifǎn guīdìng ér jiěgù le tā.",
+            "vn": "Công ty sa thải anh ấy vì vi phạm quy định.",
+            "grammarNote": "Tiếng Trung dùng '因 + nguyên nhân + 而 + kết quả' (vì... mà...). Cụm nguyên nhân đứng TRƯỚC động từ chính; tiếng Anh đặt 'for breaking...' SAU. Trợ từ 了 sau 解雇."
+          }
+        },
+        {
+          "en": "mission",
+          "ipa": "/ˈmɪʃ.ən/",
+          "readTip": "MÍT - sần",
+          "pos": "Noun",
+          "morphemes": {
+            "prefix": "",
+            "root": "miss (gửi đi)",
+            "suffix": "-ion (danh từ hóa)"
+          },
+          "vn": "Sứ mệnh, nhiệm vụ (việc được gửi đi làm)",
+          "zh": "使命 / 任务",
+          "pinyin": "shǐmìng / rènwù",
+          "hanziDeconstruct": "使 (Sứ = sai đi) + 命 (Mệnh = miss, mệnh lệnh gửi đi) → 使命 = sứ mệnh",
+          "derivatives": [
+            {
+              "word": "missionary (n/adj)",
+              "ipa": "/ˈmɪʃ.ən.ər.i/",
+              "mean": "Giáo sĩ truyền giáo (传教士 chuánjiàoshì)"
+            },
+            {
+              "word": "mission-critical (adj)",
+              "ipa": "/ˈmɪʃ.ən ˈkrɪt.ɪ.kəl/",
+              "mean": "Trọng yếu với nhiệm vụ (关键任务的关键的 guānjiàn de)"
+            }
+          ],
+          "recognitionSign": "miss + -ion: đuôi -ion luôn đọc /ʃən/ và trọng âm rơi TRƯỚC nó. So sánh: mission (gửi đi làm) vs dismissal (bị gửi đi).",
+          "example": {
+            "en": "Their mission is to protect the environment.",
+            "zh": "他们的使命是保护环境。",
+            "pinyin": "Tāmen de shǐmìng shì bǎohù huánjìng.",
+            "vn": "Sứ mệnh của họ là bảo vệ môi trường.",
+            "grammarNote": "Tiếng Trung dùng '是 + động từ' (là + làm gì) để định nghĩa, tương đương 'is to + verb' của tiếng Anh. Không có 'to' trước động từ 保护."
+          }
+        },
+        {
+          "en": "promise",
+          "ipa": "/ˈprɒm.ɪs/",
+          "readTip": "PRÓM - mìs",
+          "pos": "Noun / Verb",
+          "morphemes": {
+            "prefix": "pro- (về phía trước, ra trước)",
+            "root": "mis (gửi đi, đặt ra)",
+            "suffix": ""
+          },
+          "vn": "Lời hứa; hứa",
+          "zh": "承诺 / 答应",
+          "pinyin": "chéngnuò / dāying",
+          "hanziDeconstruct": "承 (Thừa = pro-, nhận về phía mình) + 诺 (Nặc = mis, lời gửi ra) → 承诺 = lời hứa",
+          "derivatives": [
+            {
+              "word": "promising (adj)",
+              "ipa": "/ˈprɒm.ɪ.sɪŋ/",
+              "mean": "Đầy hứa hẹn, triển vọng (有前途的 yǒu qiántú de)"
+            },
+            {
+              "word": "promissory (adj)",
+              "ipa": "/ˈprɒm.ɪ.sər.i/",
+              "mean": "Cam kết (thuộc lời hứa) (承诺的 chéngnuò de)"
+            }
+          ],
+          "recognitionSign": "pro- (ra trước) + mis (gửi) = gửi lời ra trước → hứa. Không gấp đôi m. Cụm: promise TO do sth, promise sb sth.",
+          "example": {
+            "en": "She promised to help me with my homework.",
+            "zh": "她答应帮我做作业。",
+            "pinyin": "Tā dāying bāng wǒ zuò zuòyè.",
+            "vn": "Cô ấy hứa giúp tôi làm bài tập.",
+            "grammarNote": "Tiếng Trung nói '答应 + giúp + tôi + làm bài' — động từ nối tiếp không có 'to'. Trật tự: động từ chính → động từ phụ → tân ngữ."
+          }
+        },
+        {
+          "en": "remit",
+          "ipa": "/rɪˈmɪt/",
+          "readTip": "rì - MÍT",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "re- (lại, ngược về)",
+            "root": "mit (gửi đi)",
+            "suffix": ""
+          },
+          "vn": "Gửi tiền về, chuyển khoản; tha thứ",
+          "zh": "汇款 / 免除",
+          "pinyin": "huìkuǎn / miǎnchú",
+          "hanziDeconstruct": "汇 (Hối = re-, gửi ngược về) + 款 (Khoản = mit, tiền gửi đi) → 汇款 = chuyển tiền",
+          "derivatives": [
+            {
+              "word": "remittance (n)",
+              "ipa": "/rɪˈmɪt.əns/",
+              "mean": "Tiền chuyển khoản, sự chuyển tiền (汇款 huìkuǎn)"
+            },
+            {
+              "word": "remission (n)",
+              "ipa": "/rɪˈmɪʃ.ən/",
+              "mean": "Sự thuyên giảm (bệnh), sự tha tội (缓解 huǎnjiě / 赦免 shèmiǎn)"
+            }
+          ],
+          "recognitionSign": "re- (ngược về) + mit (gửi) = gửi tiền về quê. Gấp đôi t: remitted.",
+          "example": {
+            "en": "Many workers remit money to their families every month.",
+            "zh": "许多工人每个月给家里汇款。",
+            "pinyin": "Xǔduō gōngrén měi gè yuè gěi jiālǐ huìkuǎn.",
+            "vn": "Nhiều công nhân gửi tiền về cho gia đình mỗi tháng.",
+            "grammarNote": "Tiếng Trung: '每个月 (mỗi tháng)' đứng TRƯỚC cụm '给家里 (cho gia đình)' và động từ; tiếng Anh đặt 'every month' cuối câu. Cấu trúc 给 + người nhận + động từ."
+          }
+        },
+        {
+          "en": "emit",
+          "ipa": "/iˈmɪt/",
+          "readTip": "ì - MÍT",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "e- (ra ngoài)",
+            "root": "mit (gửi đi, thả ra)",
+            "suffix": ""
+          },
+          "vn": "Phát ra, tỏa ra (ánh sáng, khí)",
+          "zh": "发出 / 排放",
+          "pinyin": "fāchū / páifàng",
+          "hanziDeconstruct": "发 (Phát = e-, đưa ra) + 出 (Xuất = mit, gửi ra ngoài) → 发出 = phát ra",
+          "derivatives": [
+            {
+              "word": "emission (n)",
+              "ipa": "/iˈmɪʃ.ən/",
+              "mean": "Sự phát thải, khí thải (排放 páifàng)"
+            },
+            {
+              "word": "emitter (n)",
+              "ipa": "/iˈmɪt.ər/",
+              "mean": "Thiết bị phát xạ (发射器 fāshèqì)"
+            },
+            {
+              "word": "emissive (adj)",
+              "ipa": "/iˈmɪs.ɪv/",
+              "mean": "Có tính phát xạ (发射性的 fāshèxìng de)"
+            }
+          ],
+          "recognitionSign": "e- (ra) + mit (gửi) = gửi ra ngoài. Gấp đôi t: emitted. So sánh: emit (phát ra) ↔ admit (nhận vào).",
+          "example": {
+            "en": "Cars emit a lot of carbon dioxide into the atmosphere.",
+            "zh": "汽车向大气中排放大量二氧化碳。",
+            "pinyin": "Qìchē xiàng dàqì zhōng páifàng dàliàng èryǎnghuàtàn.",
+            "vn": "Ô tô thải ra một lượng lớn CO2 vào khí quyển.",
+            "grammarNote": "Tiếng Trung: '向 + hướng (vào khí quyển)' đứng TRƯỚC động từ 排放; tiếng Anh đặt 'into the atmosphere' SAU tân ngữ. Lượng từ '大量' đứng trước danh từ."
+          }
+        },
+        {
+          "en": "omit",
+          "ipa": "/əˈmɪt/",
+          "readTip": "ờ - MÍT",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "o- (ob-, về phía, chống lại)",
+            "root": "mit (gửi đi)",
+            "suffix": ""
+          },
+          "vn": "Bỏ sót, lược bỏ",
+          "zh": "省略 / 遗漏",
+          "pinyin": "shěnglüè / yílòu",
+          "hanziDeconstruct": "省 (Tỉnh = o-, bỏ bớt) + 略 (Lược = mit, gửi đi không dùng) → 省略 = lược bỏ",
+          "derivatives": [
+            {
+              "word": "omission (n)",
+              "ipa": "/əˈmɪʃ.ən/",
+              "mean": "Sự bỏ sót, thiếu sót (遗漏 yílòu)"
+            },
+            {
+              "word": "omissible (adj)",
+              "ipa": "/əˈmɪs.ə.bəl/",
+              "mean": "Có thể lược bỏ (可省略的 kě shěnglüè de)"
+            }
+          ],
+          "recognitionSign": "o- (ob-, về phía) + mit (gửi đi) = gửi đi mà không nhắc tới → bỏ sót. Gấp đôi t: omitted.",
+          "example": {
+            "en": "You should not omit any important details from the report.",
+            "zh": "你不应该从报告中省略任何重要细节。",
+            "pinyin": "Nǐ bù yīnggāi cóng bàogào zhōng shěnglüè rènhé zhòngyào xìjié.",
+            "vn": "Bạn không nên lược bỏ bất kỳ chi tiết quan trọng nào khỏi báo cáo.",
+            "grammarNote": "Tiếng Trung: '从 + nguồn (từ báo cáo)' đặt TRƯỚC động từ 省略; tiếng Anh đặt 'from the report' SAU tân ngữ. '任何' (bất kỳ) đứng trước 'chi tiết quan trọng'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cap",
+      "rootCode": "-CAP-/-CEPT-",
+      "origin": "Latin: capere / captus",
+      "coreMeaningVN": "Nắm bắt, lấy, giữ",
+      "coreHanzi": "拿 (Nã: cầm lấy) / 取 (Thủ: lấy) / 捕 (Bổ: bắt)",
+      "tip": "Hình dung bàn tay nắm lấy một vật (cap = nắm). Tiền tố: con-/com- (cùng → khái niệm), ex- (ra → ngoại lệ), re- (lại → nhận lại), inter- (giữa → tiếp nhận), ac- (đến → chấp nhận), de- (xuống → đánh lừa).",
+      "words": [
+        {
+          "en": "concept",
+          "ipa": "/ˈkɒn.sept/",
+          "readTip": "KHON - sép-t",
+          "pos": "Noun",
+          "morphemes": {
+            "prefix": "con- (cùng nhau, trọn vẹn)",
+            "root": "cept (nắm bắt)",
+            "suffix": ""
+          },
+          "vn": "Khái niệm (cái nắm bắt được trong tư duy)",
+          "zh": "概念",
+          "pinyin": "gàiniàn",
+          "hanziDeconstruct": "概 (Khái = con-, bao quát nắm chung) + 念 (Niệm = cept, nắm bắt trong tâm) → 概念 = khái niệm",
+          "derivatives": [
+            {
+              "word": "conception (n)",
+              "ipa": "/kənˈsep.ʃən/",
+              "mean": "Sự nhận thức, quan niệm (观念 guānniàn)"
+            },
+            {
+              "word": "conceptual (adj)",
+              "ipa": "/kənˈsep.tʃu.əl/",
+              "mean": "Thuộc khái niệm (概念上的 gàiniàn shàng de)"
+            },
+            {
+              "word": "conceptualize (v)",
+              "ipa": "/kənˈsep.tʃu.ə.laɪz/",
+              "mean": "Khái niệm hóa (概念化 gàiniànhuà)"
+            }
+          ],
+          "recognitionSign": "con- + cept (nắm bắt trọn vẹn) = nắm được ý → khái niệm. So sánh: concept (nắm trong đầu) vs except (nắm ra ngoài → loại trừ).",
+          "example": {
+            "en": "The concept of time is different in every culture.",
+            "zh": "时间的概念在每种文化中都不一样。",
+            "pinyin": "Shíjiān de gàiniàn zài měi zhǒng wénhuà zhōng dōu bù yīyàng.",
+            "vn": "Khái niệm thời gian ở mỗi nền văn hóa đều khác nhau.",
+            "grammarNote": "Tiếng Trung: định ngữ '时间 (thời gian)' + 的 đứng TRƯỚC danh từ '概念'; tiếng Anh dùng 'of time' SAU. Cụm '在每种文化中' đứng trước động từ."
+          }
+        },
+        {
+          "en": "except",
+          "ipa": "/ɪkˈsept/",
+          "readTip": "ích - XÉP-t",
+          "pos": "Preposition / Conjunction",
+          "morphemes": {
+            "prefix": "ex- (ra ngoài)",
+            "root": "cept (nắm bắt)",
+            "suffix": ""
+          },
+          "vn": "Ngoại trừ, trừ ra",
+          "zh": "除了...之外",
+          "pinyin": "chúle...zhīwài",
+          "hanziDeconstruct": "除 (Trừ = ex-, gạt ra ngoài) + 了 (Liễu = cept, đã nắm ra) → 除了 = ngoại trừ",
+          "derivatives": [
+            {
+              "word": "exception (n)",
+              "ipa": "/ɪkˈsep.ʃən/",
+              "mean": "Ngoại lệ (例外 lìwài)"
+            },
+            {
+              "word": "exceptional (adj)",
+              "ipa": "/ɪkˈsep.ʃən.əl/",
+              "mean": "Xuất sắc, đặc biệt (杰出的 jiéchū de)"
+            },
+            {
+              "word": "exceptionally (adv)",
+              "ipa": "/ɪkˈsep.ʃən.əl.i/",
+              "mean": "Một cách đặc biệt (异常地 yìcháng de)"
+            }
+          ],
+          "recognitionSign": "ex- (ra) + cept (nắm) = nắm ra ngoài → loại trừ. Phân biệt accept (nhận vào) ↔ except (gạt ra).",
+          "example": {
+            "en": "Everyone except Tom passed the exam.",
+            "zh": "除了汤姆，每个人都通过了考试。",
+            "pinyin": "Chúle Tāngmǔ, měi gè rén dōu tōngguò le kǎoshì.",
+            "vn": "Mọi người trừ Tom đều đã qua kỳ thi.",
+            "grammarNote": "Tiếng Trung: '除了 + người + , + mọi người + 都...' — cụm ngoại trừ đứng ĐẦU câu, và bắt buộc có 都 ở mệnh đề sau. Tiếng Anh đặt 'except Tom' giữa câu."
+          }
+        },
+        {
+          "en": "receive",
+          "ipa": "/rɪˈsiːv/",
+          "readTip": "rì - XÍV",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "re- (lại, về phía mình)",
+            "root": "ceive (nắm bắt, biến thể của cept)",
+            "suffix": ""
+          },
+          "vn": "Nhận, tiếp nhận",
+          "zh": "收到 / 接收",
+          "pinyin": "shōudào / jiēshōu",
+          "hanziDeconstruct": "收 (Thu = re-, nhận về) + 到 (Đáo = ceive, nắm được tới tay) → 收到 = nhận được",
+          "derivatives": [
+            {
+              "word": "receipt (n)",
+              "ipa": "/rɪˈsiːt/",
+              "mean": "Biên lai, sự nhận (收据 shōujù)"
+            },
+            {
+              "word": "receiver (n)",
+              "ipa": "/rɪˈsiː.vər/",
+              "mean": "Người nhận, ống nghe (接收者 jiēshōuzhě)"
+            },
+            {
+              "word": "reception (n)",
+              "ipa": "/rɪˈsep.ʃən/",
+              "mean": "Sự tiếp đón, lễ tân (接待 jiēdài)"
+            }
+          ],
+          "recognitionSign": "Quy tắc i trước e: receive (không phải recieve). Gốc ceive biến thể từ cept — nắm về phía mình = nhận.",
+          "example": {
+            "en": "I received your letter two days ago.",
+            "zh": "我两天前收到了你的信。",
+            "pinyin": "Wǒ liǎng tiān qián shōudào le nǐ de xìn.",
+            "vn": "Tôi đã nhận được thư của bạn hai ngày trước.",
+            "grammarNote": "Tiếng Trung: '两天前 (hai ngày trước)' đặt SAU chủ ngữ, TRƯỚC động từ; tiếng Anh đặt cuối câu. Trợ từ 了 chỉ hành động đã hoàn thành, đặt sau 收到."
+          }
+        },
+        {
+          "en": "accept",
+          "ipa": "/əkˈsept/",
+          "readTip": "ợc - XÉP-t",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "ac- (ad-, đến, về phía)",
+            "root": "cept (nắm bắt)",
+            "suffix": ""
+          },
+          "vn": "Chấp nhận, nhận lấy",
+          "zh": "接受 / 同意",
+          "pinyin": "jiēshòu / tóngyì",
+          "hanziDeconstruct": "接 (Tiếp = ac-, đưa tay ra nhận) + 受 (Thụ = cept, nắm lấy) → 接受 = chấp nhận",
+          "derivatives": [
+            {
+              "word": "acceptance (n)",
+              "ipa": "/əkˈsep.təns/",
+              "mean": "Sự chấp nhận (接受 jiēshòu)"
+            },
+            {
+              "word": "acceptable (adj)",
+              "ipa": "/əkˈsep.tə.bəl/",
+              "mean": "Có thể chấp nhận (可接受的 kě jiēshòu de)"
+            },
+            {
+              "word": "acceptably (adv)",
+              "ipa": "/əkˈsep.tə.bli/",
+              "mean": "Một cách chấp nhận được (可接受地 kě jiēshòu de)"
+            }
+          ],
+          "recognitionSign": "ac- (đến) + cept (nắm) = nắm lấy đưa đến → nhận. Cặp đối lập: accept (nhận) ↔ except (loại ra).",
+          "example": {
+            "en": "She accepted the job offer immediately.",
+            "zh": "她立刻接受了这份工作邀请。",
+            "pinyin": "Tā lìkè jiēshòu le zhè fèn gōngzuò yāoqǐng.",
+            "vn": "Cô ấy đã chấp nhận lời mời làm việc ngay lập tức.",
+            "grammarNote": "Tiếng Trung: trạng từ '立刻 (ngay lập tức)' đứng TRƯỚC động từ 接受; tiếng Anh đặt 'immediately' cuối câu. Lượng từ '这份' đứng trước danh từ."
+          }
+        },
+        {
+          "en": "intercept",
+          "ipa": "/ˌɪn.təˈsept/",
+          "readTip": "ìn-tờ - XÉP-t",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "inter- (giữa, chặn giữa)",
+            "root": "cept (nắm bắt)",
+            "suffix": ""
+          },
+          "vn": "Chặn bắt, đánh chặn",
+          "zh": "拦截 / 截获",
+          "pinyin": "lánjié / jiéhuò",
+          "hanziDeconstruct": "拦 (Lan = inter-, chặn ở giữa) + 截 (Tiệt = cept, nắm bắt cắt ngang) → 拦截 = đánh chặn",
+          "derivatives": [
+            {
+              "word": "interception (n)",
+              "ipa": "/ˌɪn.təˈsep.ʃən/",
+              "mean": "Sự đánh chặn (拦截 lánjié)"
+            },
+            {
+              "word": "interceptor (n)",
+              "ipa": "/ˌɪn.təˈsep.tər/",
+              "mean": "Máy bay đánh chặn (拦截机 lánjiéjī)"
+            }
+          ],
+          "recognitionSign": "inter- (giữa) + cept (nắm) = nắm bắt ngay giữa đường → chặn bắt. Trọng âm chính ở âm cuối /sept/.",
+          "example": {
+            "en": "The police intercepted a suspicious package at the airport.",
+            "zh": "警方在机场拦截了一个可疑包裹。",
+            "pinyin": "Jǐngfāng zài jīchǎng lánjié le yī gè kěyí bāoguǒ.",
+            "vn": "Cảnh sát đã chặn bắt một gói hàng khả nghi ở sân bay.",
+            "grammarNote": "Tiếng Trung: '在 + địa điểm (ở sân bay)' đứng TRƯỚC động từ 拦截; tiếng Anh đặt 'at the airport' SAU tân ngữ. Trợ từ 了 sau động từ."
+          }
+        },
+        {
+          "en": "capture",
+          "ipa": "/ˈkæp.tʃər/",
+          "readTip": "KHÁP - chờ",
+          "pos": "Verb / Noun",
+          "morphemes": {
+            "prefix": "",
+            "root": "capt (nắm bắt)",
+            "suffix": "-ure (danh từ/động từ hóa)"
+          },
+          "vn": "Bắt giữ, ghi lại (hình ảnh)",
+          "zh": "捕获 / 捕捉",
+          "pinyin": "bǔhuò / bǔzhuō",
+          "hanziDeconstruct": "捕 (Bổ = capt, bắt lấy) + 获 (Hoạch = -ure, thu được) → 捕获 = bắt được",
+          "derivatives": [
+            {
+              "word": "captive (n/adj)",
+              "ipa": "/ˈkæp.tɪv/",
+              "mean": "Tù nhân / bị giam giữ (俘虏 fúlǔ)"
+            },
+            {
+              "word": "captivity (n)",
+              "ipa": "/kæpˈtɪv.ə.ti/",
+              "mean": "Sự giam cầm (囚禁 qiújìn)"
+            },
+            {
+              "word": "captor (n)",
+              "ipa": "/ˈkæp.tər/",
+              "mean": "Người bắt giữ (抓捕者 zhuābǔzhě)"
+            }
+          ],
+          "recognitionSign": "capt- + -ure. Trọng âm âm đầu /ˈkæp/. So sánh: capture (bắt sống) vs catch (bắt nhanh).",
+          "example": {
+            "en": "The photographer captured a beautiful sunset.",
+            "zh": "摄影师捕捉到了美丽的日落。",
+            "pinyin": "Shèyǐngshī bǔzhuō dào le měilì de rìluò.",
+            "vn": "Nhiếp ảnh gia đã ghi lại một cảnh hoàng hôn đẹp.",
+            "grammarNote": "Tiếng Trung: 'định ngữ 美丽的 + 的 + danh từ 日落' — tính từ luôn đứng TRƯỚC danh từ, khác tiếng Anh đặt tính từ trước nhưng cụm giới từ (of sunset) sau. 到了 = nắm được tới nơi."
+          }
+        },
+        {
+          "en": "deceive",
+          "ipa": "/dɪˈsiːv/",
+          "readTip": "đì - XÍV",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "de- (xuống, lệch đi)",
+            "root": "ceive (nắm bắt, biến thể của cept)",
+            "suffix": ""
+          },
+          "vn": "Đánh lừa, lừa dối",
+          "zh": "欺骗 / 蒙蔽",
+          "pinyin": "qīpiàn / méngbì",
+          "hanziDeconstruct": "欺 (Khi = de-, làm lệch) + 骗 (Phiến = ceive, nắm bắt sai) → 欺骗 = lừa dối",
+          "derivatives": [
+            {
+              "word": "deception (n)",
+              "ipa": "/dɪˈsep.ʃən/",
+              "mean": "Sự lừa dối (欺骗 qīpiàn)"
+            },
+            {
+              "word": "deceptive (adj)",
+              "ipa": "/dɪˈsep.tɪv/",
+              "mean": "Dễ gây nhầm lẫn, lừa đảo (欺骗性的 qīpiànxìng de)"
+            },
+            {
+              "word": "deceptively (adv)",
+              "ipa": "/dɪˈsep.tɪv.li/",
+              "mean": "Một cách đánh lừa (欺骗地 qīpiàn de)"
+            }
+          ],
+          "recognitionSign": "de- (lệch) + ceive (nắm) = nắm sai hướng → lừa. So sánh: receive (nhận đúng) ↔ deceive (nhận sai). Quy tắc i trước e.",
+          "example": {
+            "en": "He tried to deceive his parents about the exam results.",
+            "zh": "他试图在考试成绩上欺骗父母。",
+            "pinyin": "Tā shìtú zài kǎoshì chéngjì shàng qīpiàn fùmǔ.",
+            "vn": "Anh ta cố gắng lừa dối bố mẹ về kết quả thi.",
+            "grammarNote": "Tiếng Trung: '在 + phương diện (về mặt điểm thi)' + '上' đặt TRƯỚC động từ 欺骗; tiếng Anh đặt 'about the exam results' SAU. Cấu trúc 在...上 như khung bối cảnh."
+          }
+        },
+        {
+          "en": "capable",
+          "ipa": "/ˈkeɪ.pə.bəl/",
+          "readTip": "KHÂY - pờ - bồ",
+          "pos": "Adjective",
+          "morphemes": {
+            "prefix": "",
+            "root": "cap (nắm bắt)",
+            "suffix": "-able (có thể)"
+          },
+          "vn": "Có khả năng, có thể nắm bắt được",
+          "zh": "有能力的 / 能够",
+          "pinyin": "yǒu nénglì de / nénggòu",
+          "hanziDeconstruct": "能 (Năng = cap, năng lực nắm bắt) + 力 (Lực = -able, sức làm được) → 能力 = khả năng",
+          "derivatives": [
+            {
+              "word": "capability (n)",
+              "ipa": "/ˌkeɪ.pəˈbɪl.ə.ti/",
+              "mean": "Khả năng, năng lực (能力 nénglì)"
+            },
+            {
+              "word": "capably (adv)",
+              "ipa": "/ˈkeɪ.pə.bli/",
+              "mean": "Một cách có năng lực (能干地 nénggàn de)"
+            },
+            {
+              "word": "incapable (adj)",
+              "ipa": "/ɪnˈkeɪ.pə.bəl/",
+              "mean": "Không có khả năng (无能力的 wú nénglì de)"
+            }
+          ],
+          "recognitionSign": "cap (nắm) + -able (có thể) = có thể nắm được → có khả năng. Cụm: be capable OF doing sth (không phải to do).",
+          "example": {
+            "en": "She is capable of solving complex problems.",
+            "zh": "她有能力解决复杂的问题。",
+            "pinyin": "Tā yǒu nénglì jiějué fúzá de wèntí.",
+            "vn": "Cô ấy có khả năng giải quyết các vấn đề phức tạp.",
+            "grammarNote": "Tiếng Anh dùng 'of + V-ing'; tiếng Trung dùng '有 + 能力 + động từ' — không có giới từ, động từ đứng sau trực tiếp. Định ngữ '复杂的' đứng trước '问题'."
+          }
+        },
+        {
+          "en": "caption",
+          "ipa": "/ˈkæp.ʃən/",
+          "readTip": "KHÁP - sần",
+          "pos": "Noun / Verb",
+          "morphemes": {
+            "prefix": "",
+            "root": "capt (nắm bắt)",
+            "suffix": "-ion (danh từ hóa)"
+          },
+          "vn": "Chú thích ảnh, phụ đề (nắm bắt nội dung)",
+          "zh": "字幕 / 说明文字",
+          "pinyin": "zìmù / shuōmíng wénzì",
+          "hanziDeconstruct": "字 (Tự = capt, chữ nắm ý) + 幕 (Mạc = -ion, màn hình) → 字幕 = phụ đề",
+          "derivatives": [
+            {
+              "word": "captioned (adj)",
+              "ipa": "/ˈkæp.ʃənd/",
+              "mean": "Có phụ đề (带字幕的 dài zìmù de)"
+            },
+            {
+              "word": "captioning (n)",
+              "ipa": "/ˈkæp.ʃən.ɪŋ/",
+              "mean": "Việc tạo phụ đề (字幕制作 zìmù zhìzuò)"
+            }
+          ],
+          "recognitionSign": "capt + -ion → đọc /ʃən/. Cùng họ capture: caption là 'nắm bắt ý nghĩa bằng chữ'.",
+          "example": {
+            "en": "The caption under the photo explains the scene.",
+            "zh": "照片下方的说明文字解释了场景。",
+            "pinyin": "Zhàopiàn xiàfāng de shuōmíng wénzì jiěshì le chǎngjǐng.",
+            "vn": "Chú thích dưới bức ảnh giải thích bối cảnh.",
+            "grammarNote": "Tiếng Trung: '照片下方的' (dưới bức ảnh) là định ngữ + 的 đứng TRƯỚC '说明文字'; tiếng Anh dùng 'under the photo' SAU danh từ. Trợ từ 了 sau động từ 解释."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pos",
+      "rootCode": "-POS-/-PON-",
+      "origin": "Latin: ponere / positus",
+      "coreMeaningVN": "Đặt, để, đặt xuống",
+      "coreHanzi": "放 (Phóng: đặt) / 置 (Trí: để) / 位 (Vị: vị trí)",
+      "tip": "Hình dung bạn ĐẶT một món đồ xuống bàn (pos = đặt). Tiền tố: com-/con- (cùng → thành phần, cấu tạo), ex- (ra → phơi bày), im- (vào → áp đặt), op- (chống → đối lập), pro- (ra trước → đề xuất), de- (xuống → lắng đọng).",
+      "words": [
+        {
+          "en": "compose",
+          "ipa": "/kəmˈpəʊz/",
+          "readTip": "cờm - PÂUZ",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "com- (cùng nhau)",
+            "root": "pos (đặt để)",
+            "suffix": ""
+          },
+          "vn": "Sáng tác, soạn (đặt các phần cùng nhau)",
+          "zh": "组成 / 创作",
+          "pinyin": "zǔchéng / chuàngzuò",
+          "hanziDeconstruct": "组 (Tổ = com-, ghép chung) + 成 (Thành = pos, đặt thành hình) → 组成 = cấu thành",
+          "derivatives": [
+            {
+              "word": "composition (n)",
+              "ipa": "/ˌkɒm.pəˈzɪʃ.ən/",
+              "mean": "Bài sáng tác, thành phần (作品 zuòpǐn / 构成 gòuchéng)"
+            },
+            {
+              "word": "composer (n)",
+              "ipa": "/kəmˈpəʊ.zər/",
+              "mean": "Nhà soạn nhạc (作曲家 zuòqǔjiā)"
+            },
+            {
+              "word": "composed (adj)",
+              "ipa": "/kəmˈpəʊzd/",
+              "mean": "Điềm tĩnh, bình thản (镇定的 zhèndìng de)"
+            }
+          ],
+          "recognitionSign": "com- (cùng) + pos (đặt) = đặt nhiều thứ lại với nhau. Đuôi -ition đẩy trọng âm vào âm TRƯỚC nó: com-po-SI-tion.",
+          "example": {
+            "en": "Mozart composed many famous symphonies.",
+            "zh": "莫扎特创作了许多著名的交响曲。",
+            "pinyin": "Mòzhātè chuàngzuò le xǔduō zhùmíng de jiāoxiǎngqǔ.",
+            "vn": "Mozart đã sáng tác nhiều bản giao hưởng nổi tiếng.",
+            "grammarNote": "Tiếng Trung: '许多著名的' (nhiều nổi tiếng + 的) đứng TRƯỚC '交响曲'; tiếng Anh: many (trước) + famous (trước) + symphonies (sau). Trợ từ 了 sau động từ 创作."
+          }
+        },
+        {
+          "en": "position",
+          "ipa": "/pəˈzɪʃ.ən/",
+          "readTip": "pờ - ZÍT - sần",
+          "pos": "Noun / Verb",
+          "morphemes": {
+            "prefix": "",
+            "root": "pos (đặt để)",
+            "suffix": "-ition (danh từ hóa)"
+          },
+          "vn": "Vị trí, chỗ đặt; đặt vào vị trí",
+          "zh": "位置 / 安置",
+          "pinyin": "wèizhì / ānzhì",
+          "hanziDeconstruct": "位 (Vị = pos, chỗ đứng) + 置 (Trí = -ition, đặt để) → 位置 = vị trí",
+          "derivatives": [
+            {
+              "word": "positional (adj)",
+              "ipa": "/pəˈzɪʃ.ən.əl/",
+              "mean": "Thuộc vị trí (位置的 wèizhì de)"
+            },
+            {
+              "word": "positioning (n)",
+              "ipa": "/pəˈzɪʃ.ən.ɪŋ/",
+              "mean": "Sự định vị (定位 dìngwèi)"
+            },
+            {
+              "word": "positioned (adj)",
+              "ipa": "/pəˈzɪʃ.ənd/",
+              "mean": "Được đặt ở vị trí (放置的 fàngzhì de)"
+            }
+          ],
+          "recognitionSign": "-ition: trọng âm rơi vào âm tiết ngay trước đuôi (/ˈzɪʃ/). Gốc pos = đặt → vị trí là chỗ được đặt.",
+          "example": {
+            "en": "Please put the chair back in its original position.",
+            "zh": "请把椅子放回原来的位置。",
+            "pinyin": "Qǐng bǎ yǐzi fàng huí yuánlái de wèizhì.",
+            "vn": "Xin hãy đặt ghế trở lại vị trí ban đầu.",
+            "grammarNote": "Tiếng Trung dùng cấu trúc '把 + tân ngữ + động từ + 回 (về lại)' — tân ngữ đứng TRƯỚC động từ. Định ngữ '原来的' đứng TRƯỚC '位置'."
+          }
+        },
+        {
+          "en": "expose",
+          "ipa": "/ɪkˈspəʊz/",
+          "readTip": "ích - XPÂUZ",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "ex- (ra ngoài)",
+            "root": "pos (đặt để)",
+            "suffix": ""
+          },
+          "vn": "Phơi bày, phơi nhiễm",
+          "zh": "暴露 / 使接触",
+          "pinyin": "bàolù / shǐ jiēchù",
+          "hanziDeconstruct": "暴 (Bạo = ex-, lộ ra ngoài) + 露 (Lộ = pos, đặt phơi ra) → 暴露 = phơi bày",
+          "derivatives": [
+            {
+              "word": "exposure (n)",
+              "ipa": "/ɪkˈspəʊ.ʒər/",
+              "mean": "Sự phơi nhiễm, sự phơi bày (暴露 bàolù)"
+            },
+            {
+              "word": "exposed (adj)",
+              "ipa": "/ɪkˈspəʊzd/",
+              "mean": "Bị phơi bày, không che chắn (暴露的 bàolù de)"
+            },
+            {
+              "word": "exposition (n)",
+              "ipa": "/ˌek.spəˈzɪʃ.ən/",
+              "mean": "Sự trình bày, hội chợ triển lãm (阐述 chǎnshù)"
+            }
+          ],
+          "recognitionSign": "ex- (ra) + pos (đặt) = đặt ra ngoài → phơi bày. Lưu ý 'expose sb TO sth' (khiến ai tiếp xúc với).",
+          "example": {
+            "en": "The report exposed serious problems in the system.",
+            "zh": "报告暴露了系统中的严重问题。",
+            "pinyin": "Bàogào bàolù le xìtǒng zhōng de yánzhòng wèntí.",
+            "vn": "Báo cáo đã phơi bày những vấn đề nghiêm trọng trong hệ thống.",
+            "grammarNote": "Tiếng Trung: '系统中的' (trong hệ thống) + 的 đứng TRƯỚC '严重问题' làm định ngữ; tiếng Anh dùng 'in the system' SAU. Trợ từ 了 sau động từ 暴露."
+          }
+        },
+        {
+          "en": "impose",
+          "ipa": "/ɪmˈpəʊz/",
+          "readTip": "ìm - PÂUZ",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "im- (in-, vào trong, lên trên)",
+            "root": "pos (đặt để)",
+            "suffix": ""
+          },
+          "vn": "Áp đặt, đánh (thuế)",
+          "zh": "强加 / 征收",
+          "pinyin": "qiángjiā / zhēngshōu",
+          "hanziDeconstruct": "强 (Cường = im-, mạnh lên) + 加 (Gia = pos, đặt thêm vào) → 强加 = áp đặt",
+          "derivatives": [
+            {
+              "word": "imposition (n)",
+              "ipa": "/ˌɪm.pəˈzɪʃ.ən/",
+              "mean": "Sự áp đặt (强加 qiángjiā)"
+            },
+            {
+              "word": "imposing (adj)",
+              "ipa": "/ɪmˈpəʊ.zɪŋ/",
+              "mean": "Uy nghi, hoành tráng (雄伟的 xióngwěi de)"
+            },
+            {
+              "word": "imposed (adj)",
+              "ipa": "/ɪmˈpəʊzd/",
+              "mean": "Bị áp đặt (被强加的 bèi qiángjiā de)"
+            }
+          ],
+          "recognitionSign": "im- (vào) + pos (đặt) = đặt lên trên → áp đặt. Cụm: impose sth ON sb.",
+          "example": {
+            "en": "The government imposed new taxes on imported goods.",
+            "zh": "政府对进口商品征收了新税。",
+            "pinyin": "Zhèngfǔ duì jìnkǒu shāngpǐn zhēngshōu le xīn shuì.",
+            "vn": "Chính phủ đã áp thuế mới lên hàng nhập khẩu.",
+            "grammarNote": "Tiếng Trung: '对 + đối tượng (đối với hàng nhập khẩu)' đặt TRƯỚC động từ 征收; tiếng Anh đặt 'on imported goods' SAU. Trợ từ 了 sau động từ."
+          }
+        },
+        {
+          "en": "oppose",
+          "ipa": "/əˈpəʊz/",
+          "readTip": "ợp - PÂUZ",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "op- (ob-, chống lại)",
+            "root": "pos (đặt để)",
+            "suffix": ""
+          },
+          "vn": "Phản đối, chống lại (đặt ngược lại)",
+          "zh": "反对 / 对抗",
+          "pinyin": "fǎnduì / duìkàng",
+          "hanziDeconstruct": "反 (Phản = op-, ngược lại) + 对 (Đối = pos, đặt đối diện) → 反对 = phản đối",
+          "derivatives": [
+            {
+              "word": "opposition (n)",
+              "ipa": "/ˌɒp.əˈzɪʃ.ən/",
+              "mean": "Sự phản đối, phe đối lập (反对 fǎnduì)"
+            },
+            {
+              "word": "opposite (adj/n)",
+              "ipa": "/ˈɒp.ə.zɪt/",
+              "mean": "Đối diện, ngược lại (相反的 xiāngfǎn de)"
+            },
+            {
+              "word": "opposed (adj)",
+              "ipa": "/əˈpəʊzd/",
+              "mean": "Phản đối, đối lập (反对的 fǎnduì de)"
+            }
+          ],
+          "recognitionSign": "op- (chống) + pos (đặt) = đặt ngược lại → phản đối. Cụm: be opposed TO sth.",
+          "example": {
+            "en": "Many people oppose the new law.",
+            "zh": "许多人反对这项新法律。",
+            "pinyin": "Xǔduō rén fǎnduì zhè xiàng xīn fǎlǜ.",
+            "vn": "Nhiều người phản đối luật mới này.",
+            "grammarNote": "Tiếng Trung: động từ 反对 đứng ngay sau chủ ngữ 许多人 và trước tân ngữ '这项新法律'. Không có mạo từ; lượng từ '这项' đứng trước danh từ."
+          }
+        },
+        {
+          "en": "propose",
+          "ipa": "/prəˈpəʊz/",
+          "readTip": "pờ-rờ - PÂUZ",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "pro- (ra trước, về phía trước)",
+            "root": "pos (đặt để)",
+            "suffix": ""
+          },
+          "vn": "Đề xuất, cầu hôn (đặt ra trước)",
+          "zh": "提议 / 求婚",
+          "pinyin": "tíyì / qiúhūn",
+          "hanziDeconstruct": "提 (Đề = pro-, đưa ra trước) + 议 (Nghị = pos, đặt ý kiến) → 提议 = đề xuất",
+          "derivatives": [
+            {
+              "word": "proposal (n)",
+              "ipa": "/prəˈpəʊ.zəl/",
+              "mean": "Lời đề nghị, lời cầu hôn (提议 tíyì)"
+            },
+            {
+              "word": "proposition (n)",
+              "ipa": "/ˌprɒp.əˈzɪʃ.ən/",
+              "mean": "Mệnh đề, lời đề xuất (命题 mìngtí)"
+            },
+            {
+              "word": "proposer (n)",
+              "ipa": "/prəˈpəʊ.zər/",
+              "mean": "Người đề xuất (提议者 tíyìzhě)"
+            }
+          ],
+          "recognitionSign": "pro- (ra trước) + pos (đặt) = đặt ra trước mọi người → đề xuất. Cụm: propose TO do sth / propose doing sth.",
+          "example": {
+            "en": "He proposed a new plan to solve the problem.",
+            "zh": "他提出了一个新计划来解决这个问题。",
+            "pinyin": "Tā tíchū le yī gè xīn jìhuà lái jiějué zhège wèntí.",
+            "vn": "Anh ấy đã đề xuất một kế hoạch mới để giải quyết vấn đề này.",
+            "grammarNote": "Tiếng Trung dùng '来 (lái)' nối mục đích giữa hai động từ: '提出...来 解决' (đề xuất... để giải quyết). Tiếng Anh dùng 'to + verb'."
+          }
+        },
+        {
+          "en": "deposit",
+          "ipa": "/dɪˈpɒz.ɪt/",
+          "readTip": "đì - PÓT - zịt",
+          "pos": "Noun / Verb",
+          "morphemes": {
+            "prefix": "de- (xuống)",
+            "root": "pos (đặt để)",
+            "suffix": "-it (danh từ/động từ)"
+          },
+          "vn": "Tiền gửi, tiền đặt cọc; gửi tiền, lắng đọng",
+          "zh": "存款 / 押金",
+          "pinyin": "cúnkuǎn / yājīn",
+          "hanziDeconstruct": "存 (Tồn = de-, để xuống giữ lại) + 款 (Khoản = pos, tiền đặt vào) → 存款 = tiền gửi",
+          "derivatives": [
+            {
+              "word": "deposition (n)",
+              "ipa": "/ˌdep.əˈzɪʃ.ən/",
+              "mean": "Sự lắng đọng, lời khai (沉积 chénjī)"
+            },
+            {
+              "word": "depositor (n)",
+              "ipa": "/dɪˈpɒz.ɪ.tər/",
+              "mean": "Người gửi tiền (存款人 cúnkuǎnrén)"
+            },
+            {
+              "word": "deposited (adj)",
+              "ipa": "/dɪˈpɒz.ɪ.tɪd/",
+              "mean": "Đã được gửi/lắng (沉积的 chénjī de)"
+            }
+          ],
+          "recognitionSign": "de- (xuống) + pos (đặt) = đặt xuống → gửi tiền, lắng cặn. Trọng âm âm 2 /ˈpɒz/.",
+          "example": {
+            "en": "She deposited 500 dollars into her bank account.",
+            "zh": "她往银行账户里存了500美元。",
+            "pinyin": "Tā wǎng yínháng zhànghù lǐ cún le wǔbǎi měiyuán.",
+            "vn": "Cô ấy đã gửi 500 đô la vào tài khoản ngân hàng.",
+            "grammarNote": "Tiếng Trung: '往 + hướng (vào tài khoản)' đặt TRƯỚC động từ 存; tiếng Anh đặt 'into her bank account' SAU tân ngữ. Trợ từ 了 sau 存, số tiền đứng cuối."
+          }
+        },
+        {
+          "en": "component",
+          "ipa": "/kəmˈpəʊ.nənt/",
+          "readTip": "cờm - PÂU - nần-t",
+          "pos": "Noun",
+          "morphemes": {
+            "prefix": "com- (cùng nhau)",
+            "root": "pon (đặt để, biến thể của pos)",
+            "suffix": "-ent (danh từ chỉ vật)"
+          },
+          "vn": "Thành phần, linh kiện (được đặt cùng nhau)",
+          "zh": "成分 / 组件",
+          "pinyin": "chéngfèn / zǔjiàn",
+          "hanziDeconstruct": "成 (Thành = com-, làm thành) + 分 (Phần = pon, phần được đặt) → 成分 = thành phần",
+          "derivatives": [
+            {
+              "word": "componential (adj)",
+              "ipa": "/ˌkɒm.pəˈnen.ʃəl/",
+              "mean": "Thuộc thành phần (成分的 chéngfèn de)"
+            }
+          ],
+          "recognitionSign": "com- + pon (đặt) + -ent = cái được đặt cùng nhau → thành phần. Trọng âm âm 2 /ˈpəʊ/.",
+          "example": {
+            "en": "This factory produces electronic components for cars.",
+            "zh": "这家工厂生产汽车电子组件。",
+            "pinyin": "Zhè jiā gōngchǎng shēngchǎn qìchē diànzǐ zǔjiàn.",
+            "vn": "Nhà máy này sản xuất linh kiện điện tử cho ô tô.",
+            "grammarNote": "Tiếng Trung: '汽车电子' (ô tô điện tử) đóng vai trò định ngữ đứng TRƯỚC '组件' mà không cần 的; tiếng Anh dùng 'for cars' SAU. Lượng từ '这家' đứng trước danh từ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vers",
+      "rootCode": "-VERS-/-VERT-",
+      "origin": "Latin: vertere / versus",
+      "coreMeaningVN": "Xoay, chuyển hướng, quay",
+      "coreHanzi": "转 (Chuyển: xoay) / 翻 (Phiên: lật) / 向 (Hướng: về phía)",
+      "tip": "Hình dung một bánh xe quay (vers = xoay). Tiền tố: con- (cùng → trò chuyện), di-/dis- (ra xa → chuyển hướng), re- (ngược lại → đảo ngược), uni- (một → vũ trụ xoay thành một), intro- (vào trong → giới thiệu), ad- (đến → quảng cáo).",
+      "words": [
+        {
+          "en": "convert",
+          "ipa": "/kənˈvɜːt/",
+          "readTip": "cờn - VỚT",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "con- (cùng, trọn vẹn)",
+            "root": "vert (xoay)",
+            "suffix": ""
+          },
+          "vn": "Chuyển đổi (xoay hoàn toàn sang dạng khác)",
+          "zh": "转换 / 改变信仰",
+          "pinyin": "zhuǎnhuàn / gǎibiàn xìnyǎng",
+          "hanziDeconstruct": "转 (Chuyển = con-, xoay vòng) + 换 (Hoán = vert, đổi) → 转换 = chuyển đổi",
+          "derivatives": [
+            {
+              "word": "conversion (n)",
+              "ipa": "/kənˈvɜː.ʃən/",
+              "mean": "Sự chuyển đổi (转换 zhuǎnhuàn)"
+            },
+            {
+              "word": "convertible (adj)",
+              "ipa": "/kənˈvɜː.tə.bəl/",
+              "mean": "Có thể chuyển đổi (可转换的 kě zhuǎnhuàn de)"
+            },
+            {
+              "word": "converter (n)",
+              "ipa": "/kənˈvɜː.tər/",
+              "mean": "Bộ chuyển đổi (转换器 zhuǎnhuànqì)"
+            }
+          ],
+          "recognitionSign": "con- + vert (xoay) = xoay hết → chuyển hẳn. Danh từ conversion đổi t → s. Cụm: convert A INTO B.",
+          "example": {
+            "en": "They converted the old factory into a museum.",
+            "zh": "他们把旧工厂改造成了博物馆。",
+            "pinyin": "Tāmen bǎ jiù gōngchǎng gǎizàochéng le bówùguǎn.",
+            "vn": "Họ đã chuyển đổi nhà máy cũ thành bảo tàng.",
+            "grammarNote": "Tiếng Trung dùng '把 + tân ngữ + động từ + 成 (thành)' — tân ngữ đứng TRƯỚC động từ. Tiếng Anh: convert + O + into. Trợ từ 了 đặt sau 改造成."
+          }
+        },
+        {
+          "en": "reverse",
+          "ipa": "/rɪˈvɜːs/",
+          "readTip": "rì - VỚS",
+          "pos": "Verb / Noun / Adjective",
+          "morphemes": {
+            "prefix": "re- (ngược lại, lại)",
+            "root": "vers (xoay)",
+            "suffix": ""
+          },
+          "vn": "Đảo ngược, lùi lại",
+          "zh": "反转 / 倒车",
+          "pinyin": "fǎnzhuǎn / dàochē",
+          "hanziDeconstruct": "反 (Phản = re-, ngược) + 转 (Chuyển = vers, xoay) → 反转 = đảo ngược",
+          "derivatives": [
+            {
+              "word": "reversal (n)",
+              "ipa": "/rɪˈvɜː.səl/",
+              "mean": "Sự đảo ngược (反转 fǎnzhuǎn)"
+            },
+            {
+              "word": "reversible (adj)",
+              "ipa": "/rɪˈvɜː.sə.bəl/",
+              "mean": "Có thể đảo ngược, hai mặt (可逆的 kěnì de)"
+            },
+            {
+              "word": "reversely (adv)",
+              "ipa": "/rɪˈvɜːs.li/",
+              "mean": "Ngược lại (相反地 xiāngfǎn de)"
+            }
+          ],
+          "recognitionSign": "re- (ngược) + vers (xoay) = xoay ngược lại. Trọng âm âm 2 /ˈvɜːs/.",
+          "example": {
+            "en": "He reversed the car into the parking space.",
+            "zh": "他把车倒进了停车位。",
+            "pinyin": "Tā bǎ chē dào jìn le tíngchēwèi.",
+            "vn": "Anh ấy đã lùi xe vào chỗ đỗ.",
+            "grammarNote": "Tiếng Trung dùng '把 + tân ngữ (车) + động từ + 进 (vào)' — hướng chuyển động đứng sau động từ. Tiếng Anh: reverse + O + into."
+          }
+        },
+        {
+          "en": "conversation",
+          "ipa": "/ˌkɒn.vəˈseɪ.ʃən/",
+          "readTip": "khon - vờ - XÂY - sần",
+          "pos": "Noun",
+          "morphemes": {
+            "prefix": "con- (cùng nhau)",
+            "root": "vers (xoay, quay qua quay lại)",
+            "suffix": "-ation (danh từ hóa)"
+          },
+          "vn": "Cuộc trò chuyện (lời nói xoay qua xoay lại)",
+          "zh": "对话 / 交谈",
+          "pinyin": "duìhuà / jiāotán",
+          "hanziDeconstruct": "对 (Đối = con-, qua lại) + 话 (Thoại = vers, lời nói xoay vòng) → 对话 = đối thoại",
+          "derivatives": [
+            {
+              "word": "converse (v)",
+              "ipa": "/kənˈvɜːs/",
+              "mean": "Trò chuyện (交谈 jiāotán)"
+            },
+            {
+              "word": "conversational (adj)",
+              "ipa": "/ˌkɒn.vəˈseɪ.ʃən.əl/",
+              "mean": "Thuộc đàm thoại, thân mật (会话的 huìhuà de)"
+            },
+            {
+              "word": "conversationalist (n)",
+              "ipa": "/ˌkɒn.vəˈseɪ.ʃən.əl.ɪst/",
+              "mean": "Người giỏi trò chuyện (健谈者 jiàntánzhě)"
+            }
+          ],
+          "recognitionSign": "-ation đẩy trọng âm vào âm TRƯỚC nó: con-ver-SA-tion /ˈseɪ/. Gốc vers = xoay → lời nói qua lại.",
+          "example": {
+            "en": "We had a long conversation about our future plans.",
+            "zh": "我们就未来的计划进行了长时间的对话。",
+            "pinyin": "Wǒmen jiù wèilái de jìhuà jìnxíng le cháng shíjiān de duìhuà.",
+            "vn": "Chúng tôi đã có một cuộc trò chuyện dài về kế hoạch tương lai.",
+            "grammarNote": "Tiếng Trung: '就 + chủ đề (về kế hoạch tương lai)' đặt TRƯỚC động từ 进行; tiếng Anh đặt 'about our future plans' SAU. '长时间的' là định ngữ trước '对话'."
+          }
+        },
+        {
+          "en": "universe",
+          "ipa": "/ˈjuː.nɪ.vɜːs/",
+          "readTip": "IU - nì - vớs",
+          "pos": "Noun",
+          "morphemes": {
+            "prefix": "uni- (một, duy nhất)",
+            "root": "vers (xoay)",
+            "suffix": ""
+          },
+          "vn": "Vũ trụ (xoay thành một khối duy nhất)",
+          "zh": "宇宙",
+          "pinyin": "yǔzhòu",
+          "hanziDeconstruct": "宇 (Vũ = uni-, không gian bao la) + 宙 (Trụ = vers, thời gian xoay vần) → 宇宙 = vũ trụ",
+          "derivatives": [
+            {
+              "word": "universal (adj)",
+              "ipa": "/ˌjuː.nɪˈvɜː.səl/",
+              "mean": "Phổ quát, toàn cầu (普遍的 pǔbiàn de)"
+            },
+            {
+              "word": "universality (n)",
+              "ipa": "/ˌjuː.nɪ.vɜːˈsæl.ə.ti/",
+              "mean": "Tính phổ quát (普遍性 pǔbiànxìng)"
+            },
+            {
+              "word": "universally (adv)",
+              "ipa": "/ˌjuː.nɪˈvɜː.səl.i/",
+              "mean": "Một cách phổ quát (普遍地 pǔbiàn de)"
+            }
+          ],
+          "recognitionSign": "uni- (một) + vers (xoay) = xoay thành một thể duy nhất → vũ trụ. Trọng âm âm đầu /ˈjuː/.",
+          "example": {
+            "en": "The universe is still expanding.",
+            "zh": "宇宙仍在膨胀。",
+            "pinyin": "Yǔzhòu réng zài péngzhàng.",
+            "vn": "Vũ trụ vẫn đang giãn nở.",
+            "grammarNote": "Tiếng Trung: '仍 (vẫn)' + '在 (đang)' đứng TRƯỚC động từ 膨胀; tiếng Anh đặt 'still' trước 'is expanding'. Cấu trúc 在 + động từ = đang làm gì."
+          }
+        },
+        {
+          "en": "diverse",
+          "ipa": "/daɪˈvɜːs/",
+          "readTip": "đai - VỚS",
+          "pos": "Adjective",
+          "morphemes": {
+            "prefix": "di- (dis-, ra nhiều hướng)",
+            "root": "vers (xoay)",
+            "suffix": ""
+          },
+          "vn": "Đa dạng (xoay ra nhiều hướng khác nhau)",
+          "zh": "多样的 / 不同的",
+          "pinyin": "duōyàng de / bùtóng de",
+          "hanziDeconstruct": "多 (Đa = di-, nhiều) + 样 (Dạng = vers, hình thái xoay) → 多样 = đa dạng",
+          "derivatives": [
+            {
+              "word": "diversity (n)",
+              "ipa": "/daɪˈvɜː.sə.ti/",
+              "mean": "Sự đa dạng (多样性 duōyàngxìng)"
+            },
+            {
+              "word": "diversify (v)",
+              "ipa": "/daɪˈvɜː.sɪ.faɪ/",
+              "mean": "Đa dạng hóa (多样化 duōyànghuà)"
+            },
+            {
+              "word": "diversely (adv)",
+              "ipa": "/daɪˈvɜːs.li/",
+              "mean": "Một cách đa dạng (多样地 duōyàng de)"
+            }
+          ],
+          "recognitionSign": "di- (ra nhiều hướng) + vers (xoay) = xoay nhiều hướng → đa dạng. Trọng âm âm 2 /ˈvɜːs/.",
+          "example": {
+            "en": "The city has a diverse population from many cultures.",
+            "zh": "这座城市拥有来自多种文化的多元化人口。",
+            "pinyin": "Zhè zuò chéngshì yōngyǒu láizì duō zhǒng wénhuà de duōyuánhuà rénkǒu.",
+            "vn": "Thành phố này có dân cư đa dạng từ nhiều nền văn hóa.",
+            "grammarNote": "Tiếng Trung: '来自多种文化的' (đến từ nhiều văn hóa) + 的 đứng TRƯỚC '多元化人口'; tiếng Anh dùng 'from many cultures' SAU. Định ngữ dài đứng trước danh từ."
+          }
+        },
+        {
+          "en": "introvert",
+          "ipa": "/ˈɪn.trə.vɜːt/",
+          "readTip": "ÍN-trờ - vớt",
+          "pos": "Noun / Adjective",
+          "morphemes": {
+            "prefix": "intro- (vào trong)",
+            "root": "vert (xoay)",
+            "suffix": ""
+          },
+          "vn": "Người hướng nội (xoay vào trong)",
+          "zh": "内向的人",
+          "pinyin": "nèixiàng de rén",
+          "hanziDeconstruct": "内 (Nội = intro-, bên trong) + 向 (Hướng = vert, xoay về) → 内向 = hướng nội",
+          "derivatives": [
+            {
+              "word": "introversion (n)",
+              "ipa": "/ˌɪn.trəˈvɜː.ʃən/",
+              "mean": "Tính hướng nội (内向 nèixiàng)"
+            },
+            {
+              "word": "introverted (adj)",
+              "ipa": "/ˈɪn.trə.vɜː.tɪd/",
+              "mean": "Hướng nội (内向的 nèixiàng de)"
+            }
+          ],
+          "recognitionSign": "intro- (vào trong) + vert (xoay) = xoay vào trong. Đối lập: introvert ↔ extrovert (hướng ngoại).",
+          "example": {
+            "en": "As an introvert, he prefers small groups.",
+            "zh": "作为一个内向的人，他更喜欢小团体。",
+            "pinyin": "Zuòwéi yī gè nèixiàng de rén, tā gèng xǐhuān xiǎo tuántǐ.",
+            "vn": "Là một người hướng nội, anh ấy thích những nhóm nhỏ hơn.",
+            "grammarNote": "Tiếng Trung: '作为一个内向的人' (là một người hướng nội) đặt ĐẦU câu làm trạng ngữ; tiếng Anh cũng đặt đầu nhưng dùng 'as an introvert'. Định ngữ '内向的' đứng trước '人'."
+          }
+        },
+        {
+          "en": "advertise",
+          "ipa": "/ˈæd.və.taɪz/",
+          "readTip": "ÁT - vờ - tai-z",
+          "pos": "Verb",
+          "morphemes": {
+            "prefix": "ad- (đến, về phía)",
+            "root": "vert (xoay)",
+            "suffix": "-ise (làm cho)"
+          },
+          "vn": "Quảng cáo (làm cho người ta xoay lại nhìn)",
+          "zh": "做广告 / 宣传",
+          "pinyin": "zuò guǎnggào / xuānchuán",
+          "hanziDeconstruct": "做 (Tố = ad-, làm cho) + 广告 (Quảng cáo = vert, xoay sự chú ý) → 做广告 = quảng cáo",
+          "derivatives": [
+            {
+              "word": "advertisement (n)",
+              "ipa": "/ədˈvɜː.tɪs.mənt/",
+              "mean": "Mẩu quảng cáo (广告 guǎnggào)"
+            },
+            {
+              "word": "advertiser (n)",
+              "ipa": "/ˈæd.və.taɪ.zər/",
+              "mean": "Nhà quảng cáo (广告商 guǎnggàoshāng)"
+            },
+            {
+              "word": "advertising (n)",
+              "ipa": "/ˈæd.və.taɪ.zɪŋ/",
+              "mean": "Ngành quảng cáo (广告业 guǎnggàoyè)"
+            }
+          ],
+          "recognitionSign": "ad- (đến) + vert (xoay) + -ise = làm người ta xoay lại nhìn → quảng cáo. Danh từ advertisement có trọng âm âm 2 /ˈvɜː/.",
+          "example": {
+            "en": "They advertised the new product on television.",
+            "zh": "他们在电视上为新产品做广告。",
+            "pinyin": "Tāmen zài diànshì shàng wèi xīn chǎnpǐn zuò guǎnggào.",
+            "vn": "Họ đã quảng cáo sản phẩm mới trên truyền hình.",
+            "grammarNote": "Tiếng Trung: '在 + phương tiện (trên TV)' và '为 + đối tượng (vì sản phẩm mới)' đều đứng TRƯỚC động từ '做'; tiếng Anh đặt 'on television' SAU tân ngữ."
+          }
+        },
+        {
+          "en": "version",
+          "ipa": "/ˈvɜː.ʃən/",
+          "readTip": "VỚ - sần",
+          "pos": "Noun",
+          "morphemes": {
+            "prefix": "",
+            "root": "vers (xoay, chuyển)",
+            "suffix": "-ion (danh từ hóa)"
+          },
+          "vn": "Phiên bản (một lần xoay/chuyển thể)",
+          "zh": "版本",
+          "pinyin": "bǎnběn",
+          "hanziDeconstruct": "版 (Bản = vers, bản in xoay ra) + 本 (Bổn = -ion, bản gốc) → 版本 = phiên bản",
+          "derivatives": [
+            {
+              "word": "versional (adj)",
+              "ipa": "/ˈvɜː.ʃən.əl/",
+              "mean": "Thuộc phiên bản (版本的 bǎnběn de)"
+            }
+          ],
+          "recognitionSign": "vers + -ion → /ʃən/, trọng âm âm đầu /ˈvɜː/. Cùng họ với convert, reverse: mỗi lần 'xoay' ra một bản.",
+          "example": {
+            "en": "This is the latest version of the software.",
+            "zh": "这是该软件的最新版本。",
+            "pinyin": "Zhè shì gāi ruǎnjiàn de zuìxīn bǎnběn.",
+            "vn": "Đây là phiên bản mới nhất của phần mềm.",
+            "grammarNote": "Tiếng Trung: '该软件的' (của phần mềm) + 的 đứng TRƯỚC '最新版本'; tiếng Anh dùng 'of the software' SAU. Tính từ '最新' đứng trước danh từ."
+          }
+        }
+      ]
+    }
+  ],
+  "grammarRules": [
+    {
+      "title": "Vị trí trạng ngữ chỉ thời gian",
+      "formulaEN": "S + V + O + (thời gian) — thời gian thường ở CUỐI câu",
+      "formulaZH": "S + (thời gian) + V + O — thời gian đứng TRƯỚC động từ",
+      "tip": "Tiếng Trung xếp thời gian ngay sau chủ ngữ như một khung bối cảnh; tiếng Anh thường để cuối câu. Gặp mốc thời gian (hôm qua, năm ngoái, tháng sau...) hãy nhớ: Trung trước, Anh sau.",
+      "enEx": "She gave me useful information yesterday.",
+      "zhEx": "她昨天给了我一些有用的信息。(昨天 đứng sau chủ ngữ 她, trước động từ 给 — tiếng Anh đặt 'yesterday' cuối câu.)"
+    },
+    {
+      "title": "Vị trí trạng ngữ chỉ địa điểm / phương hướng",
+      "formulaEN": "S + V + O + (địa điểm) — địa điểm thường ở CUỐI câu",
+      "formulaZH": "S + 在/到/往 + (địa điểm) + V + O — địa điểm đứng TRƯỚC động từ chính",
+      "tip": "Tiếng Trung coi địa điểm là khung nền nên đặt trước hành động (在 + nơi + làm gì). Tiếng Anh ngược lại: làm gì + ở đâu.",
+      "enEx": "The band will perform in Hanoi next month.",
+      "zhEx": "乐队下个月将在河内演出。(下个月 → 将 → 在河内 → 演出: thời gian → sẽ → địa điểm → động từ. Tiếng Anh: perform → in Hanoi → next month.)"
+    },
+    {
+      "title": "Cấu trúc 把 — đưa tân ngữ lên trước động từ",
+      "formulaEN": "S + V + O + (bổ ngữ) — tân ngữ đứng SAU động từ",
+      "formulaZH": "S + 把 + O + V + (bổ ngữ) — tân ngữ đứng TRƯỚC động từ",
+      "tip": "Khi muốn nhấn mạnh việc 'xử lý' một vật đã xác định, tiếng Trung dùng 把 đưa vật đó lên trước động từ. Động từ theo sau 把 phải là động từ hành động có kết quả rõ ràng.",
+      "enEx": "Please put the chair back in its original position.",
+      "zhEx": "请把椅子放回原来的位置。(把椅子 → 放回: đem ghế → đặt về. Tiếng Anh: put + the chair + back.)"
+    },
+    {
+      "title": "Định ngữ sau chữ 的 — trật tự ngược với tiếng Anh",
+      "formulaEN": "N + (of / quan hệ từ / giới từ) + bổ ngữ — bổ ngữ đứng SAU danh từ",
+      "formulaZH": "(bổ ngữ) + 的 + N — mọi định ngữ dài đứng TRƯỚC danh từ + 的",
+      "tip": "Tiếng Trung không có mệnh đề quan hệ đứng sau danh từ. Mọi cụm giải thích 'cái gì/của ai/như thế nào' đều phải gói lại trước danh từ và nối bằng 的.",
+      "enEx": "AI is transforming the way we learn languages today.",
+      "zhEx": "如今人工智能正在改变我们学习语言的方式。(我们学习语言的 + 的 + 方式: 'cách mà chúng ta học ngôn ngữ' đứng TRƯỚC 'cách thức'. Tiếng Anh: the way + we learn languages.)"
+    },
+    {
+      "title": "Cấu trúc 因...而... (vì... nên...)",
+      "formulaEN": "S + V + O + because of / for + nguyên nhân (nguyên nhân đứng SAU)",
+      "formulaZH": "S + 因 + nguyên nhân + 而 + kết quả — nguyên nhân đứng TRƯỚC kết quả",
+      "tip": "Tiếng Trung đóng khung 'vì A mà B' bằng cặp 因...而...; tiếng Anh thường nêu kết quả trước rồi mới 'because/for + nguyên nhân'.",
+      "enEx": "The company dismissed him for breaking the rules.",
+      "zhEx": "公司因他违反规定而解雇了他。(因他违反规定 → 而解雇: vì anh ta vi phạm → mà sa thải. Tiếng Anh: dismissed him → for breaking the rules.)"
+    }
+  ],
+  "idioms": [
+    {
+      "en": "Actions speak louder than words.",
+      "zh": "事实胜于雄辩",
+      "pinyin": "shìshí shèng yú xióngbiàn",
+      "vn": "Hành động có tiếng nói hơn lời nói / Thực tế thắng lý lẽ.",
+      "note": "事 (sự việc = actions) + 实 (thực = speak) + 胜 (thắng = louder) + 于 (hơn = than) + 雄 (hùng biện = words) + 辩 (biện luận). Chữ 实 chứa bộ 宀 (mái nhà) + 头 (đầu) — cái có thật."
+    },
+    {
+      "en": "To turn over a new leaf.",
+      "zh": "改过自新",
+      "pinyin": "gǎiguò zìxīn",
+      "vn": "Lật sang trang mới, sửa đổi làm lại từ đầu.",
+      "note": "改 (cải = turn over, sửa) + 过 (quá = lỗi cũ) + 自 (tự = new) + 新 (tân = leaf, mới). Gốc vers/vert (xoay) xuất hiện trong 'turn over' — xoay sang hướng mới."
+    },
+    {
+      "en": "Every coin has two sides.",
+      "zh": "凡事都有两面",
+      "pinyin": "fánshì dōu yǒu liǎng miàn",
+      "vn": "Mọi việc đều có hai mặt.",
+      "note": "凡 (phàm = every) + 事 (sự = coin/việc) + 都 (đô = has) + 有 (hữu = two) + 两 (lưỡng = sides) + 面 (diện). 面 (mặt) tương ứng 'side' — cùng gốc ý niệm với -vers- (xoay hai chiều)."
+    },
+    {
+      "en": "Where there is a will, there is a way.",
+      "zh": "有志者事竟成",
+      "pinyin": "yǒuzhìzhě shì jìng chéng",
+      "vn": "Có chí thì nên.",
+      "note": "有 (hữu = there is) + 志 (chí = will) + 者 (giả = where/person) + 事 (sự = thing) + 竟 (cánh = finally) + 成 (thành = accomplished). 成 (thành) chứa gốc 'form' — hoàn thành hình dạng."
+    },
+    {
+      "en": "Practice makes perfect.",
+      "zh": "熟能生巧",
+      "pinyin": "shú néng shēng qiǎo",
+      "vn": "Có công mài sắt có ngày nên kim / Quen tay hay việc.",
+      "note": "熟 (thục = practice, quen) + 能 (năng = makes, có thể) + 生 (sinh = sinh ra) + 巧 (xảo = perfect, khéo). Chữ 生 (sinh) gắn với quá trình 'hình thành' (form)."
+    },
+    {
+      "en": "Strike while the iron is hot.",
+      "zh": "趁热打铁",
+      "pinyin": "chèn rè dǎ tiě",
+      "vn": "Nhân lúc còn nóng mà rèn sắt / Thừa nước đục thả câu.",
+      "note": "趁 (sấn = strike/while) + 热 (nhiệt = hot) + 打 (đả = iron, đánh) + 铁 (thiết = sắt). Gốc -FORM- xuất hiện trong 'rèn khuôn' — đánh sắt thành hình khi còn nóng."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+/* 3D Flashcard Mechanics */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+#flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Instant reset helper to prevent next-card back-face flicker during navigation */
+#flashcard-inner.no-transition {
+  transition: none !important;
+}
+
+#flashcard-scene:focus-visible .card-face {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.45);
+}
+
+#toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Dropzone active state */
+#json-dropzone.is-dragover {
+  border-color: #4f46e5;
+  background-color: rgba(79, 70, 229, 0.08);
+}
+.dark #json-dropzone.is-dragover {
+  border-color: #818cf8;
+  background-color: rgba(99, 102, 241, 0.16);
+}
+
+/* Ensure SVG simulations always fit cleanly inside mobile & desktop frames */
+#front-visual-svg svg,
+#typing-visual-svg svg,
+#create-visual-preview svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* Interactive SVG Simulation Keyframes */
+@keyframes simFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes simPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+@keyframes simWave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+@keyframes simSteam {
+  0% { opacity: 0.25; transform: translateY(4px); }
+  50% { opacity: 1; transform: translateY(-3px); }
+  100% { opacity: 0.25; transform: translateY(-8px); }
+}
+@keyframes simTakeoff {
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(8px, -6px); }
+}
+
+.sim-float { animation: simFloat 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sim-float-delay { animation: simFloat 2.8s ease-in-out 0.9s infinite; transform-box: fill-box; transform-origin: center; }
+.sim-pulse { animation: simPulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sim-wave { animation: simWave 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom left; }
+.sim-wave-alt { animation: simWave 1.4s ease-in-out 0.4s infinite; transform-box: fill-box; transform-origin: bottom right; }
+.sim-steam { animation: simSteam 2.2s ease-in-out infinite; }
+.sim-steam-delay { animation: simSteam 2.2s ease-in-out 0.7s infinite; }
+.sim-takeoff { animation: simTakeoff 2.4s ease-in-out infinite; }
+
+/* Replay pop when user clicks simulation */
+.sim-replay {
+  animation: simPulse 0.35s ease-out;
+}
+
+/* Word list card hover refinement */
+.word-list-item:hover {
+  border-color: rgba(99, 102, 241, 0.5);
+}
+
+/* Narrow screen safety */
+@media (max-width: 479px) {
+  .brand-badge { display: none; }
+}
+.card-face { overflow-y: auto; }
+@media (prefers-reduced-motion: reduce) {
+  [class*="sim-"] { animation: none !important; }
+}

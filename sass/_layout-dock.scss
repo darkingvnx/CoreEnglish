@@ -1,0 +1,31 @@
+/* =========================================================================
+   _layout-dock.scss — Giao diện 2: Sân khấu 3D không Sidebar + Thanh Dock nổi
+   ========================================================================= */
+.floating-dock { display: none; }
+
+html[data-layout="dock"] .rail-nav,
+html[data-layout="dock"] .focus-sidebar { display: none !important; }
+
+html[data-layout="dock"] .app-content { padding-bottom: 96px !important; }
+
+html[data-layout="dock"] .stage-card {
+  max-width: 920px; margin-left: auto; margin-right: auto;
+  box-shadow: 0 28px 60px -24px rgb(0 0 0 / 0.85), 0 6px 0 rgb(var(--slate-700));
+}
+
+html[data-layout="dock"] .floating-dock {
+  display: flex; align-items: center; gap: 6px;
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60;
+  padding: 6px 8px; border-radius: 18px;
+  background: rgb(var(--slate-900) / 0.9); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  border: 1px solid rgb(var(--slate-600));
+  box-shadow: 0 20px 44px -16px rgb(0 0 0 / 0.85), 0 4px 0 rgb(var(--slate-800));
+}
+.dock-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 12px;
+  font-size: 0.8125rem; font-weight: 600; color: rgb(var(--slate-300)); white-space: nowrap;
+}
+.dock-btn i { font-size: 1.15rem; }
+.dock-btn:hover { background: rgb(var(--slate-800)); color: rgb(var(--slate-50)); transform: translateY(-2px); }
+.dock-btn.is-active { background: rgb(var(--slate-800)); color: rgb(var(--slate-50)); border: 1px solid rgb(var(--slate-600)); }
+.dock-sep { width: 1px; height: 24px; background: rgb(var(--slate-700)); margin: 0 2px; }

@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="vi" class="m-zh dark" data-theme="dark" data-layout="tactile3d">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#101218">
+  <meta name="color-scheme" content="dark light">
+  <title>HánNgữ Studio · Bộ thủ, Chiết tự &amp; Phản xạ Tiếng Trung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="sass/main.css">
+  <style id="custom-user-theme"></style>
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'monospace']
+          },
+          colors: {
+            slate: { 50:'rgb(var(--slate-50) / <alpha-value>)', 100:'rgb(var(--slate-100) / <alpha-value>)', 200:'rgb(var(--slate-200) / <alpha-value>)', 300:'rgb(var(--slate-300) / <alpha-value>)', 400:'rgb(var(--slate-400) / <alpha-value>)', 500:'rgb(var(--slate-500) / <alpha-value>)', 600:'rgb(var(--slate-600) / <alpha-value>)', 700:'rgb(var(--slate-700) / <alpha-value>)', 800:'rgb(var(--slate-800) / <alpha-value>)', 900:'rgb(var(--slate-900) / <alpha-value>)', 950:'rgb(var(--slate-950) / <alpha-value>)' },
+            emerald: { 300:'rgb(var(--emerald-300) / <alpha-value>)', 400:'rgb(var(--emerald-400) / <alpha-value>)', 500:'rgb(var(--emerald-500) / <alpha-value>)', 600:'rgb(var(--emerald-600) / <alpha-value>)', 950:'rgb(var(--emerald-950) / <alpha-value>)' },
+            amber: { 300:'rgb(var(--amber-300) / <alpha-value>)', 400:'rgb(var(--amber-400) / <alpha-value>)', 500:'rgb(var(--amber-500) / <alpha-value>)', 600:'rgb(var(--amber-600) / <alpha-value>)', 950:'rgb(var(--amber-950) / <alpha-value>)' },
+            indigo: { 300:'rgb(var(--indigo-300) / <alpha-value>)', 400:'rgb(var(--indigo-400) / <alpha-value>)', 500:'rgb(var(--indigo-500) / <alpha-value>)', 600:'rgb(var(--indigo-600) / <alpha-value>)', 950:'rgb(var(--indigo-950) / <alpha-value>)' },
+            rose: { 300:'rgb(var(--rose-300) / <alpha-value>)', 400:'rgb(var(--rose-400) / <alpha-value>)', 500:'rgb(var(--rose-500) / <alpha-value>)', 600:'rgb(var(--rose-600) / <alpha-value>)', 950:'rgb(var(--rose-950) / <alpha-value>)' },
+            yellow: { 300:'rgb(var(--yellow-300) / <alpha-value>)', 400:'rgb(var(--yellow-400) / <alpha-value>)', 500:'rgb(var(--yellow-500) / <alpha-value>)', 950:'rgb(var(--yellow-950) / <alpha-value>)' },
+            cyan: { 300:'rgb(var(--cyan-300) / <alpha-value>)', 400:'rgb(var(--cyan-400) / <alpha-value>)', 500:'rgb(var(--cyan-500) / <alpha-value>)', 600:'rgb(var(--cyan-600) / <alpha-value>)', 950:'rgb(var(--cyan-950) / <alpha-value>)' },
+            sky: { 300:'rgb(var(--sky-300) / <alpha-value>)', 400:'rgb(var(--sky-400) / <alpha-value>)', 500:'rgb(var(--sky-500) / <alpha-value>)', 600:'rgb(var(--sky-600) / <alpha-value>)', 950:'rgb(var(--sky-950) / <alpha-value>)' }
+          }
+        }
+      }
+    };
+  </script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var t = localStorage.getItem('zh_theme') || localStorage.getItem('ce_theme') || 'auto';
+        if (t === 'auto') t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        var lay = localStorage.getItem('zh_layout') || 'tactile3d';
+        if (['tactile3d', 'dock', 'focus'].indexOf(lay) === -1) lay = 'tactile3d';
+        d.setAttribute('data-layout', lay);
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="css/ce-theme.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 1. ICON RAIL 68px -->
+    <aside class="rail-nav no-print" aria-label="Điều hướng tiếng Trung">
+      <button class="rail-brand" onclick="switchTab('radicals')" title="HánNgữ Studio">
+        <span class="zh-font font-black text-emerald-400">汉</span>
+      </button>
+      <button id="rail-btn-radicals" class="rail-group-btn is-active" onclick="switchTab('radicals')">
+        <i class="ph ph-compass" aria-hidden="true"></i><span>Bộ thủ</span>
+      </button>
+      <button id="rail-btn-deconstruct" class="rail-group-btn" onclick="switchTab('deconstruct')">
+        <i class="ph ph-tree-structure" aria-hidden="true"></i><span>Chiết tự</span>
+      </button>
+      <button id="rail-btn-writing" class="rail-group-btn" onclick="switchTab('writing')">
+        <i class="ph ph-pen-nib" aria-hidden="true"></i><span>Tập viết</span>
+      </button>
+      <button id="rail-btn-syntax" class="rail-group-btn" onclick="switchTab('syntax')">
+        <i class="ph ph-cube" aria-hidden="true"></i><span>Xếp câu</span>
+      </button>
+      <button id="rail-btn-pinyin" class="rail-group-btn" onclick="switchTab('pinyin')">
+        <i class="ph ph-microphone" aria-hidden="true"></i><span>Pinyin</span>
+      </button>
+      <button id="rail-btn-blitz" class="rail-group-btn" onclick="switchTab('blitz')">
+        <i class="ph ph-lightning" aria-hidden="true"></i><span>Phản xạ</span>
+      </button>
+      <div class="rail-spacer"></div>
+      <button class="rail-group-btn" onclick="togglePodcastRadio()" title="Radio nghe lặp tiếng Trung">
+        <i class="ph ph-radio" aria-hidden="true"></i><span>Radio</span>
+      </button>
+    </aside>
+
+    <!-- 2. FOCUS SIDEBAR -->
+    <aside class="focus-sidebar no-print" aria-label="Danh mục học tiếng Trung">
+      <div class="p-4 flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-emerald-950 border border-emerald-500/40 grid place-items-center text-emerald-300 zh-font font-bold">汉</span>
+          <span class="body-4 text-slate-50">HánNgữ Studio</span>
+        </div>
+        <button class="icon-btn" style="width:32px;height:32px" onclick="toggleFocusSidebar()" title="Thu gọn thanh bên"><i class="ph ph-sidebar-simple"></i></button>
+      </div>
+      <div class="flex-1 overflow-y-auto px-3 py-3 space-y-1">
+        <button id="focus-btn-radicals" class="acc-link is-active" onclick="switchTab('radicals')"><i class="ph ph-compass"></i><span>1. Mạng lưới Bộ thủ</span></button>
+        <button id="focus-btn-deconstruct" class="acc-link" onclick="switchTab('deconstruct')"><i class="ph ph-tree-structure"></i><span>2. Chiết tự &amp; Hán-Việt</span></button>
+        <button id="focus-btn-writing" class="acc-link" onclick="switchTab('writing')"><i class="ph ph-pen-nib"></i><span>3. Tập viết Mễ tự cách</span></button>
+        <button id="focus-btn-syntax" class="acc-link" onclick="switchTab('syntax')"><i class="ph ph-cube"></i><span>4. Xếp khối &amp; Ngữ pháp</span></button>
+        <button id="focus-btn-pinyin" class="acc-link" onclick="switchTab('pinyin')"><i class="ph ph-microphone"></i><span>5. Luyện Pinyin &amp; Micro</span></button>
+        <button id="focus-btn-blitz" class="acc-link" onclick="switchTab('blitz')"><i class="ph ph-lightning"></i><span>6. Đấu trường &amp; SRS</span></button>
+      </div>
+      <div class="p-3 border-t border-slate-800 space-y-2">
+        <p id="podcast-now-playing" class="caption-5 text-slate-400 truncate">Radio tiếng Trung sẵn sàng...</p>
+        <button onclick="togglePodcastRadio()" id="btn-podcast-toggle" class="w-full py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white button-xsm flex items-center justify-center gap-1.5">
+          <i class="ph ph-play"></i> Phát Radio Hán Ngữ
+        </button>
+      </div>
+    </aside>
+
+    <!-- 3. MAIN WORKSPACE -->
+    <div class="app-main">
+      <div class="topbar-wrap no-print">
+        <header class="topbar">
+          <button id="btn-focus-toggle" class="icon-btn hidden" onclick="toggleFocusSidebar()" title="Ẩn/hiện thanh bên">
+            <i class="ph ph-sidebar-simple"></i>
+          </button>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-bold zh-font">中文 · Tiếng Trung</span>
+          <span id="topbar-module-title" class="body-4 text-slate-200 truncate">Mạng lưới Bộ thủ chữ Hán</span>
+          <div class="top-spacer"></div>
+
+          <div class="layout-switcher" role="group" aria-label="Chọn kiểu giao diện">
+            <button data-layout-btn="tactile3d" onclick="setLayout('tactile3d')">3D Rail</button>
+            <button data-layout-btn="dock" onclick="setLayout('dock')">Dock 3D</button>
+            <button data-layout-btn="focus" onclick="setLayout('focus')">Tập trung</button>
+          </div>
+
+          <div class="stat-chip hide-mobile" title="Số từ tiếng Trung đã thuộc">
+            <i class="ph ph-check-circle"></i>
+            <b id="zh-mastery-counter">0 từ</b>
+          </div>
+
+          <button onclick="toggleThemeQuick()" class="icon-btn" title="Đổi Sáng / Tối" aria-label="Đổi Sáng / Tối">
+            <i class="ph ph-circle-half"></i>
+          </button>
+        </header>
+      </div>
+
+      <main id="main" class="app-content p-4 md:p-6 space-y-6">
+        <!-- TAB 1: MẠNG LƯỚI BỘ THỦ -->
+        <section id="sec-radicals" class="space-y-5 max-w-6xl mx-auto">
+          <div class="stage-card space-y-2">
+            <span class="caption-3 uppercase tracking-wider text-emerald-400">Hệ điều hành chữ Hán</span>
+            <h1 class="heading-5 text-slate-50">Mạng lưới Bộ thủ &amp; Tư duy Chiết tự</h1>
+            <p class="body-6 text-slate-400">Chữ Hán không phải nét vẽ ngẫu nhiên mà được lắp ráp từ các <strong>Bộ thủ</strong> mang nghĩa gốc (Tâm 心, Thủ 扌, Ngôn 讠, Sước 辶, Thủy 氵, Mục 目).</p>
+          </div>
+          <div id="radicals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- TAB 2: CHIẾT TỰ & KHO TỪ HÁN-VIỆT -->
+        <section id="sec-deconstruct" class="hidden space-y-5 max-w-6xl mx-auto">
+          <div class="stage-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="caption-3 uppercase tracking-wider text-amber-400">Giải phẫu từng chữ</span>
+                <h2 class="heading-5 text-slate-50">Kho từ vựng Tiếng Trung &amp; Chiết tự Hán-Việt</h2>
+              </div>
+              <input id="zh-search-input" type="search" oninput="renderDeconstructList(this.value)" placeholder="Tìm chữ Hán, Pinyin, Hán-Việt..." class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-100 w-full sm:w-72">
+            </div>
+            <div id="zh-word-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: BẢNG TẬP VIẾT MỄ TỰ CÁCH -->
+        <section id="sec-writing" class="hidden space-y-5 max-w-5xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 stage-card space-y-3">
+              <h3 class="title-2 text-slate-50">Chọn chữ Hán để luyện viết</h3>
+              <p class="caption-2 text-slate-400">Bấm vào chữ bên dưới để nạp khung chữ mờ lên ô Mễ tự cách.</p>
+              <div id="writing-word-list" class="grid grid-cols-2 gap-2 max-h-[380px] overflow-y-auto pr-1"></div>
+            </div>
+            <div class="lg:col-span-7 stage-card flex flex-col items-center justify-between space-y-4">
+              <div class="w-full flex items-center justify-between bg-slate-950 px-4 py-3 rounded-xl border border-slate-700">
+                <div>
+                  <span id="hanzi-target-char" class="text-3xl font-black text-emerald-300 zh-font">参加</span>
+                  <span id="hanzi-target-pinyin" class="font-mono text-sm text-amber-300 ml-2">[cānjiā]</span>
+                  <p id="hanzi-target-mean" class="caption-2 text-slate-300 mt-1">Tham gia — 参 (Tham dự) + 加 (Gia: thêm vào)</p>
+                </div>
+                <button onclick="speakCurrentHanzi()" class="py-2 px-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg button-xsm flex items-center gap-1.5">
+                  <i class="ph ph-speaker-high text-base"></i> Nghe mẫu
+                </button>
+              </div>
+              <canvas id="hanzi-pad" width="280" height="280" class="hanzi-grid rounded-2xl border-2 border-slate-600 cursor-crosshair touch-none"></canvas>
+              <div class="flex gap-3 w-full">
+                <button onclick="clearHanziPad()" class="flex-1 py-2 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg button-xsm">Xóa viết lại</button>
+                <button onclick="toggleHanziWatermark()" class="flex-1 py-2 px-3 bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-indigo-500/40 rounded-lg button-xsm">Ẩn / Hiện chữ mờ</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: XẾP KHỐI CÂU & NGỮ PHÁP TIẾNG TRUNG -->
+        <section id="sec-syntax" class="hidden space-y-6 max-w-6xl mx-auto">
+          <div class="stage-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-3">
+              <h2 class="title-2 text-slate-50">Xếp khối trật tự câu Tiếng Trung (Chủ ngữ + Thời gian + Địa điểm + Động từ)</h2>
+              <button onclick="nextSyntaxPuzzle()" class="py-2 px-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg button-xsm">Câu tiếp theo</button>
+            </div>
+            <div id="syntax-puzzle-box" class="space-y-4"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="stage-card space-y-3">
+              <h3 class="caption-3 uppercase tracking-wider text-amber-400">Công thức trật tự câu cốt lõi</h3>
+              <div id="grammar-rules-box" class="space-y-3"></div>
+            </div>
+            <div class="stage-card space-y-3">
+              <h3 class="caption-3 uppercase tracking-wider text-emerald-400">Thành ngữ Hán Ngữ (成语)</h3>
+              <div id="idioms-box" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: LUYỆN PHÁT ÂM PINYIN & CHỮA NGỌNG -->
+        <section id="sec-pinyin" class="hidden space-y-6 max-w-6xl mx-auto">
+          <div class="stage-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-3">
+              <h2 class="title-2 text-slate-50">Phòng chấm phát âm Tiếng Trung qua Micro (zh-CN)</h2>
+              <button onclick="loadRandomVoiceTarget()" class="py-2 px-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 button-xsm rounded-lg text-slate-200">Đổi từ khác</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-950 p-4 rounded-xl border border-slate-700">
+              <div class="md:col-span-6 space-y-1">
+                <div class="flex items-center gap-3 flex-wrap">
+                  <h3 id="voice-target-text" class="text-4xl font-black text-emerald-300 zh-font">参加</h3>
+                  <span id="voice-target-sub" class="body-5 font-mono text-amber-300">[cānjiā]</span>
+                  <button onclick="speakCurrentVoiceTarget()" class="py-2 px-3 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 rounded-lg" aria-label="Nghe mẫu">
+                    <i class="ph ph-speaker-high text-base"></i>
+                  </button>
+                </div>
+                <p id="voice-target-meaning" class="caption-1 text-slate-300">Nghĩa: Tham dự, chú ý</p>
+              </div>
+              <div class="md:col-span-3 flex justify-start md:justify-center">
+                <button onclick="startSpeechEvaluation()" class="py-2.5 px-4 rounded-lg bg-rose-600 hover:bg-rose-500 text-white button-sm flex items-center gap-2">
+                  <i class="ph ph-microphone text-base"></i> Bấm đọc thử
+                </button>
+              </div>
+              <div class="md:col-span-3 bg-slate-900 p-3 rounded-lg border border-slate-700 text-center">
+                <p id="voice-heard-text" class="caption-3 text-slate-300">Chưa thu âm...</p>
+                <p id="voice-score-badge" class="caption-3 text-emerald-400 mt-1"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-card space-y-4">
+            <h3 class="title-3 text-amber-300">Bác sĩ sửa lỗi phát âm Pinyin cho người Việt</h3>
+            <div id="clinic-cards-box" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- TAB 6: ĐẤU TRƯỜNG PHẢN XẠ & THẺ LẬT SRS -->
+        <section id="sec-blitz" class="hidden space-y-6 max-w-6xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 stage-card space-y-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-3 border-b border-slate-700 pb-3">
+                <div>
+                  <span class="caption-3 uppercase tracking-wider text-yellow-400">Phản xạ mặt chữ Hán</span>
+                  <h3 class="title-2 text-slate-50">Đấu trường 3.5 giây</h3>
+                </div>
+                <div class="text-right">
+                  <span class="caption-5 text-slate-400 block">Chuỗi thắng</span>
+                  <span id="blitz-combo" class="title-2 text-yellow-400 font-mono">0</span>
+                </div>
+              </div>
+              <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden border border-slate-700">
+                <div id="blitz-timer-bar" class="bg-yellow-400 h-full w-full origin-left transition-transform duration-200"></div>
+              </div>
+              <div id="blitz-arena" class="space-y-4 py-4 text-center">
+                <p class="body-6 text-slate-400">Nhìn nghĩa tiếng Việt và chọn đúng chữ Hán + Pinyin trong 3.5 giây.</p>
+                <button onclick="startBlitzRound()" class="py-2 px-4 bg-yellow-500 hover:bg-yellow-400 text-slate-950 button-sm rounded-lg">Bắt đầu phản xạ</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 stage-card space-y-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-3 border-b border-slate-700 pb-3">
+                <div>
+                  <span class="caption-3 uppercase tracking-wider text-emerald-400">Ghi nhớ ngắt quãng</span>
+                  <h3 class="title-2 text-slate-50">Flashcard Chữ Hán (SRS)</h3>
+                </div>
+                <span id="srs-card-index" class="caption-3 font-mono text-slate-300">1 / 10</span>
+              </div>
+              <div onclick="flipSRSCard()" id="srs-card-display" class="min-h-[210px] bg-slate-950 border border-emerald-500/40 rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:border-emerald-400 space-y-2"></div>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="rateSRSCard('hard')" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-rose-950 border border-rose-500/40 text-rose-300 button-xsm">Quên (Ôn lại)</button>
+                <button onclick="rateSRSCard('good')" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-amber-950 border border-amber-500/40 text-amber-300 button-xsm">Hơi nhớ</button>
+                <button onclick="rateSRSCard('easy')" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-emerald-950 border border-emerald-500/40 text-emerald-300 button-xsm">Thuộc lòng</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- FLOATING DOCK (Mobile & Dock Mode) -->
+  <nav class="floating-dock no-print" aria-label="Thanh Dock điều hướng">
+    <button class="dock-btn" onclick="switchTab('radicals')"><i class="ph ph-compass"></i><span>Bộ thủ</span></button>
+    <button class="dock-btn" onclick="switchTab('deconstruct')"><i class="ph ph-tree-structure"></i><span>Chiết tự</span></button>
+    <button class="dock-btn" onclick="switchTab('writing')"><i class="ph ph-pen-nib"></i><span>Tập viết</span></button>
+    <button class="dock-btn" onclick="switchTab('syntax')"><i class="ph ph-cube"></i><span>Xếp câu</span></button>
+    <button class="dock-btn" onclick="switchTab('pinyin')"><i class="ph ph-microphone"></i><span>Pinyin</span></button>
+    <button class="dock-btn" onclick="switchTab('blitz')"><i class="ph ph-lightning"></i><span>Phản xạ</span></button>
+  </nav>
+
+  <!-- Nạp dữ liệu dùng chung từ thư mục data/ -->
+  <script src="data/roots.js"></script>
+  <script src="data/radicals.js"></script>
+  <script src="data/grammar.js"></script>
+
+  <script>
+    const RADICALS = window.LM_DATA_RADICALS?.CHINESE_RADICALS_DATA || [];
+    const CLINIC = window.LM_DATA_RADICALS?.PRONUNCIATION_CLINIC_DATA || [];
+    const GRAMMAR_RULES = window.LM_DATA_GRAMMAR?.grammarRules || [];
+    const IDIOMS = window.LM_DATA_GRAMMAR?.idioms || [];
+    const PUZZLES = window.LM_DATA_GRAMMAR?.SYNTAX_PUZZLES || [];
+
+    // Lấy toàn bộ từ vựng tiếng Trung từ localStorage (nếu đã nạp thêm ở Gốc từ) hoặc từ data/roots.js
+    function getChineseWords() {
+      let roots = window.LM_DATA_ROOTS || [];
+      try {
+        const saved = JSON.parse(localStorage.getItem('linguamorph_v5_db'));
+        if (saved && Array.isArray(saved.roots) && saved.roots.length) roots = saved.roots;
+      } catch (e) {}
+      const map = new Map();
+      roots.forEach(r => {
+        (r.words || []).forEach(w => {
+          if (w.zh && !map.has(w.zh)) {
+            map.set(w.zh, {
+              zh: w.zh,
+              pinyin: w.pinyin || '',
+              vn: w.vn || '',
+              hanziDeconstruct: w.hanziDeconstruct || '',
+              en: w.en || '',
+              example: w.example || {}
+            });
+          }
+        });
+      });
+      return Array.from(map.values());
+    }
+
+    const ZH_WORDS = getChineseWords();
+    let zhSrs = JSON.parse(localStorage.getItem('zh_srs_v1') || '{}');
+    let currentTab = 'radicals';
+    let curHanzi = ZH_WORDS[0] || { zh: '参加', pinyin: 'cānjiā', vn: 'Tham dự', hanziDeconstruct: '参 + 加' };
+    let showWatermark = true;
+    let isDrawing = false;
+    let curPuzzleIdx = 0;
+    let userZHSelection = [];
+    let puzzleOrder = [];
+    let voiceTarget = curHanzi;
+    let blitzTimer = null;
+    let blitzTimeLeft = 100;
+    let blitzCombo = 0;
+    let blitzTarget = null;
+    let srsCursor = 0;
+    let srsFlipped = false;
+    let podcastPlaying = false;
+    let podcastCursor = 0;
+
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    }
+
+    function speakZH(text, onEnd = null) {
+      if (!('speechSynthesis' in window) || !text) { if (onEnd) onEnd(); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 0.88;
+      if (onEnd) u.onend = onEnd;
+      window.speechSynthesis.speak(u);
+    }
+
+    function setLayout(mode) {
+      if (!['tactile3d', 'dock', 'focus'].includes(mode)) mode = 'tactile3d';
+      localStorage.setItem('zh_layout', mode);
+      document.documentElement.setAttribute('data-layout', mode);
+      document.querySelectorAll('[data-layout-btn]').forEach(b => b.classList.toggle('is-on', b.dataset.layoutBtn === mode));
+      document.getElementById('btn-focus-toggle')?.classList.toggle('hidden', mode !== 'focus');
+    }
+
+    function toggleFocusSidebar() {
+      document.documentElement.classList.toggle('sidebar-collapsed');
+    }
+
+    function toggleThemeQuick() {
+      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', cur);
+      localStorage.setItem('zh_theme', cur);
+      drawHanziWatermark();
+    }
+
+    const TITLES = {
+      radicals: 'Mạng lưới Bộ thủ chữ Hán',
+      deconstruct: 'Chiết tự & Kho từ vựng Tiếng Trung',
+      writing: 'Bảng tập viết Mễ tự cách',
+      syntax: 'Xếp khối trật tự câu & Ngữ pháp Tiếng Trung',
+      pinyin: 'Phòng luyện phát âm Pinyin & Chữa ngọng',
+      blitz: 'Đấu trường phản xạ & Flashcard Tiếng Trung'
+    };
+
+    function switchTab(tab) {
+      if (!TITLES[tab]) tab = 'radicals';
+      currentTab = tab;
+      Object.keys(TITLES).forEach(t => {
+        document.getElementById('sec-' + t)?.classList.toggle('hidden', t !== tab);
+        document.getElementById('rail-btn-' + t)?.classList.toggle('is-active', t === tab);
+        document.getElementById('focus-btn-' + t)?.classList.toggle('is-active', t === tab);
+      });
+      document.getElementById('topbar-module-title').innerText = TITLES[tab];
+      if (tab === 'writing') drawHanziWatermark();
+      if (tab === 'syntax') initSyntaxPuzzle();
+      if (tab === 'blitz') renderSRSCard();
+    }
+
+    // 1. Render Bộ thủ
+    function renderRadicals() {
+      document.getElementById('radicals-grid').innerHTML = RADICALS.map(r => `
+        <div class="bg-slate-900 border border-slate-700 hover:border-emerald-500/50 rounded-2xl p-5 space-y-3 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <span class="text-3xl font-black text-emerald-400 zh-font">${esc(r.radical)}</span>
+              <span class="caption-4 text-slate-400 font-mono">Bộ thủ cốt lõi</span>
+            </div>
+            <h3 class="title-3 text-slate-50 mt-2.5">${esc(r.name)}</h3>
+            <p class="body-6 text-slate-400 mt-1">${esc(r.desc)}</p>
+          </div>
+          <div class="space-y-2 bg-slate-950 p-3 rounded-xl border border-slate-800">
+            ${(r.chars || []).map(c => `
+              <div class="flex items-center justify-between text-xs">
+                <div>
+                  <strong class="text-emerald-300 text-lg zh-font">${esc(c.hz)}</strong>
+                  <span class="text-slate-400 font-mono ml-1">[${esc(c.py)}]</span>
+                  <span class="text-amber-300 font-semibold">(${esc(c.hv)})</span>:
+                  <span class="text-slate-200">${esc(c.mean)}</span>
+                </div>
+                <button onclick="speakZH('${esc(c.hz)}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white" title="Nghe phát âm">
+                  <i class="ph ph-speaker-high"></i>
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 2. Render Chiết tự
+    function renderDeconstructList(q = '') {
+      const query = q.trim().toLowerCase();
+      const filtered = ZH_WORDS.filter(w =>
+        !query ||
+        w.zh.includes(query) ||
+        w.pinyin.toLowerCase().includes(query) ||
+        w.vn.toLowerCase().includes(query) ||
+        w.hanziDeconstruct.toLowerCase().includes(query)
+      );
+      document.getElementById('zh-word-cards').innerHTML = filtered.map((w, idx) => `
+        <div class="bg-slate-950 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-4 space-y-2.5 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-baseline gap-2.5">
+                <span class="text-3xl font-black text-emerald-300 zh-font">${esc(w.zh)}</span>
+                <span class="font-mono text-sm text-amber-300">[${esc(w.pinyin)}]</span>
+              </div>
+              <p class="body-4 text-slate-100 mt-1">${esc(w.vn)}</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="speakZH('${esc(w.zh)}')" class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-emerald-600 text-emerald-300 hover:text-white button-xsm">
+                <i class="ph ph-speaker-high"></i> Nghe
+              </button>
+              <button onclick="pickWritingWord(${idx});switchTab('writing')" class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-amber-500 text-amber-300 hover:text-slate-950 button-xsm">
+                Viết
+              </button>
+            </div>
+          </div>
+          <p class="caption-2 text-slate-300 bg-slate-900 p-2.5 rounded-xl border border-slate-800">
+            <strong class="text-emerald-400">Chiết tự:</strong> ${esc(w.hanziDeconstruct)}
+          </p>
+          ${w.example?.zh ? `
+            <div class="text-xs space-y-0.5 pt-1">
+              <div class="flex items-center justify-between">
+                <span class="text-emerald-300 font-semibold zh-font text-sm">${esc(w.example.zh)}</span>
+                <button onclick="speakZH('${esc(w.example.zh)}')" class="text-emerald-400 hover:underline">Nghe câu</button>
+              </div>
+              <p class="font-mono text-slate-400">${esc(w.example.pinyin || '')}</p>
+              <p class="text-slate-300">${esc(w.example.vn || '')}</p>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    // 3. Tập viết Mễ tự cách
+    function renderWritingList() {
+      document.getElementById('writing-word-list').innerHTML = ZH_WORDS.map((w, idx) => `
+        <button onclick="pickWritingWord(${idx})" class="p-2.5 rounded-xl border text-left transition ${w.zh === curHanzi.zh ? 'bg-emerald-950/60 border-emerald-500 text-emerald-300' : 'bg-slate-950 border-slate-800 text-slate-200 hover:border-slate-600'}">
+          <div class="text-xl font-bold zh-font">${esc(w.zh)}</div>
+          <div class="text-[11px] font-mono text-slate-400">${esc(w.pinyin)} · ${esc(w.vn)}</div>
+        </button>
+      `).join('');
+    }
+
+    function pickWritingWord(idx) {
+      curHanzi = ZH_WORDS[idx] || ZH_WORDS[0];
+      document.getElementById('hanzi-target-char').innerText = curHanzi.zh;
+      document.getElementById('hanzi-target-pinyin').innerText = `[${curHanzi.pinyin}]`;
+      document.getElementById('hanzi-target-mean').innerText = `${curHanzi.vn} — ${curHanzi.hanziDeconstruct}`;
+      renderWritingList();
+      drawHanziWatermark();
+    }
+
+    function speakCurrentHanzi() { speakZH(curHanzi.zh); }
+
+    function initHanziPad() {
+      const pad = document.getElementById('hanzi-pad');
+      if (!pad) return;
+      const ctx = pad.getContext('2d');
+      const pos = e => {
+        const r = pad.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * (pad.width / r.width), y: (e.clientY - r.top) * (pad.height / r.height) };
+      };
+      pad.addEventListener('pointerdown', e => {
+        e.preventDefault(); isDrawing = true;
+        try { pad.setPointerCapture(e.pointerId); } catch (_) {}
+        const p = pos(e);
+        ctx.beginPath(); ctx.moveTo(p.x, p.y);
+        ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#34d399';
+        ctx.lineTo(p.x + 0.01, p.y); ctx.stroke();
+      });
+      pad.addEventListener('pointermove', e => {
+        if (!isDrawing) return;
+        const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke();
+      });
+      const end = () => { isDrawing = false; };
+      pad.addEventListener('pointerup', end);
+      pad.addEventListener('pointercancel', end);
+    }
+
+    function drawHanziWatermark() {
+      const pad = document.getElementById('hanzi-pad');
+      if (!pad) return;
+      const ctx = pad.getContext('2d');
+      ctx.clearRect(0, 0, pad.width, pad.height);
+      if (showWatermark) {
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
+        ctx.font = `bold ${curHanzi.zh.length > 1 ? '110px' : '170px'} "Noto Sans SC", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(curHanzi.zh, pad.width / 2, pad.height / 2);
+      }
+    }
+
+    function clearHanziPad() { drawHanziWatermark(); }
+    function toggleHanziWatermark() { showWatermark = !showWatermark; drawHanziWatermark(); }
+
+    // 4. Xếp khối câu & Ngữ pháp Tiếng Trung
+    function shuffledIdx(n) {
+      const a = Array.from({ length: n }, (_, i) => i);
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      if (n > 1 && a.every((v, i) => v === i)) a.reverse();
+      return a;
+    }
+
+    function initSyntaxPuzzle() {
+      userZHSelection = [];
+      const p = PUZZLES[curPuzzleIdx];
+      if (p) puzzleOrder = shuffledIdx(p.zhBlocks.length);
+      renderSyntaxPuzzle();
+    }
+
+    function nextSyntaxPuzzle() {
+      curPuzzleIdx = (curPuzzleIdx + 1) % (PUZZLES.length || 1);
+      initSyntaxPuzzle();
+    }
+
+    function pickZHBlock(idx) {
+      if (userZHSelection.includes(idx)) return;
+      userZHSelection.push(idx);
+      renderSyntaxPuzzle();
+      const p = PUZZLES[curPuzzleIdx];
+      if (p && userZHSelection.length === p.zhBlocks.length && userZHSelection.map(i => p.zhBlocks[i]).join('') === p.zhBlocks.join('')) {
+        speakZH(p.zhBlocks.join(''));
+      }
+    }
+
+    function undoZHBlock() {
+      userZHSelection.pop();
+      renderSyntaxPuzzle();
+    }
+
+    function renderSyntaxPuzzle() {
+      const p = PUZZLES[curPuzzleIdx];
+      const box = document.getElementById('syntax-puzzle-box');
+      if (!p) return;
+      const zhWords = userZHSelection.map(i => p.zhBlocks[i]);
+      const isDone = zhWords.length === p.zhBlocks.length && zhWords.join('') === p.zhBlocks.join('');
+      box.innerHTML = `
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-wrap justify-between items-center gap-2">
+          <span class="body-4 text-amber-300">Nghĩa cần ghép: "${esc(p.vnPrompt)}"</span>
+          <span class="caption-4 font-mono text-slate-400">Câu ${curPuzzleIdx + 1} / ${PUZZLES.length}</span>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border ${isDone ? 'border-emerald-500' : 'border-slate-800'} space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="caption-3 text-emerald-300">Xếp các khối chữ Hán theo đúng trật tự ${isDone ? '✓ Chính xác!' : ''}</span>
+            <div class="flex gap-3">
+              <button onclick="undoZHBlock()" class="caption-4 text-slate-300 underline">↩ Bỏ khối cuối</button>
+              <button onclick="initSyntaxPuzzle()" class="caption-4 text-slate-300 underline">Làm lại</button>
+            </div>
+          </div>
+          <div class="min-h-[3.2rem] p-3 bg-slate-900 rounded-xl flex flex-wrap gap-2">
+            ${zhWords.map(w => `<span class="px-3.5 py-1.5 bg-emerald-600 text-white rounded-lg text-lg font-bold zh-font">${esc(w)}</span>`).join('')}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${puzzleOrder.map(i => `
+              <button ${userZHSelection.includes(i) ? 'disabled' : ''} onclick="pickZHBlock(${i})" class="px-3.5 py-2 bg-slate-800 text-emerald-300 text-base font-bold rounded-lg border border-slate-600 zh-font ${userZHSelection.includes(i) ? 'opacity-30' : 'hover:border-emerald-400'}">
+                ${esc(p.zhBlocks[i])}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        ${isDone ? `<p class="body-5 text-amber-300 font-mono">Pinyin: ${esc(p.zhPinyin)}</p>` : ''}
+        <p class="body-6 text-sky-300">Ghi chú ngữ pháp: ${esc(p.explanation)}</p>
+      `;
+    }
+
+    function renderGrammarAndIdioms() {
+      document.getElementById('grammar-rules-box').innerHTML = GRAMMAR_RULES.map(g => `
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-1.5">
+          <h4 class="body-4 text-slate-50">${esc(g.title)}</h4>
+          <p class="text-emerald-300 zh-font text-sm">${esc(g.formulaZH)}</p>
+          <p class="caption-2 text-amber-300">${esc(g.tip)}</p>
+          <p class="caption-2 text-slate-300 zh-font">Ví dụ: ${esc(g.zhEx)}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('idioms-box').innerHTML = IDIOMS.map(i => `
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-1">
+          <div class="flex items-center justify-between">
+            <strong class="text-emerald-300 zh-font text-lg">${esc(i.zh)} <span class="font-mono text-xs text-slate-400">(${esc(i.pinyin)})</span></strong>
+            <button onclick="speakZH('${esc(i.zh)}')" class="p-1.5 rounded-lg bg-slate-800 text-emerald-300"><i class="ph ph-speaker-high"></i></button>
+          </div>
+          <p class="body-5 text-amber-300">${esc(i.vn)}</p>
+          <p class="caption-4 text-slate-400">${esc(i.note)}</p>
+        </div>
+      `).join('');
+    }
+
+    // 5. Luyện Pinyin & Chữa ngọng
+    function loadRandomVoiceTarget() {
+      voiceTarget = ZH_WORDS[Math.floor(Math.random() * ZH_WORDS.length)] || curHanzi;
+      document.getElementById('voice-target-text').innerText = voiceTarget.zh;
+      document.getElementById('voice-target-sub').innerText = `[${voiceTarget.pinyin}]`;
+      document.getElementById('voice-target-meaning').innerText = `Nghĩa: ${voiceTarget.vn}`;
+    }
+
+    function speakCurrentVoiceTarget() { speakZH(voiceTarget.zh); }
+
+    function startSpeechEvaluation() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return alert('Hãy dùng trình duyệt Chrome hoặc Edge để nhận diện giọng nói.');
+      const rec = new SpeechRec();
+      rec.lang = 'zh-CN';
+      rec.onresult = e => {
+        const heard = e.results[0][0].transcript.trim();
+        document.getElementById('voice-heard-text').innerText = `Nghe được: "${heard}"`;
+        document.getElementById('voice-score-badge').innerText = heard.includes(voiceTarget.zh)
+          ? 'Chuẩn xác!'
+          : 'Gần đúng — chú ý thanh điệu và âm cong lưỡi!';
+      };
+      rec.start();
+    }
+
+    function renderClinic() {
+      document.getElementById('clinic-cards-box').innerHTML = CLINIC.map(c => `
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+          <h4 class="body-4 text-slate-50">${esc(c.title)}</h4>
+          <p class="caption-2 text-rose-300"><strong>Lỗi:</strong> ${esc(c.problem)}</p>
+          <p class="caption-2 text-emerald-300 whitespace-pre-line"><strong>Cách sửa:</strong> ${esc(c.fix)}</p>
+          <p class="caption-4 text-amber-300 font-mono">Cặp luyện: ${esc(c.pair)}</p>
+        </div>
+      `).join('');
+    }
+
+    // 6. Đấu trường & SRS Tiếng Trung
+    function startBlitzRound() {
+      if (blitzTimer) clearInterval(blitzTimer);
+      blitzTarget = ZH_WORDS[Math.floor(Math.random() * ZH_WORDS.length)];
+      const opts = [blitzTarget];
+      while (opts.length < 4 && opts.length < ZH_WORDS.length) {
+        const c = ZH_WORDS[Math.floor(Math.random() * ZH_WORDS.length)];
+        if (!opts.find(o => o.zh === c.zh)) opts.push(c);
+      }
+      opts.sort(() => Math.random() - 0.5);
+      blitzTimeLeft = 100;
+      const bar = document.getElementById('blitz-timer-bar');
+      bar.style.transform = 'scaleX(1)';
+
+      document.getElementById('blitz-arena').innerHTML = `
+        <div class="bg-slate-950 p-4 rounded-xl border border-yellow-500/30">
+          <span class="caption-3 uppercase text-yellow-400">Chọn chữ Hán tương ứng</span>
+          <h4 class="heading-5 text-slate-50 mt-1">"${esc(blitzTarget.vn)}"</h4>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          ${opts.map(o => `
+            <button onclick="answerBlitz('${esc(o.zh)}')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-center">
+              <span class="text-2xl font-bold text-emerald-300 zh-font block">${esc(o.zh)}</span>
+              <span class="caption-3 font-mono text-slate-300 block mt-1">${esc(o.pinyin)}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      blitzTimer = setInterval(() => {
+        blitzTimeLeft -= 3;
+        bar.style.transform = `scaleX(${Math.max(0, blitzTimeLeft) / 100})`;
+        if (blitzTimeLeft <= 0) {
+          clearInterval(blitzTimer);
+          blitzCombo = 0;
+          document.getElementById('blitz-combo').innerText = '0';
+          document.getElementById('blitz-arena').innerHTML = `
+            <p class="body-4 text-rose-400">Hết giờ! Đáp án: <strong class="zh-font">${esc(blitzTarget.zh)}</strong> (${esc(blitzTarget.pinyin)})</p>
+            <button onclick="startBlitzRound()" class="mt-2 py-2 px-4 bg-yellow-500 text-slate-950 button-sm rounded-lg">Chơi tiếp</button>
+          `;
+        }
+      }, 100);
+    }
+
+    function answerBlitz(zh) {
+      if (blitzTimer) clearInterval(blitzTimer);
+      if (zh === blitzTarget.zh) {
+        blitzCombo++;
+        document.getElementById('blitz-combo').innerText = String(blitzCombo);
+        speakZH(blitzTarget.zh);
+        startBlitzRound();
+      } else {
+        blitzCombo = 0;
+        document.getElementById('blitz-combo').innerText = '0';
+        startBlitzRound();
+      }
+    }
+
+    function updateMastery() {
+      const count = Object.values(zhSrs).filter(v => v === 'easy').length;
+      document.getElementById('zh-mastery-counter').innerText = `${count} từ`;
+    }
+
+    function renderSRSCard() {
+      const box = document.getElementById('srs-card-display');
+      if (!ZH_WORDS.length) return;
+      const w = ZH_WORDS[srsCursor % ZH_WORDS.length];
+      document.getElementById('srs-card-index').innerText = `${(srsCursor % ZH_WORDS.length) + 1} / ${ZH_WORDS.length}`;
+      if (!srsFlipped) {
+        box.innerHTML = `
+          <span class="caption-4 text-emerald-400">Bấm vào thẻ để lật</span>
+          <h2 class="text-5xl font-black text-emerald-300 zh-font">${esc(w.zh)}</h2>
+          <p class="font-mono text-amber-300">[${esc(w.pinyin)}]</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <h3 class="text-2xl font-bold text-amber-300">${esc(w.vn)}</h3>
+          <p class="caption-2 text-slate-300 max-w-md">${esc(w.hanziDeconstruct)}</p>
+        `;
+      }
+    }
+
+    function flipSRSCard() {
+      srsFlipped = !srsFlipped;
+      if (srsFlipped && ZH_WORDS.length) speakZH(ZH_WORDS[srsCursor % ZH_WORDS.length].zh);
+      renderSRSCard();
+    }
+
+    function rateSRSCard(level) {
+      const w = ZH_WORDS[srsCursor % ZH_WORDS.length];
+      if (w) {
+        zhSrs[w.zh] = level;
+        localStorage.setItem('zh_srs_v1', JSON.stringify(zhSrs));
+        updateMastery();
+      }
+      srsCursor++;
+      srsFlipped = false;
+      renderSRSCard();
+    }
+
+    // Radio nghe lặp tiếng Trung
+    function togglePodcastRadio() {
+      podcastPlaying = !podcastPlaying;
+      const btn = document.getElementById('btn-podcast-toggle');
+      if (podcastPlaying) {
+        if (btn) btn.innerHTML = '<i class="ph ph-stop"></i> Dừng Radio';
+        runPodcastStep();
+      } else {
+        window.speechSynthesis.cancel();
+        if (btn) btn.innerHTML = '<i class="ph ph-play"></i> Phát Radio Hán Ngữ';
+        const np = document.getElementById('podcast-now-playing');
+        if (np) np.innerText = 'Đã tạm dừng Radio.';
+      }
+    }
+
+    function runPodcastStep() {
+      if (!podcastPlaying || !ZH_WORDS.length) return;
+      const w = ZH_WORDS[podcastCursor % ZH_WORDS.length];
+      const np = document.getElementById('podcast-now-playing');
+      if (np) np.innerText = `Đang đọc: ${w.zh} [${w.pinyin}] — ${w.vn}`;
+      speakZH(w.zh, () => {
+        if (!podcastPlaying) return;
+        setTimeout(() => {
+          if (w.example?.zh) {
+            speakZH(w.example.zh, () => {
+              if (!podcastPlaying) return;
+              setTimeout(() => { podcastCursor++; runPodcastStep(); }, 1000);
+            });
+          } else {
+            podcastCursor++;
+            runPodcastStep();
+          }
+        }, 600);
+      });
+    }
+
+    window.onload = () => {
+      setLayout(localStorage.getItem('zh_layout') || 'tactile3d');
+      renderRadicals();
+      renderDeconstructList();
+      renderWritingList();
+      initHanziPad();
+      drawHanziWatermark();
+      renderGrammarAndIdioms();
+      renderClinic();
+      updateMastery();
+      renderSRSCard();
+    };
+  </script>
+</body>
+</html>

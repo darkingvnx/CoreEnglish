@@ -1,0 +1,26 @@
+/* =========================================================================
+   _print-a4.scss — Khung in ấn Poster A4 (độc lập với chế độ Dark/Light)
+   ========================================================================= */
+.a4-preview-sheet {
+  --slate-50: 248 250 252; --slate-100: 241 245 249; --slate-200: 226 232 240;
+  --slate-300: 203 213 225; --slate-400: 148 163 184; --slate-500: 100 116 139;
+  --slate-600: 71 85 105; --slate-700: 51 65 85; --slate-800: 30 41 59;
+  --slate-900: 15 23 42; --slate-950: 2 6 23;
+  --emerald-300: 110 231 183; --emerald-400: 52 211 153; --emerald-500: 16 185 129; --emerald-800: 6 95 70; --emerald-950: 2 44 34;
+  --amber-300: 252 211 77; --amber-400: 251 191 36; --amber-500: 245 158 11; --amber-900: 120 53 15;
+  --indigo-300: 165 180 252; --indigo-500: 99 102 241; --indigo-600: 79 70 229; --indigo-950: 30 27 75;
+  --rose-600: 225 29 72;
+  width: 210mm; min-height: 297mm; margin: 0 auto; box-sizing: border-box;
+  box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.7); position: relative; overflow: hidden;
+  font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, sans-serif;
+}
+@media print {
+  @page { size: A4 portrait; margin: 0mm; }
+  html, body { background: #ffffff !important; color: #000000 !important; margin: 0 !important; padding: 0 !important; height: auto !important; overflow: visible !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  aside, header, .topbar-wrap, .rail-nav, .focus-sidebar, .floating-dock, .group-flyout, .no-print, #ambient-overlay, .popover, .palette-scrim, #toast-root { display: none !important; }
+  .app-shell, .app-main { display: block !important; height: auto !important; background: transparent !important; }
+  main, .app-content { padding: 0 !important; margin: 0 !important; overflow: visible !important; height: auto !important; background: transparent !important; }
+  section:not(#sec-poster) { display: none !important; }
+  #sec-poster { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; height: 297mm !important; overflow: hidden !important; break-after: avoid; page-break-after: avoid; }
+  .a4-preview-sheet { width: 210mm !important; height: 297mm !important; margin: 0 !important; box-shadow: none !important; border: none !important; break-inside: avoid; overflow: hidden !important; }
+}
